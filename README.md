@@ -166,6 +166,12 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 * [Sources](OrdinaryDesigns/Sources.lean) proves that each tested block determines its own source outside the reserve. These sources are distinct for any feasible test. [Cheap](OrdinaryDesigns/Cheap.lean) combines their survival probabilities with the conditional choice probabilities.
 * [Absorb](OrdinaryDesigns/Absorb.lean) proves divisibility of the residual set after the extensions. The absorption property then completes the exact demands. [ReserveStep](OrdinaryDesigns/ReserveStep.lean) and [Higher](OrdinaryDesigns/Higher.lean) combine all three portions of the lists in order.
 
+### Simultaneous tile states in §11 and Appendix D
+
+[WordTree](OrdinaryDesigns/WordTree.lean) constructs a spanning tree in the finite graph of prescriptions. [WordSections](OrdinaryDesigns/WordSections.lean) and [GraphSauer](OrdinaryDesigns/GraphSauer.lean) prove the connected-graph Sauer–Shelah bound. At unused positions the certificate fixes an edge before the assignments on retained positions are known. [MarkedWords](OrdinaryDesigns/MarkedWords.lean) bounds the number of positions lost to enforce this certificate while meeting the pruning event.
+
+[Freeze](OrdinaryDesigns/Freeze.lean) fixes the first-colour status of the missing blocks. This costs at most a factor of two per missing block. [TileWords](OrdinaryDesigns/TileWords.lean) and [CorrectWords](OrdinaryDesigns/CorrectWords.lean) prove that choosing one auxiliary block per unused position corrects the omissions. [UniversalWords](OrdinaryDesigns/UniversalWords.lean) derives simultaneous support for every divisible state assignment from the placed graph, the realised words and the pruning probability bound. Producing these inputs and finding the auxiliary packing in the sample are separate steps.
+
 ### Strength one
 
 [BaseCase](OrdinaryDesigns/BaseCase.lean) proves the strength-one result assuming only `MatchingNibble`, the small-set survival and lower size estimates for a partial matching. [PointReduction](OrdinaryDesigns/PointReduction.lean) derives that input from the all-set survival estimate in `Nibble` at strength one. [UniformReduction](OrdinaryDesigns/UniformReduction.lean) proves `prescribing_of_nibble_and_reserve`. This is the step at which the two strength ranges first use the same partial-packing theorem.

@@ -249,3 +249,17 @@ import OrdinaryDesigns
 #print axioms Designs.Reserve.dense_law
 #print axioms Designs.unit_of_reserves
 #print axioms Designs.prescribing_of_construction
+#print axioms Designs.Words.spanning
+#print axioms Designs.Words.down
+#print axioms Designs.Words.split_last
+#print axioms Designs.Words.section_weight
+#print axioms Designs.Words.sauer
+#print axioms Designs.Words.close_sets
+#print axioms Designs.Words.select
+#print axioms Designs.Words.drop_missing
+#print axioms Designs.Words.freeze
+#print axioms Designs.Words.Layout.extra_ok
+#print axioms Designs.Words.Layout.reduce_holes
+#print axioms Designs.Words.Layout.restore
+#print axioms Designs.Words.Layout.universal
+#print axioms Designs.Words.Layout.activate
