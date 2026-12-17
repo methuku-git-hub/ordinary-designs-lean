@@ -44,3 +44,16 @@ import OrdinaryDesigns
 #print axioms Designs.Draw.couple
 #check Designs.prescribing_of_residual_and_checks
 #print axioms Designs.prescribing_of_residual_and_checks
+#print axioms Designs.Residual.bind
+#print axioms Designs.Residual.reduce_max
+#print axioms Designs.solve_residual_of_unit_near_requests
+#check Designs.prescribing_of_unit_near_requests_checks
+#print axioms Designs.prescribing_of_unit_near_requests_checks
+#print axioms Designs.Request.blocked_bound
+#print axioms Designs.Request.extend
+#print axioms Designs.Request.first_failure
+#print axioms Designs.Request.fail_count
+#check Designs.sparse_requests
+#print axioms Designs.sparse_requests
+#check Designs.prescribing_of_unit_near_checks
+#print axioms Designs.prescribing_of_unit_near_checks

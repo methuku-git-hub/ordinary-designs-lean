@@ -12,3 +12,5 @@ public import OrdinaryDesigns.Completion
 public import OrdinaryDesigns.Marked
 public import OrdinaryDesigns.Sampling
 public import OrdinaryDesigns.Checks
+public import OrdinaryDesigns.Induction
+public import OrdinaryDesigns.Requests
