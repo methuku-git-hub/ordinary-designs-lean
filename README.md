@@ -269,6 +269,14 @@ The construction permits up to $\binom{k}{t}$ reserved rows per tile. This is a 
 
 [LowerPairs](OrdinaryDesigns/LowerPairs.lean) proves both estimates for pairs of lower faces in Appendix E. The bound holds simultaneously for all two families, even when they contain faces of different sizes. [CutTails](OrdinaryDesigns/CutTails.lean) bounds a weighted sum of independent indicators. [SimultaneousCuts](OrdinaryDesigns/SimultaneousCuts.lean) sums the tail bounds over both power sets using exponential weights. [MeanCharge](OrdinaryDesigns/MeanCharge.lean) and [PairScales](OrdinaryDesigns/PairScales.lean) give the expectations. Counting individual rows instead of whole trials gives leading constant four, independent of the tile size.
 
+### Losses at a root
+
+The argument for pairs of full rows uses a second moment. It proves the estimate needed when the deleted family is small. It does not claim the more general fourth-moment estimate in Appendix E.
+
+* [WeightMoment](OrdinaryDesigns/WeightMoment.lean) groups extensions by the subset of rows present and weights each present non-root row by $\alpha^{-1}$. Summing over all subsets cancels the density powers in the pattern count.
+* [MixedRows](OrdinaryDesigns/MixedRows.lean) and [RowCodegrees](OrdinaryDesigns/RowCodegrees.lean) bound the joint weight for two roots whose intersection is exactly the prescribed set. [RareOverlap](OrdinaryDesigns/RareOverlap.lean) and [InteractionMoment](OrdinaryDesigns/InteractionMoment.lean) control pairs sharing further points. [RowMoment](OrdinaryDesigns/RowMoment.lean) applies Cauchy–Schwarz.
+* [OneLoss](OrdinaryDesigns/OneLoss.lean) bounds the placements through a deleted row. [LossSupply](OrdinaryDesigns/LossSupply.lean) proves all lower pattern estimates at a root under a single weighted loss bound. [InfluenceBound](OrdinaryDesigns/InfluenceBound.lean) controls the sum of these losses for arbitrary root weights in $[0,1]$, with error coefficient fixed independently of the density.
+
 ### Joining the two inputs
 
 [MissingFaces](OrdinaryDesigns/MissingFaces.lean) and [ConflictCount](OrdinaryDesigns/ConflictCount.lean) bound the number of placements lost to missing rows and forbidden blocks. [IsolatedTrials](OrdinaryDesigns/IsolatedTrials.lean) and [ManyOffers](OrdinaryDesigns/ManyOffers.lean) show that removing placements that share a row still leaves the required number with high probability.

@@ -556,3 +556,17 @@ import OrdinaryDesigns
 #print axioms Designs.Cut.rows_pairs
 #print axioms Designs.Cut.tiles_pairs
 #print axioms Designs.Cut.lower_pairs
+#print axioms Designs.Pattern.fulfilled_size
+#print axioms Designs.Pattern.Counts.weight_moment
+#print axioms Designs.Pattern.Counts.extension_moment
+#print axioms Designs.Pattern.mixed_joint
+#print axioms Designs.Pattern.Counts.codegree
+#print axioms Designs.Pattern.moment_control
+#print axioms Designs.Pattern.CostBound.cauchy
+#print axioms Designs.Pattern.CostBound.rows
+#print axioms Designs.Pattern.Counts.image_weights
+#print axioms Designs.Pattern.Counts.one_loss
+#print axioms Designs.Pattern.Counts.total_loss
+#print axioms Designs.Pattern.Counts.supply
+#print axioms Designs.Pattern.share_sum
+#print axioms Designs.Pattern.row_bound
