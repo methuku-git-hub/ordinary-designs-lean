@@ -629,3 +629,14 @@ import OrdinaryDesigns
 #print axioms Designs.Masks.iteration
 #print axioms Designs.Masks.duration
 #print axioms Designs.Masks.supply
+#print axioms Designs.Masks.few_leaves
+#print axioms Designs.Masks.Supported.leave
+#print axioms Designs.Masks.group_leaves
+#print axioms Designs.Masks.Die.majority
+#print axioms Designs.Masks.spread_restrict
+#print axioms Designs.Masks.Supply.restrict
+#print axioms Designs.Masks.group_cost
+#print axioms Designs.Masks.many_words
+#print axioms Designs.Masks.rich_sample
+#print axioms Designs.Masks.colouring
+#print axioms Designs.Masks.prescribing

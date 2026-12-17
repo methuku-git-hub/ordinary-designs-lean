@@ -23,7 +23,7 @@ The one remaining hypothesis is [`Reserve.Construction`](OrdinaryDesigns/Reserve
 
 [ProjectionLaw](OrdinaryDesigns/ProjectionLaw.lean) proves `Testing.prescribing`. This reduces Lemma 2 to one dense colouring result. Both the deletion argument and the three incidence bounds of Appendix G are proved unconditionally.
 
-[`Trials.Colouring`](OrdinaryDesigns/TileInputs.lean) concerns the dense host before drawing any block lists. It must give a spread distribution of block families, each supporting enough simultaneous prescriptions. The maximum allowed degree of the mask rows is fixed before the lower bound on their number.
+[`Trials.Colouring`](OrdinaryDesigns/TileInputs.lean) concerns the dense host before drawing any block lists. It must give a spread distribution of block families, each supporting enough simultaneous prescriptions. The maximum allowed degree of the mask rows is fixed before the lower bound on their number. [MaskReduction](OrdinaryDesigns/MaskReduction.lean) proves `Masks.prescribing` assuming only `Masks.WeightedHosts` at higher strengths. This is the outstanding fractional packing estimate.
 
 **All three results are unconditional at strength one.** [PointResults](OrdinaryDesigns/PointResults.lean) proves the following statements, including the explicit sharp threshold.
 
@@ -260,6 +260,10 @@ The reserve uses only the first colour class of each realisation in §11. The fo
 * [MaskIsolation](OrdinaryDesigns/MaskIsolation.lean) bounds the loss from collisions. [MaskPacking](OrdinaryDesigns/MaskPacking.lean) adds only blocks isolated in the common proposal set. Each prescription removes all rows of its active proposals from further consideration, including proposals that collided.
 * [MaskVariance](OrdinaryDesigns/MaskVariance.lean) controls the weighted degree of a surviving row by a second moment. [MaskUpdate](OrdinaryDesigns/MaskUpdate.lean) evaluates the conditional probability that a fixed set of rows survives a round. [MaskAdvance](OrdinaryDesigns/MaskAdvance.lean) gives the recursion $s\mapsto s\exp(-a s^{b-1})$ for the survival density with $b=\binom{k}{t}$ and round parameter $a$.
 * [MaskIteration](OrdinaryDesigns/MaskIteration.lean) propagates estimates for joint survival through any fixed number of rounds. [MaskDuration](OrdinaryDesigns/MaskDuration.lean) chooses the round parameter and number of rounds so that both the surviving fraction and the total loss from collisions are small.
+
+[MaskLeaves](OrdinaryDesigns/MaskLeaves.lean) bounds the number of possible sets of uncovered rows. [MaskMajority](OrdinaryDesigns/MaskMajority.lean) proves by averaging that with probability at least $1/2$, at least half the words have a sufficiently large packing. [MaskBucket](OrdinaryDesigns/MaskBucket.lean) groups these words by their entire set of uncovered rows. Removing that common set leaves a single host in which all words of the group realise their prescribed omissions. [MaskCondition](OrdinaryDesigns/MaskCondition.lean) conditions the distribution once on the majority event and checks the spread constant.
+
+[MaskRich](OrdinaryDesigns/MaskRich.lean) proves the exponential lower bound on the number of words in the largest group, including the cost of freezing missing blocks. [MaskReduction](OrdinaryDesigns/MaskReduction.lean) reduces the remaining colouring input to a fractional packing in the host obtained by deleting the holes of each individual word.
 
 ### Incidence estimates in Appendix G
 

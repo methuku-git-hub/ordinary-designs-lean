@@ -1,7 +1,7 @@
 module
 
 public import OrdinaryDesigns.PointResults
-public import OrdinaryDesigns.MaskSupply
+public import OrdinaryDesigns.MaskReduction
 
 public section
 namespace Designs
