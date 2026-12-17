@@ -104,3 +104,8 @@ import OrdinaryDesigns
 #print axioms Designs.Residual.prepare_last
 #print axioms Designs.Residual.prepare_of_reserve
 #print axioms Designs.Residual.higher
+#check Designs.sharp_of_ordinary
+#print axioms Designs.scale_ratio
+#print axioms Designs.crossing_of_limit
+#print axioms Designs.sharp_of_window
+#print axioms Designs.sharp_of_ordinary
