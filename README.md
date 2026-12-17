@@ -1,5 +1,7 @@
 # Hitting times for designs in random hypergraphs
 
+*Dong Yeap Kang, Hyunwoo Lee and Abhishek Methuku*
+
 **Paper I · Lean 4 formalization**
 
 Lemma 2, Theorem 1 and Corollary 3 are proved in Lean with Mathlib. [Proof dependencies](#proof-dependencies) · [Lean statements](#exact-lean-statement) · [Guide to the proof](#guide-to-the-proof)
