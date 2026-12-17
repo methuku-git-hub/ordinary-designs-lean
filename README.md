@@ -202,7 +202,15 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 * [PeelTile](OrdinaryDesigns/PeelTile.lean) and [ComponentMass](OrdinaryDesigns/ComponentMass.lean) remove one tile of a connected test. Every remaining component touches the removed tile's neighbourhood. A product bound over possible roots controls their total weight.
 * [LightStars](OrdinaryDesigns/LightStars.lean) and [LocalShift](OrdinaryDesigns/LocalShift.lean) show that every component of a nonzero correction meets the same union of stars. [StarCriterion](OrdinaryDesigns/StarCriterion.lean) sums the corrections over the possible stars. [TileConditions](OrdinaryDesigns/TileConditions.lean) and [LowerStars](OrdinaryDesigns/LowerStars.lean) establish the two successive size thresholds.
 
-[TestedTiles](OrdinaryDesigns/TestedTiles.lean) applies the result to the third sample. The open inputs include finding the sampled packing with the detection property, the extension estimates, short global representations and closure. The subset conclusion for arbitrary signed vectors is outside the indicator case used here.
+[TestedTiles](OrdinaryDesigns/TestedTiles.lean) applies the result to the third sample. The packing is selected from sampled candidates by the result below. The subset conclusion for arbitrary signed vectors is outside the indicator case used here.
+
+### Selecting the detecting packing in §12
+
+[ThinTests](OrdinaryDesigns/ThinTests.lean) proves `Fourier.detecting_packing`. If a family of maximum row degree at most $D\ge 1$ has at least $cD w(f)$ detections for every representative, then it contains a packing with at least $\gamma w(f)$ detections per representative. The coefficient $\gamma>0$ is chosen before the tile size. The result holds for all sufficiently large tiles, independently of the degree scale, ambient order and reference density.
+
+* [DetectionParts](OrdinaryDesigns/DetectionParts.lean) reduces the bad events to connected representatives. [SpanningTests](OrdinaryDesigns/SpanningTests.lean) gives a witness with strictly fewer connecting blocks than local tests. [NetworkMass](OrdinaryDesigns/NetworkMass.lean) bounds the weighted sum over connected sets of intersecting objects.
+* The proof uses independent Bernoulli choices of blocks. [WeightedLemma](OrdinaryDesigns/WeightedLemma.lean) proves a lopsided local lemma with a separate budget for each direction of influence. [WitnessTail](OrdinaryDesigns/WitnessTail.lean) bounds the probability that specified blocks occur and few blocks detect a given test. [RecordCosts](OrdinaryDesigns/RecordCosts.lean) and [RecordPrice](OrdinaryDesigns/RecordPrice.lean) check the budgets for these events and for collisions.
+* [CandidateTiles](OrdinaryDesigns/CandidateTiles.lean) applies this selection and the subset-sum theorem. The open inputs include producing the candidate family after sampling and trimming, the extension estimates, short global representations and closure. The deterministic selection theorem supplies the existence conclusion used here. The additional spread conclusion of the manuscript's random procedure is outside this theorem.
 
 ### Strength one
 

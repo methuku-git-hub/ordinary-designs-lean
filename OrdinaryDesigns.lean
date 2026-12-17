@@ -4,7 +4,7 @@ public import OrdinaryDesigns.PointResults
 public import OrdinaryDesigns.ComplexInduction
 public import OrdinaryDesigns.PlaceCap
 public import OrdinaryDesigns.OfferedTiles
-public import OrdinaryDesigns.TestedTiles
+public import OrdinaryDesigns.CandidateTiles
 
 public section
 namespace Designs
