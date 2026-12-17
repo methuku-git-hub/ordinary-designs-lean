@@ -356,8 +356,10 @@ The matching argument uses equal classes on the leftover points, which divisibil
 
 The default build checks the proof modules and `Solution`. The challenge is built separately by the comparator. The local comparison uses the Lean kernel and NanoDa. On the development machine the comparator sandbox was disabled. This does not establish a hosted verification time.
 
-## Review and registration
+## Formalization and review
 
-The Lean development was written with OpenAI Codex from the supplied English manuscript. The sampling, bounded-demand, common sample and binomial arguments described above include alternative proofs. The independent statement comparison checks the Lean declarations. Mathematical review against the manuscript remains a separate task.
+Abhishek Methuku is the formalizer and maintainer of this Lean project. The authors of the mathematical paper are Dong Yeap Kang, Hyunwoo Lee and Abhishek Methuku.
 
-The private repository has no release licence or final submission metadata. Local checks are separate from [Palomar verification](https://palomar-registry.org/how-to-submit).
+OpenAI Codex developed the Lean proofs from the supplied English manuscript under human direction, compared the statements, ran local checks and prepared this guide. The sampling, bounded-demand, common sample and binomial arguments include alternative proofs. Independent human review of the correspondence with the manuscript has not been recorded.
+
+The Lean code is released under the [Apache License 2.0](LICENSE). [Project metadata](formalization.yaml) records the mathematical sources, the scope of the formalization and the role of automation. Local checks are separate from [Palomar verification](https://palomar-registry.org/how-to-submit).

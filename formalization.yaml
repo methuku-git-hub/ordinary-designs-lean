@@ -1,0 +1,96 @@
+version: "v0.4"
+project:
+  name: "Hitting times for designs in random hypergraphs"
+  description: |-
+    Fix integers $k>t\ge 1$ and $\lambda\ge 1$. Let $n$ tend to infinity through values satisfying the necessary divisibility conditions for a $t\text{-}(n,k,\lambda)$ design. Expose the $k$-subsets of an $n$-element set one at a time in a uniformly random order. We prove that, with high probability, a simple $t\text{-}(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. For $\lambda=1$, this determines the hitting time for Steiner systems.
+
+    As a consequence, we determine the sharp threshold and the limiting probability throughout the critical window for the existence of such a design in the binomial random hypergraph. Write $N=\binom{n}{t}$ and $B=\binom{n-t}{k-t}$. For each fixed real $x$, if
+
+    $$
+    pB=\log N+(\lambda-1)\log\log N-\log((\lambda-1)!)+x,
+    $$
+
+    then the probability that the random $k$-uniform hypergraph contains such a design tends to $\exp(-e^{-x})$.
+
+    Under suitable spread and avoidance conditions, we can further require the design to contain a member of a prescribed family of sparse packings. This lemma is one of the key ingredients of our result and another companion paper on resolvable designs.
+  authors: ["Abhishek Methuku"]
+  responsible_maintainers: ["Abhishek Methuku"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B05", "05C65", "05C80"]
+sources:
+  - title: "Hitting times for designs in random hypergraphs"
+    authors: ["Dong Yeap Kang", "Hyunwoo Lee", "Abhishek Methuku"]
+    type: "paper"
+    relationship: "formalizes"
+    id: "Manuscript TeX source SHA-256 2db895da344cb9b0f6676a65f5a9038cfd5e9af73ec42a5aa393823c01301b55"
+    location: "Lemma 2 on page 5, Theorem 1 on page 4 and Corollary 3 on page 6."
+    note: >-
+      The title, abstract and byline were supplied separately from the
+      English manuscript used for the proofs.
+status:
+  scope: >-
+    The formalization proves the full prescribed-packing lemma, the simultaneous
+    hitting-time and online schedule assertions of Theorem 1, and the uniform binomial
+    estimate, complete-host limit and sharp threshold of Corollary 3. The comparison
+    isolates the two implications. Both resulting conclusions are also proved without
+    additional hypotheses in Solution.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex developed Lean 4 proofs from the English manuscript under human
+        direction. It adapted arguments, assembled proof dependencies, compared
+        the statements, ran local checks and wrote the proof guide.
+  notes: >-
+    Abhishek Methuku specified the principal results, the dependency structure
+    and the requirement to preserve the full shared lemma. The manuscript
+    authors are credited in the source entries.
+fidelity:
+  divergences: >-
+    The formal definitions use zero-based points and list positions. A finite hitting
+    time is represented by its graph. Lemma 2 includes (2.1) with repeated entries and
+    all tests, (2.2) and a single exceptional set for the schedule. The proof uses
+    alternative sampling, colouring, decomposition and binomial arguments. Some
+    stronger auxiliary statements in the appendices are outside the scope of this
+    development.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Codex checked the Lean statements against the supplied manuscript and ran
+    local proof checks. Independent human review of the correspondence with
+    the manuscript has not been recorded.
+alignment:
+  namespace: "Designs"
+  statements:
+    - source: "Lemma 2, including (2.1) and (2.2)"
+      lean: "Designs.lemmaTwo"
+      module: "OrdinaryDesigns.LemmaTwo"
+      status: "proved"
+      note: "Proved unconditionally."
+    - source: "Theorem 1"
+      lean: "Designs.theoremOne"
+      module: "Solution"
+      status: "proved"
+      note: "The comparison assumes exactly Lemma 2."
+    - source: "Theorem 1"
+      lean: "Designs.ordinary"
+      module: "Solution"
+      status: "proved"
+      note: "Supplies the proof of Lemma 2."
+    - source: "Corollary 3"
+      lean: "Designs.corollaryThree"
+      module: "Solution"
+      status: "proved"
+      note: "The comparison assumes exactly Theorem 1."
+    - source: "Corollary 3"
+      lean: "Designs.window_and_threshold"
+      module: "Solution"
+      status: "proved"
+      note: "Applies the corollary to the unconditional theorem."
