@@ -27,3 +27,6 @@ import OrdinaryDesigns
 #print axioms Designs.corollaryThree
 #print axioms Designs.independent_of_sampling_and_residual
 #print axioms Designs.prescribing_of_sampling_residual_draws
+#print axioms Designs.uniform_replenish
+#print axioms Designs.next_uniform
+#print axioms Designs.prescribing_of_three_inputs

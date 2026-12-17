@@ -52,7 +52,7 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 
 | Result | Checked Lean declaration | Remaining input |
 |---|---|---|
-| Lemma 2 | [`prescribing_of_lists_and_draws`](OrdinaryDesigns/Reduction.lean) | [`IndependentLists`](OrdinaryDesigns/Lists.lean) and [`MarkedDraws`](OrdinaryDesigns/Reduction.lean) |
+| Lemma 2 | [`prescribing_of_three_inputs`](OrdinaryDesigns/Marked.lean) | [`SamplePacking` and `SolveResidual`](OrdinaryDesigns/Completion.lean), [`ReservePositions`](OrdinaryDesigns/Marked.lean) |
 | Theorem 1 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
 | Corollary 3 | [`window_of_ordinary`](OrdinaryDesigns/CorollaryThree.lean) | Theorem 1 alone |
 
@@ -64,6 +64,8 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 4. [Incidence](OrdinaryDesigns/Incidence.lean), [Prohibitions](OrdinaryDesigns/Prohibitions.lean) and [Demands](OrdinaryDesigns/Demands.lean) prove the flag count, admissibility, the point-degree test with $J\ge4$ for $t\ge2$, divisibility after subtracting the actual loads, and reconstruction from fresh blocks.
 
 [Split](OrdinaryDesigns/Split.lean) and [Completion](OrdinaryDesigns/Completion.lean) further reduce Lemma 4 to `SamplePacking` and `SolveResidual`. They split each list into two independent parts, use the first to choose the packing and the second for the actual residual demands, and account for both errors. Neither input is proved yet.
+
+[Conditioning](OrdinaryDesigns/Conditioning.lean) proves the uniform law for each new list conditional on the seeds and all earlier lists. [Marked](OrdinaryDesigns/Marked.lean) derives the required experiment from the raw observations and their conditional counting law.
 
 The marked process still needs the high-probability checks in §§3–4, the conditional input law for the reserved coordinates, and the online coupling with the ordering. The independent-list estimate still needs the probabilistic sampling and residual-demand construction of §§5–13 and the appendices. In particular the deterministic incidence bounds alone do not give a random decomposition.
 
