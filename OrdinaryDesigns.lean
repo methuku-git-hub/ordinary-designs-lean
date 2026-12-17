@@ -2,7 +2,7 @@ module
 
 public import OrdinaryDesigns.PointResults
 public import OrdinaryDesigns.ComplexInduction
-public import OrdinaryDesigns.UniversalWords
+public import OrdinaryDesigns.PlaceCap
 
 public section
 namespace Designs

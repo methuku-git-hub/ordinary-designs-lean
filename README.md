@@ -172,6 +172,12 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 
 [Freeze](OrdinaryDesigns/Freeze.lean) fixes the first-colour status of the missing blocks. This costs at most a factor of two per missing block. [TileWords](OrdinaryDesigns/TileWords.lean) and [CorrectWords](OrdinaryDesigns/CorrectWords.lean) prove that choosing one auxiliary block per unused position corrects the omissions. [UniversalWords](OrdinaryDesigns/UniversalWords.lean) derives simultaneous support for every divisible state assignment from the placed graph, the realised words and the pruning probability bound. Producing these inputs and finding the auxiliary packing in the sample are separate steps.
 
+### Integral decompositions and the finite graph in Appendices G and D
+
+[SignedDecomposition](OrdinaryDesigns/SignedDecomposition.lean) proves that integral row weights satisfying all lower divisibility conditions are the shadow of integral block weights. The relative form preserves an upper bound on the number of points from a distinguished set, provided at least $k+t$ points are available outside it. [SignedBase](OrdinaryDesigns/SignedBase.lean) gives an inclusion–exclusion formula at $k+t$ points. [SignedLink](OrdinaryDesigns/SignedLink.lean) and [RelativeStep](OrdinaryDesigns/RelativeStep.lean) lift a decomposition of the link and subtract it before deleting the chosen point.
+
+[SignedProfile](OrdinaryDesigns/SignedProfile.lean) uses the relative form to realise each divisible tile state by a difference of two nonnegative profiles. [ProfileWalk](OrdinaryDesigns/ProfileWalk.lean) and [PhysicalWalk](OrdinaryDesigns/PhysicalWalk.lean) turn the profiles into reversible walks with private points. [FiniteCap](OrdinaryDesigns/FiniteCap.lean) constructs the finite connected graph with distinct prescriptions and a witnessing block for each edge. [PlaceCap](OrdinaryDesigns/PlaceCap.lean) transfers this construction to disjoint embedded copies and identifies their traces on the tiles.
+
 ### Strength one
 
 [BaseCase](OrdinaryDesigns/BaseCase.lean) proves the strength-one result assuming only `MatchingNibble`, the small-set survival and lower size estimates for a partial matching. [PointReduction](OrdinaryDesigns/PointReduction.lean) derives that input from the all-set survival estimate in `Nibble` at strength one. [UniformReduction](OrdinaryDesigns/UniformReduction.lean) proves `prescribing_of_nibble_and_reserve`. This is the step at which the two strength ranges first use the same partial-packing theorem.
