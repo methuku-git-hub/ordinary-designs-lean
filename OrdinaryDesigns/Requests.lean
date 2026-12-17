@@ -58,12 +58,11 @@ theorem covered_budget (ht : 1 ≤ t) (hk : t < k) (big : L*(d k t+1) ≤ A)
   exact (Nat.mul_le_mul_right _ big).trans bound
 
 theorem requests_at (hk : t < k) (ht : 1 ≤ t) (hn : 2*k ≤ n)
-    (ha : A ≤ n) (pos : 1 ≤ A) (big : 2*R*cost k ≤ A) (hf : 2*R*delta t F ≤ B n k t)
+    (ha : A ≤ n) (pos : 1 ≤ A) (big : 2*R*cost k ≤ A) (hf : ∀ e ∈ V, 2*R*degree F e.val ≤ B n k t)
     (small : 2*A^t * delta (t-1) V ≤ n) (sub : W ⊆ V) (room : L*(d k t+1) ≤ A)
     (rate : R = 2^(κ*(M+t))) : Residual.Reliable t κ M (Residual.Serve L V W F) := by
   intro m size
-  have b := fail_count (m := m) hk hn ha pos big
-    (fun e _ => (Nat.mul_le_mul_left _ (degree_le_delta F e)).trans hf) small sub
+  have b := fail_count (m := m) hk hn ha pos big hf small sub
   have power : n^M * n^t ≤ R^m := by
     rw [rate,← pow_add,← pow_mul]
     have z := Nat.pow_le_pow_left size (M+t)
@@ -98,7 +97,8 @@ theorem sparse_requests : Residual.SparseRequests := by
   have f := (Nat.mul_le_mul_right (delta t F)
     (show 2*R ≤ C by unfold C; omega)).trans hf
   exact requests_at hk ht (by omega) (by omega) (by unfold A; omega)
-    (by unfold A; omega) f small sub (by unfold A; omega) rfl
+    (by unfold A; omega) (fun e _ => (Nat.mul_le_mul_left _ (degree_le_delta F e)).trans f)
+    small sub (by unfold A; omega) rfl
 
 theorem prescribing_of_unit_near_checks (unit : Residual.UnitRows)
     (near : Residual.NearPacking) (checks : SparseChecks) : Prescribing :=

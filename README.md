@@ -19,7 +19,7 @@ theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing
 theorem corollaryThree : Ordinary → Window := window_of_ordinary
 ```
 
-The first line is the interface used by the comparison. The sharper reduction [`prescribing_of_reserve`](OrdinaryDesigns/MatchingStep.lean) now leaves only [`Residual.ReserveLinks`](OrdinaryDesigns/Higher.lean) for strengths at least two. The partial-packing theorem needed for the proof is unconditional.
+The first line is the interface used by the comparison. The sharper reduction [`prescribing_of_faces`](OrdinaryDesigns.lean) leaves [`Reserve.ThroughFaces`](OrdinaryDesigns/RowExceptions.lean) for strengths at least two. This input requires the construction of the reserve and the treatment of exceptional lower faces. The partial-packing theorem needed for the proof is unconditional.
 
 **All three results are unconditional at strength one.** [PointResults](OrdinaryDesigns/PointResults.lean) proves the following statements, including the explicit sharp threshold.
 
@@ -30,7 +30,7 @@ Designs.Points.corollaryThree (k : ℕ) : WindowAt k 1
 Designs.Points.sharp          (k : ℕ) : SharpThresholdAt k 1
 ```
 
-[ByStrength](OrdinaryDesigns/ByStrength.lean) checks by definitional equality that quantifying over both parameters gives the original Lemma 2 and Theorem 1. This preserves (2.1), (2.2), the order of all remaining quantifiers and the prefix requirement. The same checks for the limit and threshold appear in [Window](OrdinaryDesigns/Window.lean) and [Sharp](OrdinaryDesigns/Sharp.lean).
+[ByStrength](OrdinaryDesigns/ByStrength.lean) checks by definitional equality that quantifying over both parameters gives the original Lemma 2 and Theorem 1. This preserves (2.1), (2.2), the order of all remaining quantifiers and the prefix requirement. The same checks for the limit and threshold appear in [PointResults](OrdinaryDesigns/PointResults.lean).
 
 The [Paper II repository](https://github.com/methuku-git-hub/resolvable-designs-lean) imports `OrdinaryDesigns.Shared` from a pinned commit. Lemma 2 is the only mathematical result intended for export. Its statement does not mention the open input.
 
@@ -150,6 +150,8 @@ Thus the one remaining list result is [`UnitRows`](OrdinaryDesigns/Resources.lea
 ### The final extensions in §9
 
 [Higher](OrdinaryDesigns/Higher.lean) proves the one-copy decomposition estimate from two inputs for the higher-strength argument. `ReserveLinks` must build a reserve and handle exceptional faces and rows. `Nibble` must produce a distribution on partial packings with the required joint survival bound. [FiniteReduction](OrdinaryDesigns/FiniteReduction.lean) proves `prescribing_of_matching_and_reserve`. The matching input has been reduced to [`MatchLaw`](OrdinaryDesigns/Regular.lean), the conditional packing problem on a fixed near-regular labelled family in §8.3. [MatchingStep](OrdinaryDesigns/MatchingStep.lean) proves `MatchLaw` and hence `Nibble`. Only `ReserveLinks` remains open in this reduction. The strength-one argument uses a different completion.
+
+[TileAssembly](OrdinaryDesigns/TileAssembly.lean) proves property (b) of §13 from universal support on the tiles and the subset-sum conclusion for the correcting packing. The choice of the packing used for correction may depend on the deleted port set, while both available families are fixed beforehand. [RemoveRows](OrdinaryDesigns/RemoveRows.lean) bounds the change of density when sparse top rows are removed. [RowExceptions](OrdinaryDesigns/RowExceptions.lean) proves the step from `ThroughFaces` to `ReserveLinks` by serving all live rows in $Z$ on a fresh part of the lists.
 
 * [StarTests](OrdinaryDesigns/StarTests.lean) and [Survival](OrdinaryDesigns/Survival.lean) discard large leftover degrees and renormalize. At least half the mass survives. The argument counts the subsets of each star directly.
 * [Options](OrdinaryDesigns/Options.lean) and [Routes](OrdinaryDesigns/Routes.lean) give a fixed number of legal choices at each leftover row using the capacity argument. [Branching](OrdinaryDesigns/Branching.lean) proves the test bound for the uniform distribution on the resulting packings.

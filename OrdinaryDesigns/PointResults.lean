@@ -12,6 +12,9 @@ theorem prescribing_at_of_unit {k t : ℕ} (unit : Residual.UnitRowsAt k t) :
     (independent_at sample_packing (solve_at unit (near_at unit) sparse_requests))
     (draws_of_reserved (reserve_of_checks sparse_checks))
 
+theorem window_iff : Window ↔ ∀ k t, WindowAt k t := Iff.rfl
+theorem sharp_iff : SharpThreshold ↔ ∀ k t, SharpThresholdAt k t := Iff.rfl
+
 namespace Points
 
 /-- The entire assertion of Lemma 2 at strength one. -/
