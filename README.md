@@ -111,6 +111,14 @@ Thus the one remaining list result is [`UnitRows`](OrdinaryDesigns/Resources.lea
 * [Quantize](OrdinaryDesigns/Quantize.lean) gives integer multiplicities on any set of labels with at least half the mass. [Allocation](OrdinaryDesigns/Allocation.lean) and [Domination](OrdinaryDesigns/Domination.lean) prove that the successful output on every label has mass at most twice its original mass, averaged over the lists. The error bound is $n^{-M}$.
 * [Prepared](OrdinaryDesigns/Prepared.lean) uses the transfer theorem to finish a one-copy decomposition given a suitable distribution of completing packings from earlier columns. Constructing that distribution for general inputs remains open.
 
+### Fractional weights and the sparse sample in §§7–8
+
+[Fractional](OrdinaryDesigns/Fractional.lean) proves the fractional weight lemma. On a sufficiently dense complex with sparse forbidden blocks the weights vanish off the legal blocks, lie in $[1/(2B),2/B]$ on each legal block and sum to one through each row. [LocalCorrection](OrdinaryDesigns/LocalCorrection.lean) gives a local inverse by inclusion and exclusion on subsets of a row. [BalanceData](OrdinaryDesigns/BalanceData.lean) counts the admissible templates. [CorrectRows](OrdinaryDesigns/CorrectRows.lean) and [CorrectionBound](OrdinaryDesigns/CorrectionBound.lean) verify the exact equations and the size of the correction.
+
+[Thinning](OrdinaryDesigns/Thinning.lean) gives each list position an auxiliary bit. The probability that an entry at a given row is a specified incident block $T$ and is accepted is $w_T/2$. [IndependentBits](OrdinaryDesigns/IndependentBits.lean) proves the product formula and the projection to uniform lists. For $m$ entries per row the mean accepted degree, counted with multiplicity, is $m\binom kt/2$. [DegreeTail](OrdinaryDesigns/DegreeTail.lean) and [Atypical](OrdinaryDesigns/Atypical.lean) give simultaneous deviations and a bound on the maximum degree of the atypical rows through any lower face of size $t-1$.
+
+[JointTail](OrdinaryDesigns/JointTail.lean) uses a single exponential test for the presence of specified blocks and simultaneous deviations at specified rows. [NeighborWitness](OrdinaryDesigns/NeighborWitness.lean) extracts distinct witnesses and [NeighborCount](OrdinaryDesigns/NeighborCount.lean) bounds the upper tail for each root. This calculation allows the same list entry to contribute to both tests.
+
 ### The final extensions in §9
 
 [Higher](OrdinaryDesigns/Higher.lean) proves the one-copy decomposition estimate from two inputs for the higher-strength argument. `ReserveLinks` must build a reserve and handle exceptional faces and rows. `Nibble` must produce a distribution on partial packings with the required joint survival bound. Both remain open. The strength-one argument uses a different completion.
@@ -122,7 +130,9 @@ Thus the one remaining list result is [`UnitRows`](OrdinaryDesigns/Resources.lea
 
 ### Strength one
 
-[BaseCase](OrdinaryDesigns/BaseCase.lean) proves the strength-one result assuming only `MatchingNibble`, the small-set survival and lower size estimates for a partial matching. This input remains open. [Decomposition](OrdinaryDesigns/Decomposition.lean) combines the two strength ranges and records all three inputs to this proof of Lemma 2.
+[BaseCase](OrdinaryDesigns/BaseCase.lean) proves the strength-one result assuming only `MatchingNibble`, the small-set survival and lower size estimates for a partial matching. [PointReduction](OrdinaryDesigns/PointReduction.lean) derives that input from the all-set survival estimate in `Nibble` at strength one. [UniformReduction](OrdinaryDesigns/UniformReduction.lean) proves `prescribing_of_nibble_and_reserve`. The two open inputs are `Nibble` at all strengths and `ReserveLinks` at strength at least two.
+
+For a survival target $Y$, first protect $r=\lfloor n/(4Y)\rfloor+1$ uniformly chosen active points. Apply the partial-packing estimate with target $3Y$ to the rest. [AverageLists](OrdinaryDesigns/AverageLists.lean) counts failures in both orders, so for most lists at least two thirds of the choices of protected set work. [ProtectedSets](OrdinaryDesigns/ProtectedSets.lean) bounds the cost of requiring specified points to be protected. [ProtectedMatching](OrdinaryDesigns/ProtectedMatching.lean) then proves that the union of the protected points and the leftover points has size at least $n/(4Y)$ and that every set $S$ survives with probability at most $Y^{-|S|}$. This provides the part of the alternative estimate in §8 needed here.
 
 The matching argument uses equal classes on the leftover points, which divisibility permits. A table of $k-1$ permutations specifies a transversal partition. [Switch](OrdinaryDesigns/Switch.lean) changes one prescribed row and records the change injectively. [TransversalAvoidance](OrdinaryDesigns/TransversalAvoidance.lean) controls the loss from forbidden blocks meeting that row. [TableSpread](OrdinaryDesigns/TableSpread.lean) proves the bound for tests of every size using falling factorials.
 
