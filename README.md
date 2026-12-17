@@ -6,7 +6,7 @@ Lemma 2, Theorem 1 and Corollary 3 are proved in Lean with Mathlib. [Proof depen
 
 ## Abstract
 
-Fix integers $k>t\ge 1$ and $\lambda\ge 1$. Let $n$ tend to infinity through values satisfying the necessary divisibility conditions for a $t$-$(n,k,\lambda)$ design. Expose the $k$-subsets of an $n$-element set one at a time in a uniformly random order. We prove that, with high probability, a simple $t$-$(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. For $\lambda=1$, this determines the hitting time for Steiner systems.
+Fix integers $k>t\ge 1$ and $\lambda\ge 1$. Let $n$ tend to infinity through values satisfying the necessary divisibility conditions for a $t\text{-}(n,k,\lambda)$ design. Expose the $k$-subsets of an $n$-element set one at a time in a uniformly random order. We prove that, with high probability, a simple $t\text{-}(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. For $\lambda=1$, this determines the hitting time for Steiner systems.
 
 As a consequence, we determine the sharp threshold and the limiting probability throughout the critical window for the existence of such a design in the binomial random hypergraph. Write $N=\binom{n}{t}$ and $B=\binom{n-t}{k-t}$. For each fixed real $x$, if
 
