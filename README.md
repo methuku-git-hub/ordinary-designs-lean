@@ -192,7 +192,17 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 
 [TieBreak](OrdinaryDesigns/TieBreak.lean) and [Score](OrdinaryDesigns/Score.lean) select unique minimum-weight representatives by a numerical tie rule additive on disjoint supports. [RowRegions](OrdinaryDesigns/RowRegions.lean) joins rows in the same tile or packing block. [SplitComponents](OrdinaryDesigns/SplitComponents.lean) and [UniqueComponents](OrdinaryDesigns/UniqueComponents.lean) prove that every representative has a unique decomposition into compatible connected components.
 
-[PolymerDeletion](OrdinaryDesigns/PolymerDeletion.lean) proves the deletion estimate on finite regions. [PolymerMobius](OrdinaryDesigns/PolymerMobius.lean) and [PolymerSum](OrdinaryDesigns/PolymerSum.lean) prove the correction identity and the nonvanishing criterion. [FourierCriterion](OrdinaryDesigns/FourierCriterion.lean) deduces `Reserve.Adjust` from two explicit weighted bounds independent of the row set to be corrected. Proving the bounds for the selected packing remains part of the construction.
+[PolymerDeletion](OrdinaryDesigns/PolymerDeletion.lean) proves the deletion estimate on finite regions. [PolymerMobius](OrdinaryDesigns/PolymerMobius.lean) and [PolymerSum](OrdinaryDesigns/PolymerSum.lean) prove the correction identity and the nonvanishing criterion. [FourierCriterion](OrdinaryDesigns/FourierCriterion.lean) deduces `Reserve.Adjust` from two explicit weighted bounds independent of the row set to be corrected. The bounds are derived below.
+
+### The subset-sum theorem of Appendix H
+
+[SubsetTheorem](OrdinaryDesigns/SubsetTheorem.lean) proves the subset-sum theorem in the indicator form applied in §13. The set being corrected is any globally divisible subset of the row union containing the rows of the packing. The tile-size threshold precedes the choice of the density and is independent of the short-representation constant.
+
+* [LocalRecord](OrdinaryDesigns/LocalRecord.lean) and [TileMass](OrdinaryDesigns/TileMass.lean) divide points into disjoint groups of $k-t$ points. The nonzero entries meeting any one group determine the local test. Summing over records for a group with few entries gives both the minimum weight and an exponential estimate for the weighted sum.
+* [PeelTile](OrdinaryDesigns/PeelTile.lean) and [ComponentMass](OrdinaryDesigns/ComponentMass.lean) remove one tile of a connected test. Every remaining component touches the removed tile's neighbourhood. A product bound over possible roots controls their total weight.
+* [LightStars](OrdinaryDesigns/LightStars.lean) and [LocalShift](OrdinaryDesigns/LocalShift.lean) show that every component of a nonzero correction meets the same union of stars. [StarCriterion](OrdinaryDesigns/StarCriterion.lean) sums the corrections over the possible stars. [TileConditions](OrdinaryDesigns/TileConditions.lean) and [LowerStars](OrdinaryDesigns/LowerStars.lean) establish the two successive size thresholds.
+
+[TestedTiles](OrdinaryDesigns/TestedTiles.lean) applies the result to the third sample. The open inputs include finding the sampled packing with the detection property, the extension estimates, short global representations and closure. The subset conclusion for arbitrary signed vectors is outside the indicator case used here.
 
 ### Strength one
 
