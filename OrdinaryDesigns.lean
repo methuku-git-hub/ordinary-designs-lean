@@ -1,7 +1,7 @@
 module
 
 public import OrdinaryDesigns.PointResults
-public import OrdinaryDesigns.TestConstants
+public import OrdinaryDesigns.ProjectionLaw
 
 public section
 namespace Designs

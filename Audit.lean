@@ -601,3 +601,16 @@ import OrdinaryDesigns
 #print axioms Designs.Testing.Bounds.search_cost
 #print axioms Designs.Testing.Bounds.law
 #print axioms Designs.Testing.projections
+#print axioms Designs.Testing.Law.pair
+#print axioms Designs.Testing.Law.restrict
+#print axioms Designs.Testing.ValidPick.prepared
+#print axioms Designs.Testing.Fresh.count
+#print axioms Designs.Testing.Setup.branch_cost
+#print axioms Designs.Testing.Setup.routes
+#print axioms Designs.Testing.rate
+#print axioms Designs.Testing.Setup.pointwise
+#print axioms Designs.Testing.Setup.bad_set
+#print axioms Designs.Testing.local_tests
+#print axioms Designs.Testing.projection_law
+#print axioms Designs.Testing.pruning_law
+#print axioms Designs.Testing.prescribing
