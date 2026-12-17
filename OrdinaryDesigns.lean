@@ -1,7 +1,7 @@
 module
 
 public import OrdinaryDesigns.PointResults
-public import OrdinaryDesigns.ProjectionLaw
+public import OrdinaryDesigns.MaskSupply
 
 public section
 namespace Designs
