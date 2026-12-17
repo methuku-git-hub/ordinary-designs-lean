@@ -277,6 +277,12 @@ The argument for pairs of full rows uses a second moment. It proves the estimate
 * [MixedRows](OrdinaryDesigns/MixedRows.lean) and [RowCodegrees](OrdinaryDesigns/RowCodegrees.lean) bound the joint weight for two roots whose intersection is exactly the prescribed set. [RareOverlap](OrdinaryDesigns/RareOverlap.lean) and [InteractionMoment](OrdinaryDesigns/InteractionMoment.lean) control pairs sharing further points. [RowMoment](OrdinaryDesigns/RowMoment.lean) applies Cauchy–Schwarz.
 * [OneLoss](OrdinaryDesigns/OneLoss.lean) bounds the placements through a deleted row. [LossSupply](OrdinaryDesigns/LossSupply.lean) proves all lower pattern estimates at a root under a single weighted loss bound. [InfluenceBound](OrdinaryDesigns/InfluenceBound.lean) controls the sum of these losses for arbitrary root weights in $[0,1]$, with error coefficient fixed independently of the density.
 
+### Deletion and star closure
+
+[ChoiceHistory](OrdinaryDesigns/ChoiceHistory.lean) constructs a terminating run of the smallest-face rule. [PriorBound](OrdinaryDesigns/PriorBound.lean) considers the last choice through each intersection and controls all its predecessors. [LowCross](OrdinaryDesigns/LowCross.lean) charges incomparable pairs, [LowCharge](OrdinaryDesigns/LowCharge.lean) sums the costs in one layer and [LowTotal](OrdinaryDesigns/LowTotal.lean) proves the bound by descending induction.
+
+[StarClosure](OrdinaryDesigns/StarClosure.lean) proves the star closure assertion for every subfamily with the upper and lower star estimates inside a family satisfying the lower-face pair estimate for rows. The closure constant is independent of the density and tile size.
+
 ### Joining the two inputs
 
 [MissingFaces](OrdinaryDesigns/MissingFaces.lean) and [ConflictCount](OrdinaryDesigns/ConflictCount.lean) bound the number of placements lost to missing rows and forbidden blocks. [IsolatedTrials](OrdinaryDesigns/IsolatedTrials.lean) and [ManyOffers](OrdinaryDesigns/ManyOffers.lean) show that removing placements that share a row still leaves the required number with high probability.

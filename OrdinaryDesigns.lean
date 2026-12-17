@@ -3,7 +3,7 @@ module
 public import OrdinaryDesigns.PointResults
 public import OrdinaryDesigns.ReserveInputs
 public import OrdinaryDesigns.PatternPruning
-public import OrdinaryDesigns.InfluenceBound
+public import OrdinaryDesigns.StarClosure
 
 public section
 namespace Designs

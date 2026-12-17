@@ -570,3 +570,10 @@ import OrdinaryDesigns
 #print axioms Designs.Pattern.Counts.supply
 #print axioms Designs.Pattern.share_sum
 #print axioms Designs.Pattern.row_bound
+#print axioms Designs.Prune.LowRun.prior_bound
+#print axioms Designs.Prune.LowRun.cross_sum
+#print axioms Designs.Prune.LowRun.layer
+#print axioms Designs.Prune.low_total
+#print axioms Designs.Prune.low_budget
+#print axioms Designs.Prune.run
+#print axioms Designs.Prune.closure
