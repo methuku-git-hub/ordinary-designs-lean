@@ -99,7 +99,7 @@ theorem blocked_bound (hk : t ≤ k) (hn : 0 < n) (ha : A ≤ n)
   rw [prev,pow_succ,pow_succ] at b
   apply Nat.le_of_mul_le_mul_right _ pos
   calc
-    _ = A * ((blocked A V W Q S).card * n^r) := Nat.mul_assoc .. 
+    _ = A * ((blocked A V W Q S).card * n^r) := Nat.mul_assoc ..
     _ ≤ A * (2*A^r*(k*load V W Q S)) :=
       Nat.mul_le_mul_left _ (s.trans (Nat.mul_le_mul_left _ bound))
     _ = 2*k*(A^r*A*load V W Q S) := by ring
