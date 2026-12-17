@@ -4,6 +4,7 @@ public import OrdinaryDesigns.PointResults
 public import OrdinaryDesigns.ComplexInduction
 public import OrdinaryDesigns.PlaceCap
 public import OrdinaryDesigns.OfferedTiles
+public import OrdinaryDesigns.FourierCriterion
 
 public section
 namespace Designs

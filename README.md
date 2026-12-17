@@ -186,6 +186,14 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 
 [OfferedTiles](OrdinaryDesigns/OfferedTiles.lean) proves a finite sufficient condition for the reserve in `Trials.construct`. This alternative draws the entire enlarged tile at once and may discard trials after inspecting the outcome. The outstanding condition requires at least half the outcomes to admit offers, a sparse host, a dense colouring law and enough marks for pruning and the third sample. The existence of that law, the estimates for pruning and the proof of the third-sample property `Trials.Selection` are open.
 
+### Local divisibility and the Fourier sum in Appendix H
+
+[LocalChecks](OrdinaryDesigns/LocalChecks.lean) uses functions on rows with values in a common finite cyclic group. A test is local if it vanishes against every row set divisible on each tile. Single lower-face tests recover all the divisibility conditions. [SubsetInversion](OrdinaryDesigns/SubsetInversion.lean) proves the exact counting identity for subsets of a packing. [GlobalChecks](OrdinaryDesigns/GlobalChecks.lean) and [RepresentativeSum](OrdinaryDesigns/RepresentativeSum.lean) group the sum by global shifts and prove the contraction for each detecting block.
+
+[TieBreak](OrdinaryDesigns/TieBreak.lean) and [Score](OrdinaryDesigns/Score.lean) select unique minimum-weight representatives by a numerical tie rule additive on disjoint supports. [RowRegions](OrdinaryDesigns/RowRegions.lean) joins rows in the same tile or packing block. [SplitComponents](OrdinaryDesigns/SplitComponents.lean) and [UniqueComponents](OrdinaryDesigns/UniqueComponents.lean) prove that every representative has a unique decomposition into compatible connected components.
+
+[PolymerDeletion](OrdinaryDesigns/PolymerDeletion.lean) proves the deletion estimate on finite regions. [PolymerMobius](OrdinaryDesigns/PolymerMobius.lean) and [PolymerSum](OrdinaryDesigns/PolymerSum.lean) prove the correction identity and the nonvanishing criterion. [FourierCriterion](OrdinaryDesigns/FourierCriterion.lean) deduces `Reserve.Adjust` from two explicit weighted bounds independent of the row set to be corrected. Proving the bounds for the selected packing remains part of the construction.
+
 ### Strength one
 
 [BaseCase](OrdinaryDesigns/BaseCase.lean) proves the strength-one result assuming only `MatchingNibble`, the small-set survival and lower size estimates for a partial matching. [PointReduction](OrdinaryDesigns/PointReduction.lean) derives that input from the all-set survival estimate in `Nibble` at strength one. [UniformReduction](OrdinaryDesigns/UniformReduction.lean) proves `prescribing_of_nibble_and_reserve`. This is the step at which the two strength ranges first use the same partial-packing theorem.
