@@ -590,3 +590,14 @@ import OrdinaryDesigns
 #print axioms Designs.Prune.deletion
 #print axioms Designs.Prune.pruning
 #print axioms Designs.Prune.prescribing
+#print axioms Designs.Pattern.Counts.lost
+#print axioms Designs.Pattern.Counts.spoiled_moment
+#print axioms Designs.Pattern.Counts.spoiled_sets
+#print axioms Designs.Pattern.Counts.boxes
+#print axioms Designs.Pattern.Counts.risk
+#print axioms Designs.Testing.Law.by_box
+#print axioms Designs.Testing.Bounds.expense
+#print axioms Designs.Testing.Bounds.failed
+#print axioms Designs.Testing.Bounds.search_cost
+#print axioms Designs.Testing.Bounds.law
+#print axioms Designs.Testing.projections

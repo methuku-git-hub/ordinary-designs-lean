@@ -1,7 +1,7 @@
 module
 
 public import OrdinaryDesigns.PointResults
-public import OrdinaryDesigns.RemainingInputs
+public import OrdinaryDesigns.TestConstants
 
 public section
 namespace Designs
