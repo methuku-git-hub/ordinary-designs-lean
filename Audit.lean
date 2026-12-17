@@ -30,3 +30,10 @@ import OrdinaryDesigns
 #print axioms Designs.uniform_replenish
 #print axioms Designs.next_uniform
 #print axioms Designs.prescribing_of_three_inputs
+#print axioms Designs.Sampling.collisions
+#print axioms Designs.Sampling.mean_loss
+#print axioms Designs.Sampling.decay
+#check Designs.sample_packing
+#print axioms Designs.sample_packing
+#check Designs.prescribing_of_residual_and_reserve
+#print axioms Designs.prescribing_of_residual_and_reserve

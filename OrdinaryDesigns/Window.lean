@@ -56,14 +56,14 @@ theorem estimate_of_ordinary (ordinary : Ordinary) (hk : k > t) (ht : 1 ≤ t) (
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ F : Family n k, (delta t F : ℝ) ≤ η * B n k t →
       ∀ v, 1 ≤ v → v ≤ h → Admissible n k t v → ∀ p : ℝ, 0 ≤ p → p ≤ 1 →
       |bernoulli F p (HasDesign t v) - bernoulli F p (MinDegree t v)| < ε := by
-  obtain ⟨η, pos, hit⟩ := ordinary k t h hk ht hh
+  obtain ⟨η, pos, _, hit⟩ := ordinary k t h hk ht hh
   refine ⟨min η (1/4), lt_min pos (div_pos zero_lt_one Nat.ofNat_pos), min_le_right _ _, ?_⟩
   intro ε hε
   obtain ⟨r, hr⟩ := exists_nat_one_div_lt hε
   obtain ⟨n₀, _, large⟩ := hit (r+1) (Nat.succ_pos _)
   refine ⟨n₀, ?_⟩
   intro n hn F hf v hv vh adm p hp hp'
-  obtain ⟨_, Z, sub, bnd, good⟩ :=
+  obtain ⟨Z, sub, bnd, good⟩ :=
     large n hn F (hf.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) (Nat.cast_nonneg _)))
   have evt : Except (r+1) F (Hits t h) := ⟨Z,sub,bnd,fun w hw hz => (good w hw hz).1⟩
   have le := window_transfer hp hp' hv vh adm evt

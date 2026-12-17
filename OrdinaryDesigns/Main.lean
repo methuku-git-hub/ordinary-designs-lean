@@ -22,15 +22,18 @@ def Hits (t h : ℕ) (w : History n k) : Prop :=
     ∃ j, SigmaTime t v w j ∧ Tau t v w j
 
 /-- Theorem 1. The same good orderings work for every schedule. For each
-fixed forbidden family the rules are fixed before the ordering is sampled. -/
+fixed forbidden family the rules are chosen independently of the requested
+error bound, before the ordering is sampled. -/
 def Ordinary : Prop :=
   ∀ k t h : ℕ, k > t → t ≥ 1 → h ≥ 1 →
-    ∃ η : ℝ, 0 < η ∧ ∀ u : ℕ, 1 ≤ u →
+    ∃ η : ℝ, 0 < η ∧
+    ∃ Φ : (n : ℕ) → Family n k → (a : Schedule h) → Rules n k a,
+      ∀ u : ℕ, 1 ≤ u →
       ∃ n₀ : ℕ, k ≤ n₀ ∧ ∀ n ≥ n₀, ∀ F : Family n k,
         (delta t F : ℝ) ≤ η * B n k t →
-        ∃ Φ : (a : Schedule h) → Rules n k a, Except u F fun w =>
+        Except u F fun w =>
           Hits t h w ∧ ∀ a : Schedule h, Valid n k t a →
-            Success t a (fun _ _ => True) (Φ a) w
+            Success t a (fun _ _ => True) (Φ n F a) w
 
 end
 end Designs

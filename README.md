@@ -31,7 +31,7 @@ In (2.2), `Tau` means equality with a finite first rank. If the minimum is empty
 
 ## Proof entry point
 
-[TheoremOne.lean](OrdinaryDesigns/TheoremOne.lean) uses $K=1$ and the single empty packing. A union bound over the finite type of schedules gives one simultaneous event. At a single admissible index, a design forces the minimum degree, proving the reverse hitting-time inequality. The [comparison statement](Challenge.lean) has two deliberate proof holes in a separate module. It makes the natural-number lattice instance in `delta` explicit to match the term elaborated in the shared module. [Solution.lean](Solution.lean) imports only the proof modules.
+[TheoremOne.lean](OrdinaryDesigns/TheoremOne.lean) uses $K=1$ and the single empty packing. A union bound over the finite type of schedules gives one simultaneous event. Minimizing the number of failures fixes one system of rules for each order and host before the error tolerance is specified. At a single admissible index, a design forces the minimum degree, proving the reverse hitting-time inequality. The [comparison statement](Challenge.lean) has two deliberate proof holes in a separate module. It makes the natural-number lattice instance in `delta` explicit to match the term elaborated in the shared module. [Solution.lean](Solution.lean) imports only the proof modules.
 
 ```sh
 lake exe cache get
@@ -52,7 +52,7 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 
 | Result | Checked Lean declaration | Remaining input |
 |---|---|---|
-| Lemma 2 | [`prescribing_of_three_inputs`](OrdinaryDesigns/Marked.lean) | [`SamplePacking` and `SolveResidual`](OrdinaryDesigns/Completion.lean), [`ReservePositions`](OrdinaryDesigns/Marked.lean) |
+| Lemma 2 | [`prescribing_of_residual_and_reserve`](OrdinaryDesigns/Sampling.lean) | [`SolveResidual`](OrdinaryDesigns/Completion.lean) and [`ReservePositions`](OrdinaryDesigns/Marked.lean) |
 | Theorem 1 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
 | Corollary 3 | [`window_of_ordinary`](OrdinaryDesigns/CorollaryThree.lean) | Theorem 1 alone |
 
@@ -63,11 +63,17 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 3. [Counting](OrdinaryDesigns/Counting.lean) and [Reduction](OrdinaryDesigns/Reduction.lean) prove the conditional error bounds, the union bound and the choice of one fixed tape. [Refill](OrdinaryDesigns/Refill.lean) proves the joint array count and containment by a coordinatewise involution on a restricted batch paired with a fresh batch.
 4. [Incidence](OrdinaryDesigns/Incidence.lean), [Prohibitions](OrdinaryDesigns/Prohibitions.lean) and [Demands](OrdinaryDesigns/Demands.lean) prove the flag count, admissibility, the point-degree test with $J\ge4$ for $t\ge2$, divisibility after subtracting the actual loads, and reconstruction from fresh blocks.
 
-[Split](OrdinaryDesigns/Split.lean) and [Completion](OrdinaryDesigns/Completion.lean) further reduce Lemma 4 to `SamplePacking` and `SolveResidual`. They split each list into two independent parts, use the first to choose the packing and the second for the actual residual demands, and account for both errors. Neither input is proved yet.
+[Split](OrdinaryDesigns/Split.lean) and [Completion](OrdinaryDesigns/Completion.lean) further reduce Lemma 4 to `SamplePacking` and `SolveResidual`. They split each list into two independent parts, use the first to choose the packing and the second for the actual residual demands, and account for both errors. The sampling input now has an unconditional proof. The residual-demand input is open.
+
+[Sampling](OrdinaryDesigns/Sampling.lean) proves `sample_packing` directly for sampling with replacement. It gives the consequence of Lemma 11 needed for the first part of Lemma 4. The other variants of Lemma 11, including its output-law bound, are separate statements.
+
+* [Overlay](OrdinaryDesigns/Overlay.lean) overwrites one designated row per block of a packing in a single column of independent draws. For a pair of packings, a collision is encoded by one column and one extra letter for each common block.
+* [SecondMoment](OrdinaryDesigns/SecondMoment.lean) and [OneDraw](OrdinaryDesigns/OneDraw.lean) use Cauchy–Schwarz and (2.1) to bound the number of positions for which no small intersection suffices.
+* [Retry](OrdinaryDesigns/Retry.lean) and [Fragments](OrdinaryDesigns/Fragments.lean) keep a subset of each surviving position's original packing. Its union with the exposed columns covers some original packing. Iterating the contraction gives failure probability at most $n^{-2}$ for every $m$ with $n\le 2^{\kappa m}$, once $J$ is large enough.
 
 [Conditioning](OrdinaryDesigns/Conditioning.lean) proves the uniform law for each new list conditional on the seeds and all earlier lists. [Marked](OrdinaryDesigns/Marked.lean) derives the required experiment from the raw observations and their conditional counting law.
 
-The marked process still needs the high-probability checks in §§3–4, the conditional input law for the reserved coordinates, and the online coupling with the ordering. The independent-list estimate still needs the probabilistic sampling and residual-demand construction of §§5–13 and the appendices. In particular the deterministic incidence bounds alone do not give a random decomposition.
+The marked process still needs the high-probability checks in §§3–4, the conditional input law for the reserved coordinates, and the online coupling with the ordering. The independent-list estimate still needs the residual-demand construction of §§5–13 and the appendices. In particular the deterministic incidence bounds alone do not give a random decomposition.
 
 ### Corollary 3
 

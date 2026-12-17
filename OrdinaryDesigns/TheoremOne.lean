@@ -75,13 +75,32 @@ theorem simultaneous {F : Family n k}
   obtain ⟨Z, sub, bnd, ok⟩ := except_all hΦ
   exact ⟨Φ, Z, sub, bnd, fun w hw hz => ⟨hits_of_schedules (ok w hw hz), ok w hw hz⟩⟩
 
+/-- Minimize the number of failures across all simultaneous strategies.
+This works even though a strategy has arbitrary values off the legal prefixes. -/
+theorem best_rule {α : Type} (a : α) (F : Family n k) (ok : α → History n k → Prop) :
+    ∃ φ : α, ∀ u, (∃ ψ, Except u F (ok ψ)) → Except u F (ok φ) := by
+  classical
+  let P := fun m : ℕ => ∃ ψ, ∃ Z ⊆ orders F, Z.card = m ∧
+    ∀ w ∈ orders F, w ∉ Z → ok ψ w
+  have h : ∃ m, P m :=
+    ⟨_, a, orders F, Subset.refl _, rfl, fun _ hw hz => (hz hw).elim⟩
+  obtain ⟨φ,Z,sub,eq,good⟩ := Nat.find_spec h
+  refine ⟨φ,?_⟩
+  rintro u ⟨ψ,Y,sub',bnd,works⟩
+  have le : Z.card ≤ Y.card := eq.le.trans (Nat.find_min' h ⟨ψ,Y,sub',rfl,works⟩)
+  exact ⟨Z,sub,(Nat.mul_le_mul_left u le).trans bnd,good⟩
+
 /-- Paper I, Theorem 1 from the full Lemma 2. -/
 theorem ordinary_of_prescribing (lemmaTwo : Prescribing) : Ordinary := by
   intro k t h hkt ht hh
   obtain ⟨J, hj, prescribe⟩ := lemmaTwo k t h hkt ht hh
   have jp : (0 : ℝ) < J := Nat.cast_pos.mpr (by omega)
+  have best (n : ℕ) (F : Family n k) := best_rule
+    (α := (a : Schedule h) → Rules n k a) (fun _ _ _ => ∅) F
+    (fun φ w => Hits t h w ∧ ∀ a, Valid n k t a → Success t a (fun _ _ => True) (φ a) w)
+  choose Φ optimal using best
   refine ⟨min (J : ℝ)⁻¹ (1/4), lt_min (inv_pos.mpr jp)
-    (div_pos zero_lt_one (Nat.ofNat_pos)), ?_⟩
+    (div_pos zero_lt_one (Nat.ofNat_pos)), Φ, ?_⟩
   intro u hu
   obtain ⟨n₀, hn₀, bound⟩ := prescribe 1 (u * (Fintype.card (Schedule h) + 1))
     le_rfl (Nat.mul_pos hu (Nat.succ_pos _))
@@ -92,6 +111,7 @@ theorem ordinary_of_prescribing (lemmaTwo : Prescribing) : Ordinary := by
       (Nat.cast_nonneg _))
     rw [Nat.mul_one, ← Nat.cast_le (α := ℝ), Nat.cast_mul]
     exact (le_inv_mul_iff₀ jp).mp hle
+  apply optimal n F u
   apply simultaneous
   intro a va
   obtain ⟨Φ, Z, sub, bnd, ok⟩ := bound n hn a va F hf' (fun _ => {∅})
