@@ -93,3 +93,14 @@ import OrdinaryDesigns
 #print axioms Designs.Sampling.transfer
 #print axioms Designs.Residual.finish_prepared
 #print axioms Designs.Residual.solves_of_preparation
+#print axioms Designs.Branch.Fresh.advance
+#print axioms Designs.Extension.extension_family
+#print axioms Designs.Extension.sources
+#print axioms Designs.Extension.joint
+#print axioms Designs.Extension.cheap
+#print axioms Designs.Residual.absorb
+#print axioms Designs.Extension.bad_mass
+#print axioms Designs.Extension.condition
+#print axioms Designs.Residual.prepare_last
+#print axioms Designs.Residual.prepare_of_reserve
+#print axioms Designs.Residual.higher
