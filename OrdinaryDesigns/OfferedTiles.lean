@@ -22,8 +22,8 @@ variable {κ M D C H q a : ℕ} {F : Family n k} {G : Family n t}
 
 /-- All copies are drawn at once, including their private points. The
 set of offered positions may depend on the entire tape. -/
-def Offered (D C κ M q H a : ℕ) (U : Finset (Fin w))
-    (G : Family n t) (F : Family n k) (z : Tape n m w) :=
+def Supplied (D q H a : ℕ) (U : Finset (Fin w)) (G : Family n t) (F : Family n k)
+    (R : Finset (Family n t) → Family n t → Prop) (z : Tape n m w) :=
   ∃ (s : Finset (Fin m)) (f : ↥s → (Fin w ↪ Fin n)),
     (∀ i j, f i j = z (i.val,j)) ∧
     (∀ i j, i ≠ j → Disjoint (placed f t i) (placed f t j)) ∧
@@ -33,7 +33,25 @@ def Offered (D C κ M q H a : ℕ) (U : Finset (Fin w))
       SpreadSupply t q H (Rich (placedMask f k t U) W F σ a) ∧
       exp (-(σ^2 * Fintype.card ↥s)) <
         pr univ (1 / Fintype.card (Vertex k t U)) (Prunable
-          (fun i => (tile t U).map (place (f i) t)) σ (Ready D C κ M G F))
+          (fun i => (tile t U).map (place (f i) t)) σ R)
+
+def Offered (D C κ M q H a : ℕ) (U : Finset (Fin w))
+    (G : Family n t) (F : Family n k) (z : Tape n m w) :=
+  Supplied D q H a U G F (Ready D C κ M G F) z
+
+theorem Supplied.mono {R S : Finset (Family n t) → Family n t → Prop}
+    (s : Supplied D q H a U G F R z) (le : ∀ tiles A, R tiles A → S tiles A) :
+    Supplied D q H a U G F S z := by
+  obtain ⟨I,f,read,sep,clean,W,sub,small,σ,pos,bnd,spread,prob⟩ := s
+  refine ⟨I,f,read,sep,clean,W,sub,small,σ,pos,bnd,spread,prob.trans_le ?_⟩
+  have pc : 0 < (Fintype.card (Vertex k t U) : ℝ) := by
+    have : Nonempty (Vertex k t U) := ⟨⟨∅,.same _⟩⟩
+    exact Nat.cast_pos.mpr Fintype.card_pos
+  apply pr_mono (by positivity) ((div_le_one pc).mpr (by exact_mod_cast
+    (show 1 ≤ Fintype.card (Vertex k t U) from Nat.cast_pos.mp pc)))
+  intro Y _ ok V v loss
+  obtain ⟨B,b,h⟩ := ok V v loss
+  exact ⟨B,b,le _ _ h⟩
 
 theorem process (ht : t ≤ k) (tp : 1 ≤ t) (hq : 1 ≤ q) (ha : 1 ≤ a) (hp : 1 ≤ H)
     (big : 2^(3*κ*(q*width H (M*2+1) (q*a))) < n)

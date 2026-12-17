@@ -1,10 +1,7 @@
 module
 
 public import OrdinaryDesigns.PointResults
-public import OrdinaryDesigns.ComplexInduction
-public import OrdinaryDesigns.PlaceCap
-public import OrdinaryDesigns.OfferedTiles
-public import OrdinaryDesigns.ThirdSample
+public import OrdinaryDesigns.ReserveExperiment
 
 public section
 namespace Designs

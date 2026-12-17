@@ -184,7 +184,7 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 
 [TrialTests](OrdinaryDesigns/TrialTests.lean) draws the points of each whole enlarged tile independently, including its private points. It bounds the probability of specified blocks appearing in distinct trials. [TrialPrice](OrdinaryDesigns/TrialPrice.lean) proves that the bound suffices for the second sample even after retaining any half of the trial outcomes. [TrialSupports](OrdinaryDesigns/TrialSupports.lean) connects this estimate to the simultaneous tile states. [TrialFinish](OrdinaryDesigns/TrialFinish.lean) combines them with a third sample giving a correcting packing and many extensions. It allows the third step to discard whole tiles.
 
-[OfferedTiles](OrdinaryDesigns/OfferedTiles.lean) proves a finite sufficient condition for the reserve in `Trials.construct`. This alternative draws the entire enlarged tile at once and may discard trials after inspecting the outcome. The outstanding condition requires at least half the outcomes to admit offers, a sparse host, a dense colouring law and enough marks for pruning and the third sample. The existence of that law, the estimates for pruning and the proof of the third-sample property `Trials.Selection` are open.
+[OfferedTiles](OrdinaryDesigns/OfferedTiles.lean) proves a finite sufficient condition for the reserve in `Trials.construct`. This alternative draws the entire enlarged tile at once and may discard trials after inspecting the outcome. [ReserveExperiment](OrdinaryDesigns/ReserveExperiment.lean) proves `Trials.prescribing` from `Trials.Experiment` at every higher strength. This condition concerns the trials before any block lists are sampled. At least half of the trial outcomes must admit a sparse host with the required mask distribution and enough choices of marks that survive pruning. Establishing the colouring distribution and the estimates on the marked tiles remains open.
 
 ### Local divisibility and the Fourier sum in Appendix H
 
@@ -221,7 +221,7 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 
 ### From sampling to independent lists
 
-[ArrivalBound](OrdinaryDesigns/ArrivalBound.lean) proves a comparison for decreasing events on a single row. [Arrival](OrdinaryDesigns/Arrival.lean) differentiates the Bernoulli probability multiplied by $\\exp(Bx)$, where the inclusion probability is $1-\\exp(-x)$. The derivative is the sum of the same expressions after forcing each possible letter. Induction on the number of draws gives the comparison with sampling with replacement.
+[ArrivalBound](OrdinaryDesigns/ArrivalBound.lean) proves a comparison for decreasing events on a single row. [Arrival](OrdinaryDesigns/Arrival.lean) differentiates the Bernoulli probability multiplied by $\exp(Bx)$, where the inclusion probability is $1-\exp(-x)$. The derivative is the sum of the same expressions after forcing each possible letter. Induction on the number of draws gives the comparison with sampling with replacement.
 
 [ArrivalLists](OrdinaryDesigns/ArrivalLists.lean) uses the full list at each row and charges each block to one designated row in the comparison. [ListDetection](OrdinaryDesigns/ListDetection.lean) keeps the error bound uniform in the list length. [KeepExtensions](OrdinaryDesigns/KeepExtensions.lean) controls the loss of extension choices even at roots on discarded tiles. [DenseCandidates](OrdinaryDesigns/DenseCandidates.lean) now derives the third-sample property `Ready` from the dense hypotheses before sampling.
 
@@ -233,6 +233,12 @@ The construction permits up to $\binom{k}{t}$ reserved rows per tile. This is a 
 
 * [PickRows](OrdinaryDesigns/PickRows.lean) samples rows independently and drops all marks on tiles where the limit is exceeded. [MenuInfluence](OrdinaryDesigns/MenuInfluence.lean) bounds how many choices through a root are affected by changing one bit. [PatternTail](OrdinaryDesigns/PatternTail.lean) and [MenuPattern](OrdinaryDesigns/MenuPattern.lean) give a common choice with enough extensions and few losses at every row.
 * [MarkedBudget](OrdinaryDesigns/MarkedBudget.lean) bounds the weight of a test on the reserved rows. [MenuSelection](OrdinaryDesigns/MenuSelection.lean) deduces the dense inputs needed for sampling. The detection coefficient and closure constant precede the tile size. The deletion tolerance can be fixed after the extension count is known.
+
+### Stability of the estimates under deletions
+
+[TileEstimates](OrdinaryDesigns/TileEstimates.lean) reduces the third sample to estimates on the original pruned tiles with no forbidden blocks. [BannedTiles](OrdinaryDesigns/BannedTiles.lean) bounds the losses in degrees, extension choices and detecting blocks due to the forbidden family.
+
+[LiftChecks](OrdinaryDesigns/LiftChecks.lean) shows that a global check on the surviving tiles is the restriction of a global check of at most three times its weight. Extend by zero, subtract a minimum-weight representative and restrict again. Each iteration halves the residual weight because all detecting blocks of the extension must meet a deleted row. [StableStars](OrdinaryDesigns/StableStars.lean) transfers the short representations and closure. [StableDetection](OrdinaryDesigns/StableDetection.lean) bounds the number of lost tests at every surviving row by the maximum degree of the deleted rows in codimension one. Consequently the dense projection estimates in Appendix G are needed only on the initial pruned union.
 
 ### Strength one
 

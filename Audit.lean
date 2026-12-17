@@ -482,3 +482,13 @@ import OrdinaryDesigns
 #print axioms Designs.Trimming.keep_density
 #print axioms Designs.Trimming.menu_selection
 #print axioms Designs.Trials.third_sample
+#print axioms Designs.Fourier.lift_global
+#print axioms Designs.Fourier.stable_stars
+#print axioms Designs.Fourier.lost_legal
+#print axioms Designs.Fourier.stable_detection
+#print axioms Designs.Trials.ban_tests
+#print axioms Designs.Trials.ban_extensions
+#print axioms Designs.Trials.ready_of_estimates
+#print axioms Designs.Trials.construction
+#print axioms Designs.Trials.reserves
+#print axioms Designs.Trials.prescribing
