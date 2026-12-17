@@ -76,3 +76,13 @@ import OrdinaryDesigns
 #print axioms Designs.Draw.checks_of_typical
 #print axioms Designs.sparseChecks_of_marked
 #print axioms Designs.prescribing_of_unit_and_marked
+#print axioms Designs.Draw.lower_mass
+#print axioms Designs.Draw.double_progress
+#print axioms Designs.Draw.cluster_estimate
+#print axioms Designs.Draw.roots_estimate
+#print axioms Designs.Draw.vacant
+#print axioms Designs.Draw.bound
+#print axioms Designs.Draw.envelope_limit
+#print axioms Designs.marked_estimate
+#print axioms Designs.sparse_checks
+#print axioms Designs.prescribing_of_unit

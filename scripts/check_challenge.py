@@ -33,26 +33,16 @@ variable {n k t h m : ℕ} {a : Schedule h}
 
 """
 expected += part("Lists", "/-- One entry", "/-- (3.2)")
-expected += part("Refill", "abbrev Batch", "def replenish")
 expected += part("Demands", "def Divisible", "theorem remaining_divisible")
-expected += part("Reduction", "abbrev Sample", "/-- The marks")
 expected += "namespace Residual\n"
 expected += part("Resources", "/-- A supply", "theorem Reliable.mono")
 expected += part("Resources", "/-- Realize", "theorem fill_mono")
 expected += part("Resources", "/-- Uniform estimate", "end\nend Designs.Residual")
-expected += "end Residual\n\nnamespace Draw\n\n"
-expected += part("DrawPrefix", "def through", "theorem through_mono")
-expected += part("DrawPrefix", "def words", "theorem mem_words")
-expected += part("Tape", "def tapes", "def space")
-expected += "section\n"
-expected += part("Replacement", "variable {α γ", "/-- Fixing one")
-expected += "end\n\n"
-expected += part("Checks", "/-- Checks on", "theorem couple")
-expected += part("Checks", "end Draw", "theorem reserve_of_checks")
+expected += "end Residual\n\n"
 expected += """end
 
-/-- Reduction of Lemma 2. Both missing inputs remain explicit. -/
-theorem lemmaTwoReduction : Residual.UnitRows → SparseChecks → Prescribing := by
+/-- Reduction of Lemma 2. Only the one-copy list decomposition remains open. -/
+theorem lemmaTwoReduction : Residual.UnitRows → Prescribing := by
   sorry
 
 /-- Theorem 1 conditional on Lemma 2. -/

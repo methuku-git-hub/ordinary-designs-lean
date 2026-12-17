@@ -1,14 +1,14 @@
 module
 
 public import OrdinaryDesigns.CorollaryThree
-public import OrdinaryDesigns.Near
+public import OrdinaryDesigns.SparseChecks
 
 public section
 namespace Designs
 
-/-- Reduction of Lemma 2. Both missing inputs remain explicit. -/
-theorem lemmaTwoReduction : Residual.UnitRows → SparseChecks → Prescribing :=
-  prescribing_of_unit_and_checks
+/-- Reduction of Lemma 2. Only the one-copy list decomposition remains open. -/
+theorem lemmaTwoReduction : Residual.UnitRows → Prescribing :=
+  prescribing_of_unit
 
 /-- Paper I, Theorem 1 assuming Lemma 2. -/
 theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing

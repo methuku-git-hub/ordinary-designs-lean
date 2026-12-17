@@ -1,6 +1,6 @@
 # Hitting times for designs of fixed index in Lean
 
-This repository develops Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, using Lean 4 and Mathlib. The formal target shared with Paper II is [`Designs.Prescribing`](OrdinaryDesigns/Shared.lean). **The proof of Lemma 2 is open.** The [Lean proofs](Solution.lean) reduce Lemma 2 to two explicit intermediate results, prove Theorem 1 assuming only Lemma 2, and prove Corollary 3 assuming only Theorem 1.
+This repository develops Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, using Lean 4 and Mathlib. The formal target shared with Paper II is [`Designs.Prescribing`](OrdinaryDesigns/Shared.lean). **The proof of Lemma 2 is open.** The [Lean proofs](Solution.lean) reduce Lemma 2 to the one-copy decomposition problem, prove Theorem 1 assuming only Lemma 2, and prove Corollary 3 assuming only Theorem 1.
 
 ## Proof dependencies
 
@@ -8,18 +8,18 @@ The goal is an unconditional proof of Lemma 2. Theorem 1 and Corollary 3 are sta
 
 | Paper I | Checked result | Hypotheses still used |
 |---|---|---|
-| Lemma 2, p. 5 | [`prescribing_of_unit_and_checks`](OrdinaryDesigns/Near.lean) | [`Residual.UnitRows`](OrdinaryDesigns/Resources.lean) and [`SparseChecks`](OrdinaryDesigns/Checks.lean), both open |
+| Lemma 2, p. 5 | [`prescribing_of_unit`](OrdinaryDesigns/SparseChecks.lean) | [`Residual.UnitRows`](OrdinaryDesigns/Resources.lean) (open) |
 | Theorem 1, p. 4 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
 | Corollary 3, p. 6 | [`window_of_ordinary`](OrdinaryDesigns/CorollaryThree.lean) | Theorem 1 alone |
 
 ```lean
-theorem lemmaTwoReduction : Residual.UnitRows → SparseChecks → Prescribing :=
-  prescribing_of_unit_and_checks
+theorem lemmaTwoReduction : Residual.UnitRows → Prescribing :=
+  prescribing_of_unit
 theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing
 theorem corollaryThree : Ordinary → Window := window_of_ordinary
 ```
 
-The [Paper II repository](https://github.com/methuku-git-hub/resolvable-designs-lean) imports `OrdinaryDesigns.Shared` from a pinned commit. Lemma 2 is the only mathematical result intended for export. Its statement does not mention either of the two open inputs.
+The [Paper II repository](https://github.com/methuku-git-hub/resolvable-designs-lean) imports `OrdinaryDesigns.Shared` from a pinned commit. Lemma 2 is the only mathematical result intended for export. Its statement does not mention the open input.
 
 ## The mathematical statement
 
@@ -84,7 +84,14 @@ The comparison covers all three implications listed above. The third-party depen
 
 [Shuffle](OrdinaryDesigns/Shuffle.lean), [DrawPrefix](OrdinaryDesigns/DrawPrefix.lean) and [Tape](OrdinaryDesigns/Tape.lean) prove the online coupling by a bijection on a uniform word and a uniform allowed ordering. A new allowed block uses the next entry of the ordering. Old and forbidden draws leave the ordering untouched. The proof includes replay up to each draw position, conversion to distinct-block rank and the exact count for every event. [Replacement](OrdinaryDesigns/Replacement.lean) derives the reserved law from the ability to overwrite the selected coordinates and restore them while preserving the observed data.
 
-[Checks](OrdinaryDesigns/Checks.lean) joins these arguments. What remains for the marked process is to construct the observable checks and seeds, prove that the reserved slots permit the replacements, and bound the probability of failure under independent draws as in §§3–4.1. These requirements form `SparseChecks`. In particular the passing observations have to allow replacements even when the high-probability event used for the estimates is not observable.
+### Sparse exceptional rows
+
+[**SparseChecks**](OrdinaryDesigns/SparseChecks.lean) proves the marked-process input unconditionally. [Checks](OrdinaryDesigns/Checks.lean) uses it in the coupling to orderings.
+
+* [Cuts](OrdinaryDesigns/Cuts.lean) proves the stopping and prefix properties. [Stock](OrdinaryDesigns/Stock.lean) reserves $h$ distinct early blocks at each well-supplied exceptional root. For the other roots, isolation allows [Pools](OrdinaryDesigns/Pools.lean) to use all incident blocks as they arrive. [Slices](OrdinaryDesigns/Slices.lean) removes earlier choices before each stage.
+* [Marks](OrdinaryDesigns/Marks.lean) and [Slots](OrdinaryDesigns/Slots.lean) find disjoint uninspected positions. [Overwrite](OrdinaryDesigns/Overwrite.lean) and [Observe](OrdinaryDesigns/Observe.lean) prove the reversible replacement and replay laws. [FlagTape](OrdinaryDesigns/FlagTape.lean) and [ObservableChecks](OrdinaryDesigns/ObservableChecks.lean) transfer the counts exactly to the sample space used in the ordering argument.
+* [LowerTail](OrdinaryDesigns/LowerTail.lean) handles adaptive increments with exposed positions. [Increment](OrdinaryDesigns/Increment.lean) counts distinct allowed blocks directly. [Paths](OrdinaryDesigns/Paths.lean) and [Crowding](OrdinaryDesigns/Crowding.lean) count paths allowing reuse of exposed draws. [ManyRoots](OrdinaryDesigns/ManyRoots.lean) uses a fixed factorial moment for the simultaneous bound on all assignments. [Vacancy](OrdinaryDesigns/Vacancy.lean) proves the second-moment estimate at the lower cut.
+* [FiniteBound](OrdinaryDesigns/FiniteBound.lean) combines these estimates. [ClockBounds](OrdinaryDesigns/ClockBounds.lean) chooses the cut positions and list lengths. [Envelope](OrdinaryDesigns/Envelope.lean) proves that the uniform error bound tends to zero. [DrawConstants](OrdinaryDesigns/DrawConstants.lean) checks the order of choices, including the list exponent before the forbidden-family tolerance.
 
 ### Bounded demands
 
