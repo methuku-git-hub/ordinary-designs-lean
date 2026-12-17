@@ -18,25 +18,29 @@ variable {α ι : Type} {A : Finset α} {I : Finset ι} {V : ι → Finset α}
 
 variable {u : ℝ}
 
-theorem quadratic (_hp : 0 ≤ p) (hp' : p ≤ 1) (up : 0 ≤ u) (cp : 0 ≤ C)
-    (small : ∀ i ∈ I, ((V i).card:ℝ) ≤ C)
+theorem quadratic (hp : 0 ≤ p) (up : 0 ≤ u) (cp : 0 ≤ C)
+    (small : ∀ i ∈ I, p*((V i).card:ℝ) ≤ C)
     (ap : 0 ≤ a) (limit : ∀ x ∈ A, a*(hits I V x).card ≤ C*u) :
     ∑ x ∈ A, p*(a*(hits I V x).card)^2 ≤ C*u*a*(I.card*C) := by
-  apply le_trans _ (mul_le_mul_of_nonneg_left (total_hits A small)
-    (show 0 ≤ C*u*a by positivity))
-  rw [mul_sum]
+  have total : p * ∑ x ∈ A, ((hits I V x).card : ℝ) ≤ I.card*C := by
+    rcases hp.eq_or_lt with h|h
+    · rw [← h,zero_mul]; positivity
+    apply (mul_le_mul_of_nonneg_left (total_hits A (C := C/p)
+      (fun i m => (le_div_iff₀' h).mpr (small i m))) h.le).trans_eq
+    field_simp
+  apply le_trans _ (mul_le_mul_of_nonneg_left total (show 0 ≤ C*u*a by positivity))
+  rw [mul_sum,mul_sum]
   apply sum_le_sum
   intro x h
-  rw [mul_assoc (C*u),sq]
-  exact (mul_le_of_le_one_left (by positivity) hp').trans
-    (mul_le_mul_of_nonneg_right (limit x h) (by positivity))
+  rw [sq,mul_left_comm (C*u*a) p,mul_assoc (C*u)]
+  exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (limit x h) (by positivity)) hp
 
-/-- Independent bits, with each event reading a bounded number of bits
-and each bit read by at most C/n of the events. -/
-theorem tail (hp : 0 ≤ p) (hp' : p ≤ 1) (up : 0 < u) (cp : 0 ≤ C)
+/-- A bound on the expected number of bits read suffices even for
+events that inspect many independent rare bits. -/
+theorem sparse_tail (hp : 0 ≤ p) (hp' : p ≤ 1) (up : 0 < u) (cp : 0 ≤ C)
     (one : C*u ≤ 1) (budget : 2*C^2*u ≤ δ)
     (ne : I.Nonempty) (use : Uses I V P)
-    (small : ∀ i ∈ I, ((V i).card:ℝ) ≤ C)
+    (small : ∀ i ∈ I, p*((V i).card:ℝ) ≤ C)
     (rare : ∀ x ∈ A, n*((hits I V x).card:ℝ) ≤ C*I.card)
     (low : ∀ i ∈ I, s ≤ pr A p (P i)) :
     pr A p (fun X => count I P X < (s-δ)*I.card) ≤ exp (-(u*δ/2*n)) := by
@@ -64,13 +68,23 @@ theorem tail (hp : 0 ≤ p) (hp' : p ≤ 1) (up : 0 < u) (cp : 0 ≤ C)
   apply (mul_le_mul_iff_right₀ (exp_pos r)).mp
   apply (le.trans z).trans
   rw [← exp_add,exp_le_exp,Coin.linear]
-  have upper := quadratic hp hp' up.le cp small ap lim
+  have upper := quadratic hp up.le cp small ap lim
   have v := mul_le_mul_of_nonpos_left (mean_count A p low) (neg_nonpos.mpr ap)
   apply (add_le_add v upper).trans
   unfold r
   calc
     _ = -a*((s-δ)*I.card) + (C^2*u-δ)*(a*I.card) := by ring
     _ ≤ _ := by rw [eq]; linarith [mul_le_mul_of_nonneg_right budget (show 0 ≤ u*n by positivity)]
+
+theorem tail (hp : 0 ≤ p) (hp' : p ≤ 1) (up : 0 < u) (cp : 0 ≤ C)
+    (one : C*u ≤ 1) (budget : 2*C^2*u ≤ δ)
+    (ne : I.Nonempty) (use : Uses I V P)
+    (small : ∀ i ∈ I, ((V i).card:ℝ) ≤ C)
+    (rare : ∀ x ∈ A, n*((hits I V x).card:ℝ) ≤ C*I.card)
+    (low : ∀ i ∈ I, s ≤ pr A p (P i)) :
+    pr A p (fun X => count I P X < (s-δ)*I.card) ≤ exp (-(u*δ/2*n)) := by
+  apply sparse_tail hp hp' up cp one budget ne use _ rare low
+  exact fun i m => (mul_le_of_le_one_left (Nat.cast_nonneg _) hp').trans (small _ m)
 
 theorem constants (cp : 0 < C) (dp : 0 < δ) :
     ∃ u : ℝ, 0 < u ∧ C*u ≤ 1 ∧ 2*C^2*u ≤ δ := by

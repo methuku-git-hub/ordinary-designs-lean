@@ -3,6 +3,7 @@ module
 public import OrdinaryDesigns.PointResults
 public import OrdinaryDesigns.ReserveExperiment
 public import OrdinaryDesigns.ProbeTiles
+public import OrdinaryDesigns.BernoulliTrials
 
 public section
 namespace Designs

@@ -507,3 +507,15 @@ import OrdinaryDesigns
 #print axioms Designs.Fourier.Probe.find
 #print axioms Designs.Fourier.Probe.Law.projection
 #print axioms Designs.Fourier.Probe.Law.estimates
+#print axioms Designs.Pattern.sparse_tail
+#print axioms Designs.Pattern.hit_low
+#print axioms Designs.Pattern.hit_high
+#print axioms Designs.Pattern.regular_all
+#print axioms Designs.Pattern.uniform_high
+#print axioms Designs.Pattern.multiplicity_count
+#print axioms Designs.Pattern.reference_sample
+#print axioms Designs.Pattern.thin
+#print axioms Designs.Pattern.subsample
+#print axioms Designs.Trials.tape_transfer
+#print axioms Designs.Trials.bernoulli_trials
+#print axioms Designs.Trials.mark_transfer
