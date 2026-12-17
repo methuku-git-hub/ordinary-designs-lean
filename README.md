@@ -214,7 +214,7 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 
 ### Sampling and trimming in §12
 
-[SparseDetection](OrdinaryDesigns/SparseDetection.lean) proves `Trimming.sparse_detection` for independent Bernoulli sampling. Given the dense degree and detection estimates after setting aside one row per tile, with error at most $n^{-q}$ one may discard whole tiles with arbitrarily small prescribed maximum $(t-1)$-degree relative to $n$. The surviving candidates detect all representatives in proportion to the degree scale. The sampling coefficient and error exponent are arbitrary after the choice of tile size.
+[SparseDetection](OrdinaryDesigns/SparseDetection.lean) proves `Trimming.sparse_detection` for independent Bernoulli sampling. Given the dense degree and detection estimates after reserving at most $\binom{k}{t}$ rows per tile, with error at most $n^{-q}$ one may discard whole tiles with arbitrarily small prescribed maximum $(t-1)$-degree relative to $n$. The surviving candidates detect all representatives in proportion to the degree scale. The sampling coefficient and error exponent are arbitrary after the choice of tile size.
 
 * [LargeDetection](OrdinaryDesigns/LargeDetection.lean) bounds failures on connected representatives of sufficiently large weight, using the same weighted counts as for packing selection. [RetainChecks](OrdinaryDesigns/RetainChecks.lean) shows that zero extension preserves the representative including its tie rule. [RetainedDetection](OrdinaryDesigns/RetainedDetection.lean) counts blocks through exactly one nonzero row for bounded weights.
 * [DegreeDeviation](OrdinaryDesigns/DegreeDeviation.lean) bounds deviations of sums of degrees in the presence of a forced set of sampled blocks. [ReachScale](OrdinaryDesigns/ReachScale.lean) and [TrimRows](OrdinaryDesigns/TrimRows.lean) bound the blocks lost at any surviving row. [TotalDeletion](OrdinaryDesigns/TotalDeletion.lean) controls the deleted rows through every lower face of size $t-1$.
@@ -224,6 +224,15 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 [ArrivalBound](OrdinaryDesigns/ArrivalBound.lean) proves a comparison for decreasing events on a single row. [Arrival](OrdinaryDesigns/Arrival.lean) differentiates the Bernoulli probability multiplied by $\\exp(Bx)$, where the inclusion probability is $1-\\exp(-x)$. The derivative is the sum of the same expressions after forcing each possible letter. Induction on the number of draws gives the comparison with sampling with replacement.
 
 [ArrivalLists](OrdinaryDesigns/ArrivalLists.lean) uses the full list at each row and charges each block to one designated row in the comparison. [ListDetection](OrdinaryDesigns/ListDetection.lean) keeps the error bound uniform in the list length. [KeepExtensions](OrdinaryDesigns/KeepExtensions.lean) controls the loss of extension choices even at roots on discarded tiles. [DenseCandidates](OrdinaryDesigns/DenseCandidates.lean) now derives the third-sample property `Ready` from the dense hypotheses before sampling.
+
+### Reserving rows for extensions
+
+[ThirdSample](OrdinaryDesigns/ThirdSample.lean) proves `Trials.third_sample` from the conditions in `Trials.Pruned`. These are conditions on the tiles before selecting any extension rows. They include the dense degree and detection bounds, enough extensions at every clean row and the persistence of short representations and closure under small deletions.
+
+The construction permits up to $\binom{k}{t}$ reserved rows per tile. This is a variation on the manuscript's choice of one row. It allows the same extension to use several rows from a single tile. The simultaneous deletion property of the reserve is unchanged.
+
+* [PickRows](OrdinaryDesigns/PickRows.lean) samples rows independently and drops all marks on tiles where the limit is exceeded. [MenuInfluence](OrdinaryDesigns/MenuInfluence.lean) bounds how many choices through a root are affected by changing one bit. [PatternTail](OrdinaryDesigns/PatternTail.lean) and [MenuPattern](OrdinaryDesigns/MenuPattern.lean) give a common choice with enough extensions and few losses at every row.
+* [MarkedBudget](OrdinaryDesigns/MarkedBudget.lean) bounds the weight of a test on the reserved rows. [MenuSelection](OrdinaryDesigns/MenuSelection.lean) deduces the dense inputs needed for sampling. The detection coefficient and closure constant precede the tile size. The deletion tolerance can be fixed after the extension count is known.
 
 ### Strength one
 

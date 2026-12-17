@@ -24,7 +24,7 @@ structure DenseTests (M : ℕ) [NeZero M] (tiles : Finset (Family n t)) (A P : F
     (K : Family n k) (c D : ℝ) : Prop where
   inc : covered t K ⊆ A
   free : Disjoint (covered t K) P
-  one : OneRow tiles P
+  one : RowCap k tiles P
   upper : (delta t K:ℝ) ≤ D
   lower : ∀ e ∈ A \ P, c*D ≤ degree K e.val
   detects : Detect M tiles A K (c*D)
@@ -59,7 +59,7 @@ theorem row_accuracy (dense : DenseTests M tiles A P K c D)
     mul_le_mul_of_nonneg_right cp (mul_nonneg hp dp)]
 
 theorem sample_ok (ht : t ≤ k) (tp : 1 ≤ t)
-    (sep : SeparateTiles tiles) (sh : Shape h tiles) (large : 2*t*(k-t) ≤ h)
+    (sep : SeparateTiles tiles) (sh : Shape h tiles) (large : 2*b k t*t*(k-t) ≤ h)
     (sub : ∀ T ∈ tiles, T ⊆ A) (cover : ∀ e ∈ A, ∃ T ∈ tiles, e ∈ T)
     (dense : DenseTests M tiles A P K c D) (hp : 0 ≤ p) (cp : 0 < c) (cs : c ≤ 1)
     (scale : 1 ≤ p*D) (q : Q ⊆ K) (co : Draw.Codegrees L t Q)

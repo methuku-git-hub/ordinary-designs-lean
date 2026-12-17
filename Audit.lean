@@ -472,3 +472,13 @@ import OrdinaryDesigns
 #print axioms Designs.Trimming.keep_many
 #print axioms Designs.Trials.dense_to_sample
 #print axioms Designs.Trials.ready_of_dense
+#print axioms Designs.Pattern.tail
+#print axioms Designs.Trimming.cap
+#print axioms Designs.Trimming.can_pick
+#print axioms Designs.Trimming.read_count
+#print axioms Designs.Trimming.row_tail
+#print axioms Designs.Trimming.all_rows
+#print axioms Designs.Trimming.light_cap
+#print axioms Designs.Trimming.keep_density
+#print axioms Designs.Trimming.menu_selection
+#print axioms Designs.Trials.third_sample

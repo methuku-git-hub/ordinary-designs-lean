@@ -33,7 +33,7 @@ variable {P : Family n t} {L s h : ℕ} {kept : Finset (Family n t)}
 count blocks meeting exactly one of its nonzero rows. No selected block
 can contribute to two different components of the larger sample. -/
 theorem retained_detection (ht : t ≤ k) (tp : 1 ≤ t) (sh : Shape h tiles)
-    (large : 2*t*(k-t) ≤ h) (one : OneRow tiles P)
+    (large : 2*b k t*t*(k-t) ≤ h) (one : RowCap k tiles P)
     (sep : SeparateTiles tiles) (sub : ∀ T ∈ tiles, T ⊆ A)
     (cover : ∀ e ∈ A, ∃ T ∈ tiles, e ∈ T)
     (keep : Retains tiles kept A V) (q : Q ⊆ K)

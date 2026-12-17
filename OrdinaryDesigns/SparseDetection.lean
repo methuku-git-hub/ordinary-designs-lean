@@ -27,7 +27,7 @@ theorem sparse_detection (ht : t < k) (tp : 1 ≤ t) (M : ℕ) [NeZero M]
       (∀ e ∈ A, ∃ T ∈ tiles, e ∈ T) → DenseTests M tiles A P K c D →
       0 ≤ p → p ≤ 1 → p*B n k t ≤ log n → ρ*log n ≤ p*D →
       pr K p (fun Q => ¬Sampled M tiles A K ξ (c/16) Q) ≤ ((n:ℝ)^q)⁻¹ := by
-  filter_upwards [large_detection ht tp M cp,eventually_ge_atTop (2*t*(k-t))] with h test large
+  filter_upwards [large_detection ht tp M cp,eventually_ge_atTop (2*b k t*t*(k-t))] with h test large
   intro ρ ξ rp xp q
   have pos : 0 < c/8 := by positivity
   obtain ⟨a,ap,step,cheap⟩ := parameters k t pos

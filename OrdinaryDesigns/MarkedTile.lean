@@ -29,25 +29,26 @@ variable {K H : Family n k} {X : Finset (Tag n t k M)} {γ p η : ℝ}
 
 variable {P : Family n t} {h : ℕ}
 
-def OneRow (tiles : Finset (Family n t)) (P : Family n t) :=
-  ∀ T ∈ tiles, (T ∩ P).card ≤ 1
+def RowCap (k : ℕ) (tiles : Finset (Family n t)) (P : Family n t) :=
+  ∀ T ∈ tiles, (T ∩ P).card ≤ Designs.b k t
 
 theorem atom_half (ht : t ≤ k) (tp : 1 ≤ t) (sh : Shape h tiles)
-    (large : 2*t*(k-t) ≤ h) (one : OneRow tiles P) (a : f ∈ atoms M k tiles) :
+    (large : 2*Designs.b k t*t*(k-t) ≤ h) (one : RowCap k tiles P) (a : f ∈ atoms M k tiles) :
     wt f ≤ 2*(supp f \ P).card := by
   obtain ⟨T,m,b⟩ := mem_biUnion.mp a
   have small := (card_le_card (inter_subset_inter (atom_supported b)
     (Subset.refl P))).trans (one T m)
   obtain ⟨Y,e,rfl⟩ := sh T m
-  have w := min_weight ht (show 1 ≤ 2*t by omega) (large.trans_eq e.symm) b
+  have bp : 0 < Designs.b k t := Nat.choose_pos ht
+  have w := min_weight ht (show 1 ≤ 2*Designs.b k t*t from Nat.mul_pos (Nat.mul_pos (by decide) bp) tp) (large.trans_eq e.symm) b
   have g := (Nat.le_of_mul_le_mul_left
-    ((Nat.mul_comm 2 t).symm.le.trans w) (show 0 < t from tp))
+    ((Nat.mul_comm (2*Designs.b k t) t).symm.le.trans w) (show 0 < t from tp))
   have eq := card_sdiff_add_card_inter (supp f) P
   unfold wt at *
   omega
 
 theorem rep_half (ht : t ≤ k) (tp : 1 ≤ t) (sh : Shape h tiles)
-    (large : 2*t*(k-t) ≤ h) (one : OneRow tiles P)
+    (large : 2*Designs.b k t*t*(k-t) ≤ h) (one : RowCap k tiles P)
     (sep : SeparateTiles tiles) (sub : ∀ T ∈ tiles, T ⊆ A)
     (cover : ∀ e ∈ A, ∃ T ∈ tiles, e ∈ T) (m : f ∈ reps M k tiles A) :
     wt f ≤ 2*(supp f \ P).card := by
