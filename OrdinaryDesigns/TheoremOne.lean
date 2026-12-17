@@ -1,6 +1,6 @@
 module
 
-public import OrdinaryDesigns.Main
+public import OrdinaryDesigns.ByStrength
 public import OrdinaryDesigns.Process
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -91,9 +91,9 @@ theorem best_rule {α : Type} (a : α) (F : Family n k) (ok : α → History n k
   exact ⟨Z,sub,(Nat.mul_le_mul_left u le).trans bnd,good⟩
 
 /-- Paper I, Theorem 1 from the full Lemma 2. -/
-theorem ordinary_of_prescribing (lemmaTwo : Prescribing) : Ordinary := by
-  intro k t h hkt ht hh
-  obtain ⟨J, hj, prescribe⟩ := lemmaTwo k t h hkt ht hh
+theorem ordinary_at (lemmaTwo : PrescribingAt k t) : OrdinaryAt k t := by
+  intro h hkt ht hh
+  obtain ⟨J, hj, prescribe⟩ := lemmaTwo h hkt ht hh
   have jp : (0 : ℝ) < J := Nat.cast_pos.mpr (by omega)
   have best (n : ℕ) (F : Family n k) := best_rule
     (α := (a : Schedule h) → Rules n k a) (fun _ _ _ => ∅) F
@@ -117,5 +117,8 @@ theorem ordinary_of_prescribing (lemmaTwo : Prescribing) : Ordinary := by
   obtain ⟨Φ, Z, sub, bnd, ok⟩ := bound n hn a va F hf' (fun _ => {∅})
     (fun _ => empty_packing_hyp)
   exact ⟨Φ, Z, sub, bnd, fun w hw hz => forget_packing (ok w hw hz)⟩
+
+theorem ordinary_of_prescribing (lemmaTwo : Prescribing) : Ordinary :=
+  fun k t => ordinary_at (lemmaTwo k t)
 
 end Designs

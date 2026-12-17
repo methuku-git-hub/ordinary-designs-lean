@@ -19,7 +19,18 @@ theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing
 theorem corollaryThree : Ordinary → Window := window_of_ordinary
 ```
 
-The first line is the interface used by the comparison. The sharper reduction [`prescribing_of_reserve`](OrdinaryDesigns/MatchingStep.lean) now leaves only [`Residual.ReserveLinks`](OrdinaryDesigns/Higher.lean) for strengths at least two. The partial-packing theorem needed for the proof and the one-copy list decomposition at strength one are unconditional.
+The first line is the interface used by the comparison. The sharper reduction [`prescribing_of_reserve`](OrdinaryDesigns/MatchingStep.lean) now leaves only [`Residual.ReserveLinks`](OrdinaryDesigns/Higher.lean) for strengths at least two. The partial-packing theorem needed for the proof is unconditional.
+
+**All three results are unconditional at strength one.** [PointResults](OrdinaryDesigns/PointResults.lean) proves the following statements, including the explicit sharp threshold.
+
+```lean
+Designs.Points.lemmaTwo       (k : ℕ) : PrescribingAt k 1
+Designs.Points.theoremOne     (k : ℕ) : OrdinaryAt k 1
+Designs.Points.corollaryThree (k : ℕ) : WindowAt k 1
+Designs.Points.sharp          (k : ℕ) : SharpThresholdAt k 1
+```
+
+[ByStrength](OrdinaryDesigns/ByStrength.lean) checks by definitional equality that quantifying over both parameters gives the original Lemma 2 and Theorem 1. This preserves (2.1), (2.2), the order of all remaining quantifiers and the prefix requirement. The same checks for the limit and threshold appear in [Window](OrdinaryDesigns/Window.lean) and [Sharp](OrdinaryDesigns/Sharp.lean).
 
 The [Paper II repository](https://github.com/methuku-git-hub/resolvable-designs-lean) imports `OrdinaryDesigns.Shared` from a pinned commit. Lemma 2 is the only mathematical result intended for export. Its statement does not mention the open input.
 

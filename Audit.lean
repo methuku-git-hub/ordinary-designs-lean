@@ -189,3 +189,10 @@ import OrdinaryDesigns
 #print axioms Designs.partial_packing
 #print axioms Designs.strength_one
 #print axioms Designs.prescribing_of_reserve
+#print axioms Designs.prescribing_iff
+#print axioms Designs.ordinary_iff
+#print axioms Designs.prescribing_at_of_unit
+#print axioms Designs.Points.lemmaTwo
+#print axioms Designs.Points.theoremOne
+#print axioms Designs.Points.corollaryThree
+#print axioms Designs.Points.sharp

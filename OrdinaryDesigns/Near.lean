@@ -67,9 +67,9 @@ end Pad
 open Pad in
 /-- Near-packing is derived from the one-copy problem and the proved
 sparse-request theorem. No separate partial matching theorem is assumed. -/
-theorem near_of_unit (unit : UnitRows) : NearPacking := by
-  intro k t κ M L hk ht hκ hm hl
-  obtain ⟨C,hC,n₁,sol⟩ := unit k t (2*κ) M hk ht (by omega) hm
+theorem near_at {k t : ℕ} (unit : UnitRowsAt k t) : NearPackingAt k t := by
+  intro κ M L hk ht hκ hm hl
+  obtain ⟨C,hC,n₁,sol⟩ := unit (2*κ) M hk ht (by omega) hm
   let H := C+L
   obtain ⟨D,_,n₂,get⟩ := sparse_requests k t 1 1 (2*H) hk ht le_rfl le_rfl
     (by unfold H; omega)
@@ -96,6 +96,9 @@ theorem near_of_unit (unit : UnitRows) : NearPacking := by
   apply est.mono
   rintro X ⟨Q,dj,sub,q,avoid,miss⟩
   exact ⟨Q,dj,sub,q,avoid,(Nat.mul_le_mul_right _ (show L ≤ H by unfold H; omega)).trans miss⟩
+
+theorem near_of_unit (unit : UnitRows) : NearPacking :=
+  fun k t => near_at (unit k t)
 
 theorem residual_of_unit (unit : UnitRows) : SolveResidual :=
   solve_residual_of_unit_near_requests unit (near_of_unit unit) sparse_requests

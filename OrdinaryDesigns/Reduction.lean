@@ -1,5 +1,6 @@
 module
 
+public import OrdinaryDesigns.ByStrength
 public import OrdinaryDesigns.Counting
 public import OrdinaryDesigns.Stages
 
@@ -111,13 +112,18 @@ theorem finite_prescribing (experiment : Experiment t J K κ u a F)
   intro i fail
   exact hz (mem_union_right _ (mem_biUnion.mpr ⟨i, mem_univ _, mem_filter.mpr ⟨ha, fail⟩⟩))
 
+def IndependentListsAt (k t : ℕ) : Prop :=
+  ∀ h κ : ℕ, k > t → t ≥ 1 → h ≥ 1 → κ ≥ 1 →
+    ∃ J₀ : ℕ, ∀ J ≥ J₀, ∀ K : ℕ, 1 ≤ K →
+      ∃ n₀ : ℕ, ∀ n ≥ n₀, ListEstimate n k t h κ J K
+
 /-- Paper I, Lemma 2 reduced to the independent-list theorem and a marked
 experiment. This theorem chooses all constants in the order of the manuscript. -/
-theorem prescribing_of_lists_and_draws (lists : IndependentLists) (draws : MarkedDraws) :
-    Prescribing := by
-  intro k t h hkt ht hh
+theorem prescribing_at_of_lists (lists : IndependentListsAt k t) (draws : MarkedDraws) :
+    PrescribingAt k t := by
+  intro h hkt ht hh
   obtain ⟨κ, hk, J₁, dr⟩ := draws k t h hkt ht hh
-  obtain ⟨J₂, li⟩ := lists k t h κ hkt ht hh hk
+  obtain ⟨J₂, li⟩ := lists h κ hkt ht hh hk
   let J := max 2 (max J₁ J₂)
   refine ⟨J, le_max_left _ _, ?_⟩
   intro K u hK hu
@@ -130,6 +136,9 @@ theorem prescribing_of_lists_and_draws (lists : IndependentLists) (draws : Marke
     exact (choose_grows (J*K*h) (k-t) (by omega)).trans (Nat.choose_le_choose _ (by omega))
   exact finite_prescribing F P (hd n (by omega) a va F hf) (hl n (by omega))
     size (by omega) hf va pack
+
+theorem prescribing_of_lists_and_draws (lists : IndependentLists) (draws : MarkedDraws) :
+    Prescribing := fun k t => prescribing_at_of_lists (lists k t) draws
 
 end
 end Designs

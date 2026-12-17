@@ -12,6 +12,15 @@ namespace Residual
 
 variable {n k t κ M v C D : ℕ}
 
+def UnitRowsAt (k t : ℕ) : Prop :=
+  ∀ κ M : ℕ, k > t → 1 ≤ t → 1 ≤ κ → 1 ≤ M → Solves k t 1 κ M
+
+def NearPackingAt (k t : ℕ) : Prop :=
+  ∀ κ M L : ℕ, k > t → 1 ≤ t → 1 ≤ κ → 1 ≤ M → 1 ≤ L →
+    ∃ C : ℕ, 1 ≤ C ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ U : Family n t,
+      C * delta (t-1) U ≤ n → ∀ F : Family n k, C * delta t F ≤ B n k t →
+      Reliable t κ M (Near L U F)
+
 theorem SolvesAt.relax (sol : SolvesAt n k t v κ M C) (le : C ≤ D) :
     SolvesAt n k t v κ M D := by
   intro U hu g b off div F hf
@@ -20,14 +29,14 @@ theorem SolvesAt.relax (sol : SolvesAt n k t v κ M C) (le : C ≤ D) :
 
 /-- One partial packing, one sparse family of requests and the induction
 hypothesis use three disjoint portions of every list. -/
-theorem step (near : NearPacking) (serve : SparseRequests)
+theorem step (near : NearPackingAt k t) (serve : SparseRequests)
     (hk : k > t) (ht : 1 ≤ t) (hκ : 1 ≤ κ) (hm : 1 ≤ M) (hv : 1 ≤ v)
     (ih : Solves k t v (3*(3*κ)) (M*2*2)) :
     Solves k t (v+1) κ M := by
   obtain ⟨C,hC,n₁,solve⟩ := ih
   obtain ⟨D,hD,n₂,getQ⟩ := serve k t (3*(3*κ)) (M*2*2) (2*C) hk ht
     (by omega) (by omega) (by omega)
-  obtain ⟨L,_,n₃,getP⟩ := near k t (3*κ) (M*2) (2*D) hk ht
+  obtain ⟨L,_,n₃,getP⟩ := near (3*κ) (M*2) (2*D) hk ht
     (by omega) (by omega) (by omega)
   let T := 2*C+2*D+L
   refine ⟨T,by unfold T; omega,n₁+n₂+n₃+k+4*T+2^κ+2^(3*κ)+1,?_⟩
@@ -63,7 +72,7 @@ theorem step (near : NearPacking) (serve : SparseRequests)
   rw [← union_assoc]
   exact fill_debit (disjoint_union_left.mpr ⟨dj,qf⟩) (union_subset_union inc use) cost rest
 
-theorem bounded (unit : UnitRows) (near : NearPacking) (serve : SparseRequests)
+theorem bounded (unit : UnitRowsAt k t) (near : NearPackingAt k t) (serve : SparseRequests)
     (hk : k > t) (ht : 1 ≤ t) (hκ : 1 ≤ κ) (hm : 1 ≤ M) (hv : 1 ≤ v) :
     Solves k t v κ M := by
   induction v generalizing κ M with
@@ -71,11 +80,11 @@ theorem bounded (unit : UnitRows) (near : NearPacking) (serve : SparseRequests)
   | succ v ih =>
     by_cases e : v = 0
     · subst v
-      exact unit k t κ M hk ht hκ hm
+      exact unit κ M hk ht hκ hm
     exact step near serve hk ht hκ hm (by omega) (ih (by omega) (by omega) (by omega))
 
 /-- One choice of the constants works for all indices at most h. -/
-theorem uniform (unit : UnitRows) (near : NearPacking) (serve : SparseRequests)
+theorem uniform (unit : UnitRowsAt k t) (near : NearPackingAt k t) (serve : SparseRequests)
     (hk : k > t) (ht : 1 ≤ t) (hκ : 1 ≤ κ) (h : ℕ) :
     ∃ C : ℕ, 1 ≤ C ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ v, 1 ≤ v → v ≤ h → SolvesAt n k t v κ 2 C := by
   induction h with
@@ -94,9 +103,9 @@ theorem uniform (unit : UnitRows) (near : NearPacking) (serve : SparseRequests)
 end Residual
 
 open Residual in
-theorem solve_residual_of_unit_near_requests (unit : UnitRows) (near : NearPacking)
-    (serve : SparseRequests) : SolveResidual := by
-  intro k t h κ hk ht _ hκ
+theorem solve_at {k t : ℕ} (unit : UnitRowsAt k t) (near : NearPackingAt k t)
+    (serve : SparseRequests) : SolveResidualAt k t := by
+  intro h κ hk ht _ hκ
   obtain ⟨C,hC,n₀,ok⟩ := uniform unit near serve hk ht hκ h
   refine ⟨C,hC,n₀,?_⟩
   intro n hn v hv vh U hu g le off div F hf m size
@@ -105,6 +114,11 @@ theorem solve_residual_of_unit_near_requests (unit : UnitRows) (near : NearPacki
   intro x hx
   simp only [mem_filter,mem_univ,true_and] at hx ⊢
   exact hx
+
+open Residual in
+theorem solve_residual_of_unit_near_requests (unit : UnitRows) (near : NearPacking)
+    (serve : SparseRequests) : SolveResidual :=
+  fun k t => solve_at (unit k t) (near k t) serve
 
 /-- Current list-only reduction of the full shared statement. -/
 theorem prescribing_of_unit_near_requests_checks (unit : Residual.UnitRows)

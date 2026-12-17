@@ -1,4 +1,3 @@
 module
 
-public import OrdinaryDesigns.MatchingStep
-public import OrdinaryDesigns.Sharp
+public import OrdinaryDesigns.PointResults

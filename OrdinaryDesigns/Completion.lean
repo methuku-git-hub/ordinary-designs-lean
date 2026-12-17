@@ -121,11 +121,15 @@ theorem complete_from_pieces {S F : Family n k} {A : Set (Family n k)}
   exact (mem_filter.mp badxy).2
     ⟨_,assemble hv (load_union hv seed.2.1 pack rows) seed.1 mem dj fresh solved both⟩
 
-theorem independent_of_sampling_and_residual (sample : SamplePacking) (resid : SolveResidual) :
-    IndependentLists := by
-  intro k t h κ hk ht hh hκ
+def SolveResidualAt (k t : ℕ) : Prop :=
+  ∀ h κ : ℕ, k > t → t ≥ 1 → h ≥ 1 → κ ≥ 1 →
+    ∃ C : ℕ, 1 ≤ C ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, ResidualAt n k t h κ C
+
+theorem independent_at (sample : SamplePacking) (resid : SolveResidualAt k t) :
+    IndependentListsAt k t := by
+  intro h κ hk ht hh hκ
   have h3 : 1 ≤ 3*κ := by omega
-  obtain ⟨C,_,n₁,solve⟩ := resid k t h (3*κ) hk ht hh h3
+  obtain ⟨C,_,n₁,solve⟩ := resid h (3*κ) hk ht hh h3
   have chooseJ : ∃ J₀ : ℕ, ∀ J ≥ J₀, ∃ n₀ : ℕ, ∀ n ≥ n₀,
       2 ≤ t → SamplingAt n k t (3*κ) J := by
     by_cases h2 : 2 ≤ t
@@ -146,6 +150,9 @@ theorem independent_of_sampling_and_residual (sample : SamplePacking) (resid : S
   obtain ⟨r,s,rfl,rsize,ssize⟩ := split_size (by omega : 2^κ < n) size
   exact complete_from_pieces hk ht (by omega) hv vh adm (by omega) hK (by omega)
     (by omega) large seed hyp (get n (by omega)) (solve n (by omega)) rsize ssize
+
+theorem independent_of_sampling_and_residual (sample : SamplePacking) (resid : SolveResidual) :
+    IndependentLists := fun k t => independent_at sample (resid k t)
 
 /-- All inputs to the full Lemma 2 left by this reduction are explicit. -/
 theorem prescribing_of_sampling_residual_draws (sample : SamplePacking)

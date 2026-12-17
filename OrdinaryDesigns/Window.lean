@@ -51,12 +51,12 @@ def CriticalMean : Prop :=
     |psi t v (∅ : Family n k) p - Real.exp (-x)| < ε
 
 /-- Remove the factor 1/u by choosing u before the large-order cutoff. -/
-theorem estimate_of_ordinary (ordinary : Ordinary) (hk : k > t) (ht : 1 ≤ t) (hh : 1 ≤ h) :
+theorem estimate_of_ordinary (ordinary : OrdinaryAt k t) (hk : k > t) (ht : 1 ≤ t) (hh : 1 ≤ h) :
     ∃ η : ℝ, 0 < η ∧ η ≤ 1/4 ∧ ∀ ε : ℝ, 0 < ε →
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ F : Family n k, (delta t F : ℝ) ≤ η * B n k t →
       ∀ v, 1 ≤ v → v ≤ h → Admissible n k t v → ∀ p : ℝ, 0 ≤ p → p ≤ 1 →
       |bernoulli F p (HasDesign t v) - bernoulli F p (MinDegree t v)| < ε := by
-  obtain ⟨η, pos, _, hit⟩ := ordinary k t h hk ht hh
+  obtain ⟨η, pos, _, hit⟩ := ordinary h hk ht hh
   refine ⟨min η (1/4), lt_min pos (div_pos zero_lt_one Nat.ofNat_pos), min_le_right _ _, ?_⟩
   intro ε hε
   obtain ⟨r, hr⟩ := exists_nat_one_div_lt hε
@@ -71,9 +71,14 @@ theorem estimate_of_ordinary (ordinary : Ordinary) (hk : k > t) (ht : 1 ≤ t) (
   exact lt_of_le_of_lt ((le_div_iff₀ (add_pos_of_nonneg_of_pos (Nat.cast_nonneg r)
     zero_lt_one)).mpr le) hr
 
-theorem window_of_estimates (ordinary : Ordinary) (rows : NoDeficiency)
-    (mean : CriticalMean) : Window := by
-  intro k t h hk ht hh
+def WindowAt (k t : ℕ) : Prop :=
+  ∀ h : ℕ, k > t → t ≥ 1 → h ≥ 1 →
+  ∃ η : ℝ, 0 < η ∧ η ≤ 1/4 ∧
+    Approximation k t h η (fun v => HasDesign t v) ∧ CompleteLimit k t h
+
+theorem window_at (ordinary : OrdinaryAt k t) (rows : NoDeficiency)
+    (mean : CriticalMean) : WindowAt k t := by
+  intro h hk ht hh
   obtain ⟨η, pos, small, compare⟩ := estimate_of_ordinary ordinary hk ht hh
   have approx : Approximation k t h η (fun v => HasDesign t v) := by
     intro ε hε
@@ -104,6 +109,10 @@ theorem window_of_estimates (ordinary : Ordinary) (rows : NoDeficiency)
   have h3 := cont close
   rw [Real.dist_eq] at h3
   exact (abs_sub_le _ _ _).trans_lt ((add_lt_add h1 h3).trans_eq (add_halves ε))
+
+theorem window_of_estimates (ordinary : Ordinary) (rows : NoDeficiency)
+    (mean : CriticalMean) : Window :=
+  fun k t => window_at (ordinary k t) rows mean
 
 end
 end Designs
