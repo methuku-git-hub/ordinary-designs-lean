@@ -577,3 +577,16 @@ import OrdinaryDesigns
 #print axioms Designs.Prune.low_budget
 #print axioms Designs.Prune.run
 #print axioms Designs.Prune.closure
+#print axioms Designs.Prune.HighRun.total
+#print axioms Designs.Prune.History.lower
+#print axioms Designs.Prune.History.higher
+#print axioms Designs.Prune.Plan.cost
+#print axioms Designs.Prune.survivors_eq
+#print axioms Designs.Prune.choice_costs
+#print axioms Designs.Prune.Heavy.delta_bound
+#print axioms Designs.Prune.Light.thick
+#print axioms Designs.Prune.survivors_good
+#print axioms Designs.Prune.Plan.robust
+#print axioms Designs.Prune.deletion
+#print axioms Designs.Prune.pruning
+#print axioms Designs.Prune.prescribing

@@ -21,10 +21,10 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 
 The one remaining hypothesis is [`Reserve.Construction`](OrdinaryDesigns/ReserveData.lean) for each $k>t\ge2$ and each pair of positive integer parameters controlling list length and failure probability. This is the part of the reserve proposition in §9.2 needed by the proof. The input is a dense complex with an arbitrary sparse forbidden family. The construction must find a sparse divisible reserve and a set of its rows with the simultaneous absorption property, with many extensions available outside the stated exceptions. It has no divisibility hypothesis on the input complex.
 
-[ReserveInputs](OrdinaryDesigns/ReserveInputs.lean) proves `Trials.prescribing_of_inputs`. It splits the reserve into two independently stated [mathematical inputs](OrdinaryDesigns/TileInputs.lean). Both are open.
+[RemainingInputs](OrdinaryDesigns/RemainingInputs.lean) proves `Prune.prescribing`. Two results remain open in this proof.
 
-* `Trials.Pruning` concerns the marked placements alone. After arbitrary bounded damage it must be possible to retain whole tiles satisfying the dense estimates, with a tolerance fixed before the trial density.
-* `Trials.Colouring` concerns the dense host before drawing any block lists. It must give a spread distribution of block families, each supporting enough simultaneous prescriptions. The maximum allowed degree of the mask rows is fixed before the lower bound on their number.
+* [`Pattern.Projections`](OrdinaryDesigns/PatternPruning.lean) asks for the three incidence bounds of Appendix G in a family with lower pattern estimates inside a reference family with two-sided pattern estimates. The constants must be independent of the density. [Deletion](OrdinaryDesigns/Deletion.lean) now proves the deletion and closure part of the pruning input unconditionally.
+* [`Trials.Colouring`](OrdinaryDesigns/TileInputs.lean) concerns the dense host before drawing any block lists. It must give a spread distribution of block families, each supporting enough simultaneous prescriptions. The maximum allowed degree of the mask rows is fixed before the lower bound on their number.
 
 **All three results are unconditional at strength one.** [PointResults](OrdinaryDesigns/PointResults.lean) proves the following statements, including the explicit sharp threshold.
 
@@ -265,7 +265,7 @@ The construction permits up to $\binom{k}{t}$ reserved rows per tile. This is a 
 
 [DenseCliques](OrdinaryDesigns/DenseCliques.lean) bounds the star sizes and block degrees from above on every subfamily. [RootSupply](OrdinaryDesigns/RootSupply.lean) uses a lower estimate at a single row to get the required block degree or, for a row outside the family, many extensions. [TilePartition](OrdinaryDesigns/TilePartition.lean) bounds the initial damage by the number of omitted placements times $\binom{h}{t}$.
 
-[PatternPruning](OrdinaryDesigns/PatternPruning.lean) proves the pruning input assuming two further results. Both are open. The deletion argument must preserve the lower pattern estimates at clean rows and provide star closure. The projection argument must establish the three incidence estimates for a family with those lower counts inside the reference sample.
+[PatternPruning](OrdinaryDesigns/PatternPruning.lean) proves the pruning input from the deletion and projection results. The deletion result is proved below. The projection argument must still establish the three incidence estimates in Appendix G.
 
 [LowerPairs](OrdinaryDesigns/LowerPairs.lean) proves both estimates for pairs of lower faces in Appendix E. The bound holds simultaneously for all two families, even when they contain faces of different sizes. [CutTails](OrdinaryDesigns/CutTails.lean) bounds a weighted sum of independent indicators. [SimultaneousCuts](OrdinaryDesigns/SimultaneousCuts.lean) sums the tail bounds over both power sets using exponential weights. [MeanCharge](OrdinaryDesigns/MeanCharge.lean) and [PairScales](OrdinaryDesigns/PairScales.lean) give the expectations. Counting individual rows instead of whole trials gives leading constant four, independent of the tile size.
 
@@ -283,11 +283,17 @@ The argument for pairs of full rows uses a second moment. It proves the estimate
 
 [StarClosure](OrdinaryDesigns/StarClosure.lean) proves the star closure assertion for every subfamily with the upper and lower star estimates inside a family satisfying the lower-face pair estimate for rows. The closure constant is independent of the density and tile size.
 
+[HighCharge](OrdinaryDesigns/HighCharge.lean) bounds the cost of full-row choices by an arbitrarily small multiple of the deleted reference rows. [BothRules](OrdinaryDesigns/BothRules.lean) separates the two rules in a single history, and [TotalCost](OrdinaryDesigns/TotalCost.lean) bounds the total damage. This variant assigns weight one to a selected reference row even if its tile has already been removed. A selected row outside the reference family has weight equal to the density.
+
+[KilledTiles](OrdinaryDesigns/KilledTiles.lean) identifies the surviving rows with the union of whole tiles. [SmallLayers](OrdinaryDesigns/SmallLayers.lean) uses only minimal choices to bound each exceptional degree. [CleanStars](OrdinaryDesigns/CleanStars.lean) rules out the empty choice and gives the lower star estimates. [StableSurvivors](OrdinaryDesigns/StableSurvivors.lean) combines these properties for every permitted sublist.
+
+[Deletion](OrdinaryDesigns/Deletion.lean) proves `Prune.deletion` for all positive strengths. The closure constant is fixed before the tile size. The deletion tolerance is fixed before the sampling density. The failure probability bound is the fixed bound required by the reduction, with no supplementary assumptions on the sample.
+
 ### Joining the two inputs
 
 [MissingFaces](OrdinaryDesigns/MissingFaces.lean) and [ConflictCount](OrdinaryDesigns/ConflictCount.lean) bound the number of placements lost to missing rows and forbidden blocks. [IsolatedTrials](OrdinaryDesigns/IsolatedTrials.lean) and [ManyOffers](OrdinaryDesigns/ManyOffers.lean) show that removing placements that share a row still leaves the required number with high probability.
 
-[OfferHost](OrdinaryDesigns/OfferHost.lean) obtains a host with the extension estimates containing every sampled placement. [RobustMarks](OrdinaryDesigns/RobustMarks.lean) and [MarkRestriction](OrdinaryDesigns/MarkRestriction.lean) transfer the pruning event to the surviving offers. [OfferRisk](OrdinaryDesigns/OfferRisk.lean) accounts for all four error probabilities. [ReserveInputs](OrdinaryDesigns/ReserveInputs.lean) verifies the order of the constants and supplies the full reserve assuming the two inputs above.
+[OfferHost](OrdinaryDesigns/OfferHost.lean) obtains a host with the extension estimates containing every sampled placement. [RobustMarks](OrdinaryDesigns/RobustMarks.lean) and [MarkRestriction](OrdinaryDesigns/MarkRestriction.lean) transfer the pruning event to the surviving offers. [OfferRisk](OrdinaryDesigns/OfferRisk.lean) accounts for all four error probabilities. [ReserveInputs](OrdinaryDesigns/ReserveInputs.lean) verifies the order of the constants and supplies the full reserve assuming the pruning and dense colouring inputs in [TileInputs](OrdinaryDesigns/TileInputs.lean).
 
 ### Strength one
 

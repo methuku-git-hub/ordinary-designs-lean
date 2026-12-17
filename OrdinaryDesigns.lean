@@ -1,9 +1,7 @@
 module
 
 public import OrdinaryDesigns.PointResults
-public import OrdinaryDesigns.ReserveInputs
-public import OrdinaryDesigns.PatternPruning
-public import OrdinaryDesigns.StarClosure
+public import OrdinaryDesigns.RemainingInputs
 
 public section
 namespace Designs
