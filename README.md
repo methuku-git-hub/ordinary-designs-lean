@@ -21,6 +21,11 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 
 The one remaining hypothesis is [`Reserve.Construction`](OrdinaryDesigns/ReserveData.lean) for each $k>t\ge2$ and each pair of positive integer parameters controlling list length and failure probability. This is the part of the reserve proposition in §9.2 needed by the proof. The input is a dense complex with an arbitrary sparse forbidden family. The construction must find a sparse divisible reserve and a set of its rows with the simultaneous absorption property, with many extensions available outside the stated exceptions. It has no divisibility hypothesis on the input complex.
 
+[ReserveInputs](OrdinaryDesigns/ReserveInputs.lean) proves `Trials.prescribing_of_inputs`. It splits the reserve into two independently stated [mathematical inputs](OrdinaryDesigns/TileInputs.lean). Both are open.
+
+* `Trials.Pruning` concerns the marked placements alone. After arbitrary bounded damage it must be possible to retain whole tiles satisfying the dense estimates, with a tolerance fixed before the trial density.
+* `Trials.Colouring` concerns the dense host before drawing any block lists. It must give a spread distribution of block families, each supporting enough simultaneous prescriptions. The maximum allowed degree of the mask rows is fixed before the lower bound on their number.
+
 **All three results are unconditional at strength one.** [PointResults](OrdinaryDesigns/PointResults.lean) proves the following statements, including the explicit sharp threshold.
 
 ```lean
@@ -253,6 +258,12 @@ The construction permits up to $\binom{k}{t}$ reserved rows per tile. This is a 
 [ReferenceSample](OrdinaryDesigns/ReferenceSample.lean) proves simultaneous one-point extension estimates for all root sets up to a prescribed size and all sets of requirements on them. The experiment independently selects ordered injections. [TrialMultiplicity](OrdinaryDesigns/TrialMultiplicity.lean) counts placements containing a fixed row and bounds the number containing two given rows. [HitPairs](OrdinaryDesigns/HitPairs.lean) estimates the error from trials shared by several requirements. [PatternTail](OrdinaryDesigns/PatternTail.lean) permits rare bits with bounded expected contributions and gives exponential tails. [AllRoots](OrdinaryDesigns/AllRoots.lean) gives the uniform bound.
 
 [MarkTrials](OrdinaryDesigns/MarkTrials.lean) proves the product law for subsequent marking. [Subsample](OrdinaryDesigns/Subsample.lean) compares a Bernoulli family of ordered injections to a list drawn with replacement, including draws which repeat points. [TapeTransfer](OrdinaryDesigns/TapeTransfer.lean) assigns distinct actual positions to the chosen injections. [BernoulliTrials](OrdinaryDesigns/BernoulliTrials.lean) shows that a success probability of at least three quarters in this reference experiment suffices for the required half of the list outcomes, for every fixed trial budget and sufficiently small density.
+
+### Joining the two inputs
+
+[MissingFaces](OrdinaryDesigns/MissingFaces.lean) and [ConflictCount](OrdinaryDesigns/ConflictCount.lean) bound the number of placements lost to missing rows and forbidden blocks. [IsolatedTrials](OrdinaryDesigns/IsolatedTrials.lean) and [ManyOffers](OrdinaryDesigns/ManyOffers.lean) show that removing placements that share a row still leaves the required number with high probability.
+
+[OfferHost](OrdinaryDesigns/OfferHost.lean) obtains a host with the extension estimates containing every sampled placement. [RobustMarks](OrdinaryDesigns/RobustMarks.lean) and [MarkRestriction](OrdinaryDesigns/MarkRestriction.lean) transfer the pruning event to the surviving offers. [OfferRisk](OrdinaryDesigns/OfferRisk.lean) accounts for all four error probabilities. [ReserveInputs](OrdinaryDesigns/ReserveInputs.lean) verifies the order of the constants and supplies the full reserve assuming the two inputs above.
 
 ### Strength one
 

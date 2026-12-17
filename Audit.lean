@@ -519,3 +519,15 @@ import OrdinaryDesigns
 #print axioms Designs.Trials.tape_transfer
 #print axioms Designs.Trials.bernoulli_trials
 #print axioms Designs.Trials.mark_transfer
+#print axioms Designs.Pattern.expected_lost
+#print axioms Designs.Pattern.typical
+#print axioms Designs.Trials.outside_count
+#print axioms Designs.Trials.unfit_bound
+#print axioms Designs.Trials.typical_offers
+#print axioms Designs.Trials.marks_restrict
+#print axioms Designs.Trials.host_high
+#print axioms Designs.Trials.successful
+#print axioms Designs.Trials.offer_risk
+#print axioms Designs.Trials.experiment
+#print axioms Designs.Trials.reserves_of_inputs
+#print axioms Designs.Trials.prescribing_of_inputs
