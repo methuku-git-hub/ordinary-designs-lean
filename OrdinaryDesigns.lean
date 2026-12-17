@@ -2,6 +2,7 @@ module
 
 public import OrdinaryDesigns.PointResults
 public import OrdinaryDesigns.ReserveExperiment
+public import OrdinaryDesigns.ProbeTiles
 
 public section
 namespace Designs

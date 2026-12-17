@@ -240,6 +240,14 @@ The construction permits up to $\binom{k}{t}$ reserved rows per tile. This is a 
 
 [LiftChecks](OrdinaryDesigns/LiftChecks.lean) shows that a global check on the surviving tiles is the restriction of a global check of at most three times its weight. Extend by zero, subtract a minimum-weight representative and restrict again. Each iteration halves the residual weight because all detecting blocks of the extension must meet a deleted row. [StableStars](OrdinaryDesigns/StableStars.lean) transfers the short representations and closure. [StableDetection](OrdinaryDesigns/StableDetection.lean) bounds the number of lost tests at every surviving row by the maximum degree of the deleted rows in codimension one. Consequently the dense projection estimates in Appendix G are needed only on the initial pruned union.
 
+### Testing global relations in Appendix G
+
+[Anchors](OrdinaryDesigns/Anchors.lean) constructs one system of signed weights with the required marginals. [AnchorDegrees](OrdinaryDesigns/AnchorDegrees.lean) computes the degrees of each signed vector by induction, adjoining one outside point at a time. [AnchorExpansion](OrdinaryDesigns/AnchorExpansion.lean) proves the row expansion by cancellation.
+
+[RelativeDecomposition](OrdinaryDesigns/RelativeDecomposition.lean) proves the relative signed decomposition with arbitrary allowed rows on the old points. [ReplaceRows](OrdinaryDesigns/ReplaceRows.lean) subtracts a block at each unavailable row. [AnchorRecovery](OrdinaryDesigns/AnchorRecovery.lean) proves the recovery formula. The same anchors and replacement choices are used for every target row.
+
+[ProbeLoss](OrdinaryDesigns/ProbeLoss.lean) defines three finite incidence bounds. They bound the expected cost charged to a single support row, the expected number of failed expansions involving that row and the expected number of searches involving a fixed legal block. [ProbeAverage](OrdinaryDesigns/ProbeAverage.lean) deduces a joint bound on the error and the cost of the coefficients. [ProjectionBounds](OrdinaryDesigns/ProjectionBounds.lean) gives exact short representations by iterating the projection, and [ProbeTiles](OrdinaryDesigns/ProbeTiles.lean) supplies the detection and representation estimates needed in the third sample. The three incidence bounds still need proofs for the random pruned tiles.
+
 ### Strength one
 
 [BaseCase](OrdinaryDesigns/BaseCase.lean) proves the strength-one result assuming only `MatchingNibble`, the small-set survival and lower size estimates for a partial matching. [PointReduction](OrdinaryDesigns/PointReduction.lean) derives that input from the all-set survival estimate in `Nibble` at strength one. [UniformReduction](OrdinaryDesigns/UniformReduction.lean) proves `prescribing_of_nibble_and_reserve`. This is the step at which the two strength ranges first use the same partial-packing theorem.
