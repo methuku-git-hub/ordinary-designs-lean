@@ -86,3 +86,10 @@ import OrdinaryDesigns
 #print axioms Designs.marked_estimate
 #print axioms Designs.sparse_checks
 #print axioms Designs.prescribing_of_unit
+#print axioms Designs.Sampling.wide_loss
+#print axioms Designs.Sampling.first_reduction
+#print axioms Designs.Sampling.two_scales
+#print axioms Designs.Sampling.controlled_of_half
+#print axioms Designs.Sampling.transfer
+#print axioms Designs.Residual.finish_prepared
+#print axioms Designs.Residual.solves_of_preparation

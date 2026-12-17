@@ -23,7 +23,7 @@ theorem sampling_bound (ht : t ≤ k) (hn : 0 < n)
     intro i _
     exact (card_le_univ _).trans ((face_count n k).le.trans (Nat.choose_le_pow _ _))
   have grow : 1 ≤ a := ha.symm ▸ Nat.two_pow_pos _
-  have bound := decay (m := m) ht hl hd grow large spread pack init
+  have bound := decay (m := m) ht hl hd grow large (fun T _ => spread T) pack init
   have power : n^k * n^2 ≤ a^m := by
     rw [ha,← pow_add, ← pow_mul]
     have z := Nat.pow_le_pow_left sz (k+2)

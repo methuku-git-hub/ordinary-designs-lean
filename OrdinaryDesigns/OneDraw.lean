@@ -13,16 +13,21 @@ noncomputable section
 variable {n k t r D J l : ℕ} {p : Fin l → Family n k} {A : Finset (Fin l)}
   {R : Fin l → Family n k}
 
+/-- The small-test bound suffices once all surviving fragments have rank at most r. -/
+def SmallTests (t J r : ℕ) (p : Fin l → Family n k) : Prop :=
+  ∀ T : Family n k, T.card ≤ r →
+    (J * n ^ d k t) ^ T.card * (univ.filter fun i => T ⊆ p i).card ≤ l
+
 /-- Sum the collision counts for a fixed source, grouping the targets by
 their exact intersection with the source. Use (2.1) on the original labels. -/
 theorem sum_targets (hr : 0 < r) (hd : 0 < D) (large : (2 * (16 * D)^2)^D ≤ J)
-    (spread : ListBound t J p) (sub : ∀ i ∈ A, R i ⊆ p i)
+    (spread : SmallTests t J r p) (sub : ∀ i ∈ A, R i ⊆ p i)
     (S : Family n k) (small : S.card ≤ r) (c : Fin l → ℕ) (M : ℕ)
     (cnt : ∀ j ∈ A, c j ≤ M * B n k t ^ (S ∩ R j).card)
     (zero : ∀ j ∈ A, (S ∩ R j).card ≤ r / D → c j = 0) :
     (8*r*D)^2 * (∑ j ∈ A, c j) ≤ M*l := by
   let g := fun j => S ∩ R j
-  have step (U : Family n k) (_ : U ∈ S.powerset) :
+  have step (U : Family n k) (hu : U ∈ S.powerset) :
       (2^r * (8*r*D)^2) * (∑ j ∈ A with g j = U, c j) ≤ M*l := by
     let F := A.filter fun j => g j = U
     by_cases h : U.card ≤ r / D
@@ -47,7 +52,7 @@ theorem sum_targets (hr : 0 < r) (hd : 0 < D) (large : (2 * (16 * D)^2)^D ≤ J)
       _ ≤ M * ((J*n^d k t)^U.card * (univ.filter fun j => U ⊆ p j).card) :=
         Nat.mul_le_mul_left _ (Nat.mul_le_mul (spread_factor hr hd large (lt_of_not_ge h))
           (card_le_card s))
-      _ ≤ _ := Nat.mul_le_mul_left _ (spread U)
+      _ ≤ _ := Nat.mul_le_mul_left _ (spread U ((card_le_card (mem_powerset.mp hu)).trans small))
   have all := sum_le_sum step
   rw [← mul_sum, sum_fiberwise_of_maps_to (g := g)
     (fun _ _ => mem_powerset.mpr inter_subset_left), sum_const,card_powerset,
@@ -62,7 +67,7 @@ def lost (A : Finset (Fin l)) (R : Fin l → Family n k) (r D : ℕ)
 
 theorem mean_loss (ht : t ≤ k) (hr : 0 < r) (hd : 0 < D)
     (large : (2 * (16 * D)^2)^D ≤ J)
-    (spread : ListBound t J p) (pack : ∀ i, IsPacking t (p i))
+    (spread : SmallTests t J r p) (pack : ∀ i, IsPacking t (p i))
     (sub : ∀ i ∈ A, R i ⊆ p i) (small : ∀ i ∈ A, (R i).card ≤ r) :
     8*r*D * (∑ x : Column n k t, (A.filter fun i => lost A R r D i x).card) ≤
       Fintype.card (Column n k t) * l := by

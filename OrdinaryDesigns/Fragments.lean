@@ -71,7 +71,7 @@ theorem advance {A : Finset (Fin l)} {R : Fin l → Family n k} (x : Column n k 
 
 theorem decay (ht : t ≤ k) (hl : 0 < l) (hd : D = 2*a) (ha : 1 ≤ a)
     (large : (2 * (16 * D)^2)^D ≤ J)
-    (spread : ListBound t J p) (pack : ∀ i, IsPacking t (p i)) (frag : Fragments p G r) :
+    (spread : SmallTests t J r p) (pack : ∀ i, IsPacking t (p i)) (frag : Fragments p G r) :
     a^m * (misses p G t m).card ≤ r * Fintype.card (Lists n k t m) := by
   induction m generalizing G r with
   | zero =>
@@ -90,7 +90,12 @@ theorem decay (ht : t ≤ k) (hl : 0 < l) (hd : D = 2*a) (ha : 1 ≤ a)
     let next := fun x => if 8*r*c x ≤ l then r/D else r
     have bound (x : Column n k t) (_ : x ∈ (univ : Finset (Column n k t))) :
         a^m * (misses p (G ∪ seen x) t m).card ≤ next x * Fintype.card (Lists n k t m) := by
-      apply ih
+      have lower : next x ≤ r := by
+        unfold next
+        split
+        · exact Nat.div_le_self _ _
+        exact le_rfl
+      apply ih (fun T hT => spread T (hT.trans lower))
       unfold next
       split
       · rename_i ok
