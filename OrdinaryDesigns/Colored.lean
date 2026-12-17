@@ -24,22 +24,23 @@ def paint (ht : t ≤ k) (S : Family n k) (a : Color n k w)
 def aligned (S T : Family n k) (a b : Color n k w) :=
   (S ∩ T).filter fun U => a U = b U
 
-theorem paint_at {S : Family n k} (ht : t ≤ k) (pack : IsPacking t S)
-    (a : Color n k w) (x : Lists n k t w) {T : Face n k} (hT : T ∈ S) :
+def Separate (ht : t ≤ k) (S : Family n k) (a : Color n k w) :=
+  ∀ U ∈ S, ∀ V ∈ S, root ht U = root ht V → a U = a V → U = V
+
+theorem paint_at {S : Family n k} (ht : t ≤ k) (a : Color n k w) (sep : Separate ht S a)
+    (x : Lists n k t w) {T : Face n k} (hT : T ∈ S) :
     (paint ht S a x (root ht T) (a T)).val = T := by
   have h : ∃ V, markedAt ht S a (root ht T) (a T) V :=
     ⟨⟨T,incident ht T⟩,⟨hT,rfl⟩,rfl⟩
   rw [paint,dite_eq_left h]
-  have he := (degree_le_delta S (root ht T)).trans pack
-  exact card_le_one.mp he _ (mem_filter.mpr ⟨h.choose_spec.1.1,h.choose.property⟩)
-    _ (mem_filter.mpr ⟨hT,incident ht T⟩)
+  exact sep _ h.choose_spec.1.1 T hT h.choose_spec.1.2 h.choose_spec.2
 
 theorem paint_overlap {S T : Family n k} {x y : Lists n k t w} {a b : Color n k w}
-    (ht : t ≤ k) (pack : IsPacking t T) (eq : paint ht S a x = paint ht T b y) :
+    (ht : t ≤ k) (sep : Separate ht T b) (eq : paint ht S a x = paint ht T b y) :
     T ⊆ seen x ∪ aligned S T a b := by
   intro V hv
   have ha : (paint ht S a x (root ht V) (b V)).val = V :=
-    eq.symm ▸ paint_at ht pack b y hv
+    eq.symm ▸ paint_at ht b sep y hv
   by_cases h : ∃ U, markedAt ht S a (root ht V) (b V) U
   · rw [paint,dite_eq_left h] at ha
     exact mem_union_right _ (mem_filter.mpr

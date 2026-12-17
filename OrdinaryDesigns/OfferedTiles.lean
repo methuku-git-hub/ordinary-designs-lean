@@ -1,0 +1,78 @@
+module
+
+public import OrdinaryDesigns.TrialFinish
+public import OrdinaryDesigns.PlaceCap
+import Mathlib.Data.Fintype.EquivFin
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Tactic.Ring
+
+@[expose] public section
+namespace Designs.Trials
+open Finset Sampling
+open scoped Classical
+noncomputable section
+
+variable {n k t J w m : ℕ} {T : Family n k}
+
+open Words Residual Signed Real
+
+variable {κ M D C H q a : ℕ} {F : Family n k} {G : Family n t}
+  {U : Finset (Fin w)} {z : Tape n m w}
+
+/-- All copies are drawn at once, including their private points. The
+set of offered positions may depend on the entire tape. -/
+def Offered (D C κ M q H a : ℕ) (U : Finset (Fin w))
+    (G : Family n t) (F : Family n k) (z : Tape n m w) :=
+  ∃ (s : Finset (Fin m)) (f : ↥s → (Fin w ↪ Fin n)),
+    (∀ i j, f i j = z (i.val,j)) ∧
+    (∀ i j, i ≠ j → Disjoint (placed f t i) (placed f t j)) ∧
+    (∀ i B, place (f i) k B ∉ F) ∧
+    ∃ W ⊆ G, D * delta (t-1) W ≤ n ∧
+    ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 ∧
+      SpreadSupply t q H (Rich (placedMask f k t U) W F σ a) ∧
+      exp (-(σ^2 * Fintype.card ↥s)) <
+        pr univ (1 / Fintype.card (Vertex k t U)) (Prunable
+          (fun i => (tile t U).map (place (f i) t)) σ (Ready D C κ M G F))
+
+theorem process (ht : t ≤ k) (tp : 1 ≤ t) (hq : 1 ≤ q) (ha : 1 ≤ a) (hp : 1 ≤ H)
+    (big : 2^(3*κ*(q*width H (M*2+1) (q*a))) < n)
+    (size : k ≤ U.card) (adm : Admissible U.card k t 1) (all : AllStates k t U)
+    (off : Offered D C κ M q H a U G F z) :
+    Reliable t (3*κ) (M*2+1) (PaidBy t Can (FirstTwo D C κ M G F) z) := by
+  obtain ⟨s,f,read,apart,clean,W,sub,thin,σ,pos,le,supply,mark⟩ := off
+  obtain ⟨aux,role⟩ := roles (t := t) size
+  let b := layout (F := F) all role apart (fun i e _ => clean i (aux e))
+  have draw : Drawn z b := by
+    refine ⟨⟨Subtype.val,Subtype.val_injective⟩,?_⟩
+    intro i e _ u hu
+    change u ∈ (aux e).val.map (f i) at hu
+    obtain ⟨x,_,rfl⟩ := mem_map.mp hu
+    exact ⟨x,(read i x).symm⟩
+  have prob : exp (-(σ^2 * Fintype.card ↥s)) <
+      pr univ (1 / Fintype.card (Vertex k t U)) (Prunable b.tile σ (Ready D C κ M G F)) := mark
+  refine (first_sample ht tp hq ha hp big draw (graph_connected k t U)
+    (vertices_many all adm (ht.trans size)) pos le supply prob).mono ?_
+  rintro X ⟨Q,pay,test,ok⟩
+  exact ⟨Q,pay,test,W,sub,thin,ok⟩
+
+/-- A finite sufficient condition for the reserve. The last stage uses
+the independent columns in Ready. -/
+theorem construct (ht : t ≤ k) (tp : 1 ≤ t) (mp : 1 ≤ M)
+    (hq : 1 ≤ q) (ha : 1 ≤ a) (hp : 1 ≤ H)
+    (hn : 2^(3*κ) < n)
+    (wide : 2^(3*(3*κ)*(q*width H (M*2*2+1) (q*a))) < n)
+    (big : 2^(3*(3*κ)*(2*width 1 (M*2*2*2) 2)) < n)
+    (small : 8*cost (3*(3*κ)) t (M*2*2)*m*w^k ≤ n^t)
+    (size : k ≤ U.card) (adm : Admissible U.card k t 1) (all : AllStates k t U)
+    (many : Fintype.card (Tape n m w) ≤
+      2*(univ.filter (Offered (m := m) D C (3*κ) (M*2) q H a U G F)).card) :
+    Reliable t κ M (Reserve.Data D C G F) := by
+  have h := (Nat.pow_le_pow_right (by decide : 0 < 2)
+    (Nat.le_mul_of_pos_left κ (by decide : 0 < 3))).trans_lt hn
+  apply combine ht mp h
+  exact obtain_support ht tp (by omega) hn big small many (fun s => two_mono s)
+    (fun _ hz => process ht tp hq ha hp wide size adm all (mem_filter.mp hz).2)
+
+end
+end Designs.Trials

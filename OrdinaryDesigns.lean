@@ -3,6 +3,7 @@ module
 public import OrdinaryDesigns.PointResults
 public import OrdinaryDesigns.ComplexInduction
 public import OrdinaryDesigns.PlaceCap
+public import OrdinaryDesigns.OfferedTiles
 
 public section
 namespace Designs
