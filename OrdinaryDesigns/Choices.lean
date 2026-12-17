@@ -86,9 +86,9 @@ theorem unsafe_count (hk : t < k) (hn : 2*k ≤ n) (ha : A ≤ n)
 def bad (A : ℕ) (V W : Family n t) (Q F : Family n k) (e : Face n t) :=
   univ.filter fun T : Candidate k e => T.val ∈ F ∨ ¬ Safe A V W Q e T.val
 
-theorem bad_count (hk : t < k) (hn : 2*k ≤ n) (ha : A ≤ n)
+theorem bad_count_at (hk : t < k) (hn : 2*k ≤ n) (ha : A ≤ n)
     (big : 2*R*cost k ≤ A) (budget : Budget A V W Q)
-    (hf : 2*R*delta t F ≤ B n k t) (e : Face n t) :
+    (e : Face n t) (hf : 2*R*degree F e.val ≤ B n k t) :
     R * (bad A V W Q F e).card ≤ B n k t := by
   let X := univ.filter fun T : Candidate k e => T.val ∈ F
   let Y := univ.filter fun T : Candidate k e => ¬ Safe A V W Q e T.val
@@ -96,7 +96,7 @@ theorem bad_count (hk : t < k) (hn : 2*k ≤ n) (ha : A ≤ n)
     apply card_le_card_of_injOn Subtype.val _ (fun _ _ _ _ eq => Subtype.ext eq)
     intro T h
     exact mem_filter.mpr ⟨(mem_filter.mp h).2,T.property⟩
-  have bx := (Nat.mul_le_mul_left (2*R) (x.trans (degree_le_delta _ e))).trans hf
+  have bx := (Nat.mul_le_mul_left (2*R) x).trans hf
   have by' : 2*R * Y.card ≤ B n k t := by
     have pos : 0 < cost k := Nat.mul_pos
       (Nat.mul_pos (Nat.two_pow_pos _) (by omega)) (by omega)
@@ -111,6 +111,13 @@ theorem bad_count (hk : t < k) (hn : 2*k ≤ n) (ha : A ≤ n)
   rw [Nat.mul_add]
   rw [Nat.mul_assoc] at bx by'
   omega
+
+theorem bad_count (hk : t < k) (hn : 2*k ≤ n) (ha : A ≤ n)
+    (big : 2*R*cost k ≤ A) (budget : Budget A V W Q)
+    (hf : 2*R*delta t F ≤ B n k t) (e : Face n t) :
+    R * (bad A V W Q F e).card ≤ B n k t :=
+  bad_count_at hk hn ha big budget e
+    ((Nat.mul_le_mul_left _ (degree_le_delta F e)).trans hf)
 
 end
 end Designs.Request

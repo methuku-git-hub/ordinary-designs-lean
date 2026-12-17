@@ -15,7 +15,7 @@ namespace Request
 variable {n k t A m L R κ M : ℕ} {V W : Family n t} {F Q : Family n k}
 
 theorem fail_count (hk : t < k) (hn : 2*k ≤ n) (ha : A ≤ n) (pos : 1 ≤ A)
-    (big : 2*R*cost k ≤ A) (hf : 2*R*delta t F ≤ B n k t)
+    (big : 2*R*cost k ≤ A) (hf : ∀ e ∈ V, 2*R*degree F e.val ≤ B n k t)
     (small : 2*A^t * delta (t-1) V ≤ n) (sub : W ⊆ V) :
     R^m * (fail A m V W F).card ≤ W.card * Fintype.card (Lists n k t m) := by
   induction W using Finset.induction_on with
@@ -31,7 +31,7 @@ theorem fail_count (hk : t < k) (hn : 2*k ≤ n) (ha : A ≤ n) (pos : 1 ≤ A)
   | @insert e W ew ih =>
     obtain ⟨ev,sub⟩ := insert_subset_iff.mp sub
     have prev := ih sub
-    have next := first_failure (m := m) hk hn ha big hf ev ew
+    have next := first_failure (m := m) hk hn ha big (hf e ev) ev ew
     let Z := fail A m V (insert e W) F
     let Y := fail A m V W F
     have cover : Z ⊆ (Z \ Y) ∪ Y :=
@@ -62,7 +62,8 @@ theorem requests_at (hk : t < k) (ht : 1 ≤ t) (hn : 2*k ≤ n)
     (small : 2*A^t * delta (t-1) V ≤ n) (sub : W ⊆ V) (room : L*(d k t+1) ≤ A)
     (rate : R = 2^(κ*(M+t))) : Residual.Reliable t κ M (Residual.Serve L V W F) := by
   intro m size
-  have b := fail_count (m := m) hk hn ha pos big hf small sub
+  have b := fail_count (m := m) hk hn ha pos big
+    (fun e _ => (Nat.mul_le_mul_left _ (degree_le_delta F e)).trans hf) small sub
   have power : n^M * n^t ≤ R^m := by
     rw [rate,← pow_add,← pow_mul]
     have z := Nat.pow_le_pow_left size (M+t)

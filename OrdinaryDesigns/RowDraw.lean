@@ -70,13 +70,13 @@ def fail (A m : ℕ) (V W : Family n t) (F : Family n k) :=
 /-- A first failure at this root requires all m independent draws to be
 bad for a state determined without using this row. -/
 theorem first_failure (hk : t < k) (hn : 2*k ≤ n) (ha : A ≤ n)
-    (big : 2*R*cost k ≤ A) (hf : 2*R*delta t F ≤ B n k t) (ev : e ∈ V) (ew : e ∉ W) :
+    (big : 2*R*cost k ≤ A) (hf : 2*R*degree F e.val ≤ B n k t) (ev : e ∈ V) (ew : e ∉ W) :
     R^m * (fail A m V (insert e W) F \ fail A m V W F).card ≤ Fintype.card (Lists n k t m) := by
   refine replace_count e _ ?_
   intro x
   by_cases ok : ∃ Q, State A V W F x Q
   · obtain ⟨Q,hq⟩ := ok
-    have b := bad_count hk hn ha big hq.cap hf e
+    have b := bad_count_at hk hn ha big hq.cap e hf
     have size : Fintype.card (Candidate k e) = B n k t := by
       unfold Candidate
       rw [Fintype.card_subtype]
