@@ -1,7 +1,7 @@
 module
 
 public import OrdinaryDesigns.PointResults
-public import OrdinaryDesigns.RowExceptions
+public import OrdinaryDesigns.ComplexInduction
 
 public section
 namespace Designs

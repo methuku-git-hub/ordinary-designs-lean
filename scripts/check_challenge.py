@@ -14,8 +14,8 @@ binomial = (root / 'OrdinaryDesigns/Binomial.lean').read_text()
 window = (root / 'OrdinaryDesigns/Window.lean').read_text()
 expected += "\n" + binomial[binomial.index("namespace Designs"):binomial.index("def byRank")]
 expected += window[window.index("/-- Probability of fewer"):window.index("/-- The no-deficient-row")]
-# Temporary local target for the whole reduction, including the direct
-# packing estimate, the coupling and the one-copy reduction.
+# Compare the full reduction to the reserve construction in section 9.2.
+# The independent challenge imports no project theorems.
 def part(name, start, stop):
     src = (root / "OrdinaryDesigns" / (name + ".lean")).read_text()
     i = src.index(start)
@@ -37,12 +37,24 @@ expected += part("Demands", "def Divisible", "theorem remaining_divisible")
 expected += "namespace Residual\n"
 expected += part("Resources", "/-- A supply", "theorem Reliable.mono")
 expected += part("Resources", "/-- Realize", "theorem fill_mono")
-expected += part("Resources", "/-- Uniform estimate", "end\nend Designs.Residual")
-expected += "end Residual\n\n"
+expected += part("Absorb", "/-- Zero-one demand", "/-- A packing already")
+expected += part("Absorb", "/-- Part (b)", "theorem debit_extension")
+expected += part("ReserveStep", "/-- A complex", "/-- After the reserve")
+expected += "end Residual\n\nnamespace Extension\n"
+expected += part("Options", "/-- Except for the requested", "def fanout")
+expected += "end Extension\n\nnamespace Link\n"
+expected += part("FaceBudget", "/-- H contains", "theorem live_down")
+expected += "end Link\n\nnamespace Reserve\nopen Link Extension Residual\n"
+expected += part("ReserveData", "def layer", "theorem small_few")
+expected += part("ReserveData", "/-- The portion", "theorem data_mono")
+expected += part("ReserveData", "/-- Reserve construction", "def Supplies")
+expected += "end Reserve\n\nnamespace Link\nopen Reserve\n"
+expected += part("ComplexInduction", "/-- Exactly the reserve", "/-- Induction on")
+expected += "end Link\n\n"
 expected += """end
 
-/-- Reduction of Lemma 2. Only the one-copy list decomposition remains open. -/
-theorem lemmaTwoReduction : Residual.UnitRows → Prescribing := by
+/-- Paper I, Lemma 2 reduced to the higher-strength reserve construction. -/
+theorem lemmaTwoReduction : Link.Reserves → Prescribing := by
   sorry
 
 /-- Theorem 1 conditional on Lemma 2. -/

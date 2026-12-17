@@ -1,14 +1,14 @@
 module
 
 public import OrdinaryDesigns.CorollaryThree
-public import OrdinaryDesigns.SparseChecks
+public import OrdinaryDesigns.ComplexInduction
 
 public section
 namespace Designs
 
-/-- Reduction of Lemma 2. Only the one-copy list decomposition remains open. -/
-theorem lemmaTwoReduction : Residual.UnitRows → Prescribing :=
-  prescribing_of_unit
+/-- Paper I, Lemma 2 reduced to the higher-strength reserve construction. -/
+theorem lemmaTwoReduction : Link.Reserves → Prescribing :=
+  prescribing_of_construction
 
 /-- Paper I, Theorem 1 assuming Lemma 2. -/
 theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing

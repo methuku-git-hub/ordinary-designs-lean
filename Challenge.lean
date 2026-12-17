@@ -245,26 +245,84 @@ def Reliable (t κ M : ℕ) (p : Family n k → Prop) : Prop :=
 def Fill (g : Face n t → ℕ) (F X : Family n k) : Prop :=
   ∃ P : Family n k, Disjoint P F ∧ P ⊆ X ∧ ∀ e, degree P e.val = g e
 
-/-- Uniform estimate at one fixed maximum demand. -/
-def SolvesAt (n k t v κ M C : ℕ) : Prop :=
-  ∀ U : Family n t, C * delta (t-1) U ≤ n →
-  ∀ g : Face n t → ℕ, (∀ e, g e ≤ v) → (∀ e, e ∉ U → g e = v) → Divisible k g →
-  ∀ F : Family n k, C * delta t F ≤ B n k t → Reliable t κ M (Fill g F)
+/-- Zero-one demand on the specified row set. -/
+def loadOf (W : Family n t) (e : Face n t) := if e ∈ W then 1 else 0
 
-def Solves (k t v κ M : ℕ) : Prop :=
-  ∃ C : ℕ, 1 ≤ C ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, SolvesAt n k t v κ M C
+/-- Part (b) of the reserve proposition. X already contains the reserve blocks. -/
+structure Absorbs (R P : Family n t) (F X : Family n k) : Prop where
+  sub : P ⊆ R
+  fill : ∀ U ⊆ P, Divisible k (loadOf (R \ U)) → Fill (loadOf (R \ U)) F X
 
-/-- The one-copy decomposition estimate needed here. It only concerns
-zero-one loads on a row family with few missing rows at each lower face. -/
-def UnitRows : Prop :=
-  ∀ k t κ M : ℕ, k > t → 1 ≤ t → 1 ≤ κ → 1 ≤ M → Solves k t 1 κ M
+/-- A complex with at most n/D missing one-point extensions at each present
+face. Points of the face itself count among the unavailable extensions. -/
+def Dense (D : ℕ) (G : Family n t) : Prop :=
+  ∃ X : Finset (Finset (Fin n)), ∅ ∈ X ∧
+    (∀ U ∈ X, U.card ≤ t ∧ ∀ V ⊆ U, V ∈ X) ∧
+    (∀ e : Face n t, e ∈ G ↔ e.val ∈ X) ∧
+    ∀ U ∈ X, U.card < t →
+      D * (univ.filter fun x : Fin n => x ∈ U ∨ insert x U ∉ X).card ≤ n
 
 end Residual
 
+namespace Extension
+/-- Except for the requested row, all rows of this block may be taken
+from the reserve. -/
+def Through (P : Family n t) (e : Face n t) (B : Face n k) :=
+  e.val ⊆ B.val ∧ ∀ f : Face n t, f.val ⊆ B.val → f = e ∨ f ∈ P
+
+def options (P : Family n t) (F : Family n k) (e : Face n t) :=
+  univ.filter fun B : Candidate k e => B.val ∉ F ∧ Through P e B.val
+
+def Many (C : ℕ) (P : Family n t) (F : Family n k) (e : Face n t) :=
+  n^d k t ≤ C * (options P F e).card
+
+end Extension
+
+namespace Link
+/-- H contains the faces already processed. -/
+def Live (H : Finset (Finset (Fin n))) (U : Finset (Fin n)) :=
+  ∀ S ∈ H, ¬ S ⊆ U
+
+end Link
+
+namespace Reserve
+open Link Extension Residual
+def layer (s : ℕ) (M : Finset (Finset (Fin n))) : Family n s :=
+  univ.filter fun e => e.val ∈ M
+
+def SmallFaces (D t : ℕ) (M : Finset (Finset (Fin n))) : Prop :=
+  (∀ S ∈ M, S.Nonempty ∧ S.card < t) ∧
+    ∀ s, 1 ≤ s → s < t → D * delta (s-1) (layer s M) ≤ n
+
+/-- The portion of the reserve proposition used in the proof. The families
+inside Absorbs are chosen once for all divisible deletions. -/
+def Data (D C : ℕ) (G : Family n t) (F X : Family n k) :=
+  ∃ R P Z : Family n t, ∃ M : Finset (Finset (Fin n)),
+    R ⊆ G ∧ Divisible k (loadOf R) ∧ D * delta (t-1) R ≤ n ∧
+    Absorbs R P F X ∧ SmallFaces D t M ∧ D * delta (t-1) Z ≤ n ∧
+    ∀ e ∈ G \ R, Live M e.val → e ∉ Z → Many C P F e
+
+/-- Reserve construction on a dense complex for an arbitrary prescribed
+positive coefficient in the list length. No divisibility assumption on G. -/
+def Construction (k t κ p : ℕ) : Prop :=
+  ∀ D : ℕ, 1 ≤ D → ∃ E C : ℕ, 1 ≤ E ∧ 1 ≤ C ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀,
+    ∀ G : Family n t, Dense E G → ∀ F : Family n k, E * delta t F ≤ B n k t →
+      Reliable t κ p (Data D C G F)
+
+end Reserve
+
+namespace Link
+open Reserve
+/-- Exactly the reserve input used for higher strengths. -/
+def Reserves : Prop :=
+  ∀ k t κ p, t < k → 2 ≤ t → 1 ≤ κ → 1 ≤ p → Construction k t κ p
+
+end Link
+
 end
 
-/-- Reduction of Lemma 2. Only the one-copy list decomposition remains open. -/
-theorem lemmaTwoReduction : Residual.UnitRows → Prescribing := by
+/-- Paper I, Lemma 2 reduced to the higher-strength reserve construction. -/
+theorem lemmaTwoReduction : Link.Reserves → Prescribing := by
   sorry
 
 /-- Theorem 1 conditional on Lemma 2. -/

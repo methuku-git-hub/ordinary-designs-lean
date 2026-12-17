@@ -1,6 +1,6 @@
 # Hitting times for designs of fixed index in Lean
 
-This repository develops Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, using Lean 4 and Mathlib. The formal target shared with Paper II is [`Designs.Prescribing`](OrdinaryDesigns/Shared.lean). **The proof of Lemma 2 is open.** The [Lean proofs](Solution.lean) reduce Lemma 2 to the one-copy decomposition problem, prove Theorem 1 assuming only Lemma 2, and prove Corollary 3 assuming only Theorem 1.
+This repository develops Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, using Lean 4 and Mathlib. The formal target shared with Paper II is [`Designs.Prescribing`](OrdinaryDesigns/Shared.lean). **The proof of Lemma 2 is open.** The [Lean proofs](Solution.lean) reduce Lemma 2 to the higher-strength reserve construction, prove Theorem 1 assuming only Lemma 2, and prove Corollary 3 assuming only Theorem 1.
 
 ## Proof dependencies
 
@@ -8,18 +8,18 @@ The goal is an unconditional proof of Lemma 2. Theorem 1 and Corollary 3 are sta
 
 | Paper I | Checked result | Hypotheses still used |
 |---|---|---|
-| Lemma 2, p. 5 | [`prescribing_of_unit`](OrdinaryDesigns/SparseChecks.lean) | [`Residual.UnitRows`](OrdinaryDesigns/Resources.lean) (open) |
+| Lemma 2, p. 5 | [`prescribing_of_construction`](OrdinaryDesigns/ComplexInduction.lean) | [`Link.Reserves`](OrdinaryDesigns/ComplexInduction.lean) (open) |
 | Theorem 1, p. 4 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
 | Corollary 3, p. 6 | [`window_of_ordinary`](OrdinaryDesigns/CorollaryThree.lean) | Theorem 1 alone |
 
 ```lean
-theorem lemmaTwoReduction : Residual.UnitRows → Prescribing :=
-  prescribing_of_unit
+theorem lemmaTwoReduction : Link.Reserves → Prescribing :=
+  prescribing_of_construction
 theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing
 theorem corollaryThree : Ordinary → Window := window_of_ordinary
 ```
 
-The first line is the interface used by the comparison. The sharper reduction [`prescribing_of_faces`](OrdinaryDesigns.lean) leaves [`Reserve.ThroughFaces`](OrdinaryDesigns/RowExceptions.lean) for strengths at least two. This input requires the construction of the reserve and the treatment of exceptional lower faces. The partial-packing theorem needed for the proof is unconditional.
+The one remaining hypothesis is [`Reserve.Construction`](OrdinaryDesigns/ReserveData.lean) for each $k>t\ge2$ and each pair of positive integer parameters controlling list length and failure probability. This is the part of the reserve proposition in §9.2 needed by the proof. The input is a dense complex with an arbitrary sparse forbidden family. The construction must find a sparse divisible reserve and a set of its rows with the simultaneous absorption property, with many extensions available outside the stated exceptions. It has no divisibility hypothesis on the input complex.
 
 **All three results are unconditional at strength one.** [PointResults](OrdinaryDesigns/PointResults.lean) proves the following statements, including the explicit sharp threshold.
 
@@ -114,7 +114,7 @@ The comparison covers all three implications listed above. The third-party depen
 
 [Near](OrdinaryDesigns/Near.lean) derives the near-packing estimate from `UnitRows`. [Padding](OrdinaryDesigns/Padding.lean) finds a nearby order $z\ge n$ admissible at index one. The sparse-request theorem supplies an auxiliary packing covering all prescribed missing rows. On the enlarged point set, solve for the rows outside that packing. [PadLists](OrdinaryDesigns/PadLists.lean) couples the two list distributions by an involution. [Restrict](OrdinaryDesigns/Restrict.lean) shows that discarding blocks meeting added points costs at most $(z-n)(k-t+1)$ covered rows at any old $(t-1)$-set.
 
-Thus the one remaining list result is [`UnitRows`](OrdinaryDesigns/Resources.lean). It asks for a simple decomposition of a divisible zero-one demand vector close to the complete set of rows. With $n\le 2^{\kappa m}$ it must use only the independent lists, respect the forbidden blocks and have failure probability at most $n^{-M}$ for each fixed positive exponent $M$. This includes a substantial part of the decomposition problem in §§5–13 and the appendices. The full output-law assertions of those sections are not claimed here.
+These steps reduce the task to [`UnitRows`](OrdinaryDesigns/Resources.lean). It asks for a simple decomposition of a divisible zero-one demand vector close to the complete set of rows. With $n\le 2^{\kappa m}$ it must use only the independent lists, respect the forbidden blocks and have failure probability at most $n^{-M}$ for each fixed positive exponent $M$. This includes a substantial part of the decomposition problem in §§5–13 and the appendices. The full output-law assertions of those sections are not claimed here.
 
 ### Sampling in two ranges
 
@@ -147,9 +147,17 @@ Thus the one remaining list result is [`UnitRows`](OrdinaryDesigns/Resources.lea
 * [LocalLemma](OrdinaryDesigns/LocalLemma.lean) bounds the probability of a test conditional on avoiding a finite set of bad events. [Charge](OrdinaryDesigns/Charge.lean) and [AdmissibleRound](OrdinaryDesigns/AdmissibleRound.lean) apply it to intersecting pairs and errors in the local degrees. [RoundSurvival](OrdinaryDesigns/RoundSurvival.lean) bounds survival of a set $S$ in one step by $\exp(-\theta |S|/(4b))$.
 * [RoundLaw](OrdinaryDesigns/RoundLaw.lean) gives the distribution on successful proposals. [RepeatLaw](OrdinaryDesigns/RepeatLaw.lean) composes these distributions even when later choices depend on the earlier ones. [RoundThreshold](OrdinaryDesigns/RoundThreshold.lean) verifies the accumulated error and minimum starting degree.
 
+### Decomposing the links in §9
+
+[ComplexInduction](OrdinaryDesigns/ComplexInduction.lean) proves the decomposition estimate on arbitrary dense complexes by induction on the strength, given the reserve construction. The base case follows from the unconditional strength-one estimate. The stronger induction statement covers links in which some lower faces are missing. [LowerInputs](OrdinaryDesigns/LowerInputs.lean) chooses a common threshold for all smaller link parameters. [DenseSupply](OrdinaryDesigns/DenseSupply.lean) combines this induction with the subsequent independent samples.
+
+The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryDesigns/FaceBudget.lean) counts the blocks through each surviving lower face $U$ together with the live rows through $U$ containing some exceptional face not contained in $U$. When $U$ and the link root fit into a row together, every new block through $U$ removes a distinct row already charged. Otherwise a whole link can add at most one block through $U$. In that case we forbid blocks that exceed the capacity. [InitialDebt](OrdinaryDesigns/InitialDebt.lean) bounds the initial charge, [UnsafeLinks](OrdinaryDesigns/UnsafeLinks.lean) counts the excluded blocks, and [LiveComplex](OrdinaryDesigns/LiveComplex.lean) proves that density persists.
+
+[LinkFaces](OrdinaryDesigns/LinkFaces.lean) proves divisibility and density in each active link, retaining the original labels. [LinkBans](OrdinaryDesigns/LinkBans.lean) bounds the forbidden degree, including at absent rows. [LiftLink](OrdinaryDesigns/LiftLink.lean) lifts a decomposition to a packing in the host. [Exchange](OrdinaryDesigns/Exchange.lean) swaps paired entries of the two list experiments, leaving previously used lists unchanged. [LinkState](OrdinaryDesigns/LinkState.lean), [LinkTrials](OrdinaryDesigns/LinkTrials.lean) and [LinkStage](OrdinaryDesigns/LinkStage.lean) check this invariant and bound the probability of any failure over all links.
+
 ### The final extensions in §9
 
-[Higher](OrdinaryDesigns/Higher.lean) proves the one-copy decomposition estimate from two inputs for the higher-strength argument. `ReserveLinks` must build a reserve and handle exceptional faces and rows. `Nibble` must produce a distribution on partial packings with the required joint survival bound. [FiniteReduction](OrdinaryDesigns/FiniteReduction.lean) proves `prescribing_of_matching_and_reserve`. The matching input has been reduced to [`MatchLaw`](OrdinaryDesigns/Regular.lean), the conditional packing problem on a fixed near-regular labelled family in §8.3. [MatchingStep](OrdinaryDesigns/MatchingStep.lean) proves `MatchLaw` and hence `Nibble`. Only `ReserveLinks` remains open in this reduction. The strength-one argument uses a different completion.
+[Higher](OrdinaryDesigns/Higher.lean) proves the one-copy decomposition estimate from two inputs for the higher-strength argument. `ReserveLinks` must build a reserve and handle exceptional faces and rows. `Nibble` must produce a distribution on partial packings with the required joint survival bound. [FiniteReduction](OrdinaryDesigns/FiniteReduction.lean) proves `prescribing_of_matching_and_reserve`. The matching input has been reduced to [`MatchLaw`](OrdinaryDesigns/Regular.lean), the conditional packing problem on a fixed near-regular labelled family in §8.3. [MatchingStep](OrdinaryDesigns/MatchingStep.lean) proves `MatchLaw` and hence `Nibble`. The induction below treats the exceptional sets and reduces the outstanding hypothesis to the reserve itself. The strength-one argument uses a different completion.
 
 [TileAssembly](OrdinaryDesigns/TileAssembly.lean) proves property (b) of §13 from universal support on the tiles and the subset-sum conclusion for the correcting packing. The choice of the packing used for correction may depend on the deleted port set, while both available families are fixed beforehand. [RemoveRows](OrdinaryDesigns/RemoveRows.lean) bounds the change of density when sparse top rows are removed. [RowExceptions](OrdinaryDesigns/RowExceptions.lean) proves the step from `ThroughFaces` to `ReserveLinks` by serving all live rows in $Z$ on a fresh part of the lists.
 
