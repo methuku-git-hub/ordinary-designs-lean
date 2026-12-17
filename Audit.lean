@@ -109,3 +109,12 @@ import OrdinaryDesigns
 #print axioms Designs.crossing_of_limit
 #print axioms Designs.sharp_of_window
 #print axioms Designs.sharp_of_ordinary
+#print axioms Designs.Transversal.switching
+#print axioms Designs.Transversal.exists_table
+#print axioms Designs.Transversal.spread
+#print axioms Designs.Transversal.uniform_partitions
+#print axioms Designs.Transversal.matching_supply
+#print axioms Designs.Transversal.mixture_law
+#print axioms Designs.Transversal.base_case
+#print axioms Designs.unit_of_structural_inputs
+#print axioms Designs.prescribing_of_structural_inputs
