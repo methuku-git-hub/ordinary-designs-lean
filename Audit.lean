@@ -37,3 +37,10 @@ import OrdinaryDesigns
 #print axioms Designs.sample_packing
 #check Designs.prescribing_of_residual_and_reserve
 #print axioms Designs.prescribing_of_residual_and_reserve
+#print axioms Designs.Draw.shuffle_bij
+#print axioms Designs.Draw.replay
+#print axioms Designs.Draw.play_count
+#print axioms Designs.Draw.reserved_law
+#print axioms Designs.Draw.couple
+#check Designs.prescribing_of_residual_and_checks
+#print axioms Designs.prescribing_of_residual_and_checks

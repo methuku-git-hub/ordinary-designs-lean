@@ -11,3 +11,4 @@ public import OrdinaryDesigns.CorollaryThree
 public import OrdinaryDesigns.Completion
 public import OrdinaryDesigns.Marked
 public import OrdinaryDesigns.Sampling
+public import OrdinaryDesigns.Checks

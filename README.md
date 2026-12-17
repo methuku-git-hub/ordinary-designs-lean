@@ -52,7 +52,7 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 
 | Result | Checked Lean declaration | Remaining input |
 |---|---|---|
-| Lemma 2 | [`prescribing_of_residual_and_reserve`](OrdinaryDesigns/Sampling.lean) | [`SolveResidual`](OrdinaryDesigns/Completion.lean) and [`ReservePositions`](OrdinaryDesigns/Marked.lean) |
+| Lemma 2 | [`prescribing_of_residual_and_checks`](OrdinaryDesigns/Checks.lean) | [`SolveResidual`](OrdinaryDesigns/Completion.lean) and [`SparseChecks`](OrdinaryDesigns/Checks.lean) |
 | Theorem 1 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
 | Corollary 3 | [`window_of_ordinary`](OrdinaryDesigns/CorollaryThree.lean) | Theorem 1 alone |
 
@@ -73,7 +73,9 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 
 [Conditioning](OrdinaryDesigns/Conditioning.lean) proves the uniform law for each new list conditional on the seeds and all earlier lists. [Marked](OrdinaryDesigns/Marked.lean) derives the required experiment from the raw observations and their conditional counting law.
 
-The marked process still needs the high-probability checks in §§3–4, the conditional input law for the reserved coordinates, and the online coupling with the ordering. The independent-list estimate still needs the residual-demand construction of §§5–13 and the appendices. In particular the deterministic incidence bounds alone do not give a random decomposition.
+[Shuffle](OrdinaryDesigns/Shuffle.lean), [DrawPrefix](OrdinaryDesigns/DrawPrefix.lean) and [Tape](OrdinaryDesigns/Tape.lean) prove the online coupling by a bijection on a uniform word and a uniform allowed ordering. A new allowed block uses the next entry of the ordering. Old and forbidden draws leave the ordering untouched. The proof includes replay up to each draw position, conversion to distinct-block rank and the exact count for every event. [Replacement](OrdinaryDesigns/Replacement.lean) derives the reserved law from the ability to overwrite the selected coordinates and restore them while preserving the observed data.
+
+[Checks](OrdinaryDesigns/Checks.lean) joins these arguments. What remains for the marked process is to construct the observable checks and seeds, prove that the reserved slots permit the replacements, and bound the probability of failure under independent draws as in §§3–4.1. The independent-list estimate still needs the residual-demand construction of §§5–13 and the appendices. In particular the deterministic incidence bounds alone do not give a random decomposition.
 
 ### Corollary 3
 
