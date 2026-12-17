@@ -1,4 +1,4 @@
 module
 
-public import OrdinaryDesigns.FiniteReduction
+public import OrdinaryDesigns.MatchingStep
 public import OrdinaryDesigns.Sharp

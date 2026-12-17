@@ -19,6 +19,8 @@ theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing
 theorem corollaryThree : Ordinary → Window := window_of_ordinary
 ```
 
+The first line is the interface used by the comparison. The sharper reduction [`prescribing_of_reserve`](OrdinaryDesigns/MatchingStep.lean) now leaves only [`Residual.ReserveLinks`](OrdinaryDesigns/Higher.lean) for strengths at least two. The partial-packing theorem needed for the proof and the one-copy list decomposition at strength one are unconditional.
+
 The [Paper II repository](https://github.com/methuku-git-hub/resolvable-designs-lean) imports `OrdinaryDesigns.Shared` from a pinned commit. Lemma 2 is the only mathematical result intended for export. Its statement does not mention the open input.
 
 ## The mathematical statement
@@ -109,7 +111,7 @@ Thus the one remaining list result is [`UnitRows`](OrdinaryDesigns/Resources.lea
 
 * [Colored](OrdinaryDesigns/Colored.lean) and [Alignment](OrdinaryDesigns/Alignment.lean) assign each block a column. Only coincidences in both block and column enter the second moment. [WideDraw](OrdinaryDesigns/WideDraw.lean) and [WideFragments](OrdinaryDesigns/WideFragments.lean) use a constant number of columns to reduce the rank. [TwoScales](OrdinaryDesigns/TwoScales.lean) then uses the smaller tests on the remaining columns.
 * [Quantize](OrdinaryDesigns/Quantize.lean) gives integer multiplicities on any set of labels with at least half the mass. [Allocation](OrdinaryDesigns/Allocation.lean) and [Domination](OrdinaryDesigns/Domination.lean) prove that the successful output on every label has mass at most twice its original mass, averaged over the lists. The error bound is $n^{-M}$.
-* [Prepared](OrdinaryDesigns/Prepared.lean) uses the transfer theorem to finish a one-copy decomposition given a suitable distribution of completing packings from earlier columns. Constructing that distribution for general inputs remains open.
+* [Prepared](OrdinaryDesigns/Prepared.lean) uses the transfer theorem to finish a one-copy decomposition given a suitable distribution of completing packings from earlier columns. For general strengths the proof below constructs this distribution given the reserve input.
 
 ### Fractional weights and the sparse sample in §§7–8
 
@@ -125,9 +127,18 @@ Thus the one remaining list result is [`UnitRows`](OrdinaryDesigns/Resources.lea
 
 [RepairExposure](OrdinaryDesigns/RepairExposure.lean) proves the exposure through §8.2 unconditionally. Outside an event of probability at most $n^{-M}$ there is a fixed legal partial packing and a labelled family on the remaining rows with degrees in $[(1-\varepsilon)D,(1+\varepsilon)D]$ and bounded pair degrees. The host tolerance and pair-degree bound are fixed before $\varepsilon$ and the lower bound on $D$. The family is drawn from the lists. Different labels may represent the same underlying block.
 
+### The matching distribution in §8.3
+
+[MatchingStep](OrdinaryDesigns/MatchingStep.lean) proves `partial_packing`, the all-set survival conclusion needed from §8, and `strength_one`, the base case for the one-copy decomposition. The proof uses the conditional local lemma to forbid collisions themselves. This also gives a direct bound on the survival of any specified set. It does not require estimating the number of isolated proposals or the final size of a random matching.
+
+* [CoinBounds](OrdinaryDesigns/CoinBounds.lean) and [CoinTail](OrdinaryDesigns/CoinTail.lean) derive a concentration inequality by exposing independent biased bits. [RoundSupport](OrdinaryDesigns/RoundSupport.lean) counts the affected coordinates in either direction. [RoundLipschitz](OrdinaryDesigns/RoundLipschitz.lean) bounds the change per proposal.
+* [RoundMean](OrdinaryDesigns/RoundMean.lean) computes the expected surviving degree. [RoundTarget](OrdinaryDesigns/RoundTarget.lean) proves the degree recurrence with a separate error allowance $\delta\theta D$ in a step of size $\theta$.
+* [LocalLemma](OrdinaryDesigns/LocalLemma.lean) bounds the probability of a test conditional on avoiding a finite set of bad events. [Charge](OrdinaryDesigns/Charge.lean) and [AdmissibleRound](OrdinaryDesigns/AdmissibleRound.lean) apply it to intersecting pairs and errors in the local degrees. [RoundSurvival](OrdinaryDesigns/RoundSurvival.lean) bounds survival of a set $S$ in one step by $\exp(-\theta |S|/(4b))$.
+* [RoundLaw](OrdinaryDesigns/RoundLaw.lean) gives the distribution on successful proposals. [RepeatLaw](OrdinaryDesigns/RepeatLaw.lean) composes these distributions even when later choices depend on the earlier ones. [RoundThreshold](OrdinaryDesigns/RoundThreshold.lean) verifies the accumulated error and minimum starting degree.
+
 ### The final extensions in §9
 
-[Higher](OrdinaryDesigns/Higher.lean) proves the one-copy decomposition estimate from two inputs for the higher-strength argument. `ReserveLinks` must build a reserve and handle exceptional faces and rows. `Nibble` must produce a distribution on partial packings with the required joint survival bound. [FiniteReduction](OrdinaryDesigns/FiniteReduction.lean) proves `prescribing_of_matching_and_reserve`. The matching input has been reduced to [`MatchLaw`](OrdinaryDesigns/Regular.lean), the conditional packing problem on a fixed near-regular labelled family in §8.3. This problem and `ReserveLinks` remain open. The strength-one argument uses a different completion.
+[Higher](OrdinaryDesigns/Higher.lean) proves the one-copy decomposition estimate from two inputs for the higher-strength argument. `ReserveLinks` must build a reserve and handle exceptional faces and rows. `Nibble` must produce a distribution on partial packings with the required joint survival bound. [FiniteReduction](OrdinaryDesigns/FiniteReduction.lean) proves `prescribing_of_matching_and_reserve`. The matching input has been reduced to [`MatchLaw`](OrdinaryDesigns/Regular.lean), the conditional packing problem on a fixed near-regular labelled family in §8.3. [MatchingStep](OrdinaryDesigns/MatchingStep.lean) proves `MatchLaw` and hence `Nibble`. Only `ReserveLinks` remains open in this reduction. The strength-one argument uses a different completion.
 
 * [StarTests](OrdinaryDesigns/StarTests.lean) and [Survival](OrdinaryDesigns/Survival.lean) discard large leftover degrees and renormalize. At least half the mass survives. The argument counts the subsets of each star directly.
 * [Options](OrdinaryDesigns/Options.lean) and [Routes](OrdinaryDesigns/Routes.lean) give a fixed number of legal choices at each leftover row using the capacity argument. [Branching](OrdinaryDesigns/Branching.lean) proves the test bound for the uniform distribution on the resulting packings.
