@@ -461,3 +461,14 @@ import OrdinaryDesigns
 #print axioms Designs.Trimming.sample_ok
 #print axioms Designs.Trimming.parameters
 #print axioms Designs.Trimming.sparse_detection
+#print axioms Designs.Poisson.value_deriv
+#print axioms Designs.Poisson.nonneg
+#print axioms Designs.Poisson.one_row
+#print axioms Designs.Poisson.separate
+#print axioms Designs.Poisson.compose
+#print axioms Designs.Poisson.compare_lists
+#print axioms Designs.Poisson.transfer
+#print axioms Designs.Poisson.list_detection
+#print axioms Designs.Trimming.keep_many
+#print axioms Designs.Trials.dense_to_sample
+#print axioms Designs.Trials.ready_of_dense

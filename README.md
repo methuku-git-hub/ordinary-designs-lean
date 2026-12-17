@@ -219,6 +219,12 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 * [LargeDetection](OrdinaryDesigns/LargeDetection.lean) bounds failures on connected representatives of sufficiently large weight, using the same weighted counts as for packing selection. [RetainChecks](OrdinaryDesigns/RetainChecks.lean) shows that zero extension preserves the representative including its tie rule. [RetainedDetection](OrdinaryDesigns/RetainedDetection.lean) counts blocks through exactly one nonzero row for bounded weights.
 * [DegreeDeviation](OrdinaryDesigns/DegreeDeviation.lean) bounds deviations of sums of degrees in the presence of a forced set of sampled blocks. [ReachScale](OrdinaryDesigns/ReachScale.lean) and [TrimRows](OrdinaryDesigns/TrimRows.lean) bound the blocks lost at any surviving row. [TotalDeletion](OrdinaryDesigns/TotalDeletion.lean) controls the deleted rows through every lower face of size $t-1$.
 
+### From sampling to independent lists
+
+[ArrivalBound](OrdinaryDesigns/ArrivalBound.lean) proves a comparison for decreasing events on a single row. [Arrival](OrdinaryDesigns/Arrival.lean) differentiates the Bernoulli probability multiplied by $\\exp(Bx)$, where the inclusion probability is $1-\\exp(-x)$. The derivative is the sum of the same expressions after forcing each possible letter. Induction on the number of draws gives the comparison with sampling with replacement.
+
+[ArrivalLists](OrdinaryDesigns/ArrivalLists.lean) uses the full list at each row and charges each block to one designated row in the comparison. [ListDetection](OrdinaryDesigns/ListDetection.lean) keeps the error bound uniform in the list length. [KeepExtensions](OrdinaryDesigns/KeepExtensions.lean) controls the loss of extension choices even at roots on discarded tiles. [DenseCandidates](OrdinaryDesigns/DenseCandidates.lean) now derives the third-sample property `Ready` from the dense hypotheses before sampling.
+
 ### Strength one
 
 [BaseCase](OrdinaryDesigns/BaseCase.lean) proves the strength-one result assuming only `MatchingNibble`, the small-set survival and lower size estimates for a partial matching. [PointReduction](OrdinaryDesigns/PointReduction.lean) derives that input from the all-set survival estimate in `Nibble` at strength one. [UniformReduction](OrdinaryDesigns/UniformReduction.lean) proves `prescribing_of_nibble_and_reserve`. This is the step at which the two strength ranges first use the same partial-packing theorem.
