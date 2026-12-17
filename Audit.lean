@@ -547,3 +547,12 @@ import OrdinaryDesigns
 #print axioms Designs.Pattern.initial_damage
 #print axioms Designs.Pattern.Retained.estimates
 #print axioms Designs.Pattern.pruning
+#print axioms Designs.Cut.upper_tail
+#print axioms Designs.Cut.weighted_union
+#print axioms Designs.Cut.simultaneous
+#print axioms Designs.Cut.mixing
+#print axioms Designs.Cut.rows_mean
+#print axioms Designs.Cut.tiles_mean
+#print axioms Designs.Cut.rows_pairs
+#print axioms Designs.Cut.tiles_pairs
+#print axioms Designs.Cut.lower_pairs
