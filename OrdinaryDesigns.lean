@@ -7,3 +7,5 @@ public import OrdinaryDesigns.Binomial
 public import OrdinaryDesigns.Prohibitions
 public import OrdinaryDesigns.Refill
 public import OrdinaryDesigns.Critical
+public import OrdinaryDesigns.CorollaryThree
+public import OrdinaryDesigns.Completion

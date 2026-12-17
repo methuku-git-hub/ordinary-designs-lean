@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Powerset
@@ -38,7 +38,9 @@ def degree (G : Family n k) (U : Finset (Fin n)) : ℕ :=
   (G.filter fun T => U ⊆ T.val).card
 
 def delta (j : ℕ) (G : Family n k) : ℕ :=
-  (univ : Family n j).sup fun U => degree G U.val
+  @Finset.sup ℕ (Face n j)
+    (@Lattice.toSemilatticeSup ℕ (@DistribLattice.toLattice ℕ instDistribLatticeNat))
+    Nat.instOrderBot univ (fun U => degree G U.val)
 
 def covered (t : ℕ) (G : Family n k) : Family n t :=
   univ.filter fun e => 0 < degree G e.val
@@ -164,9 +166,56 @@ end
 end Designs
 
 namespace Designs
+open Finset
+noncomputable section
+open scoped Classical
 
-/-- Theorem 1 conditional on Lemma 2. Only the comparison statement has a hole. -/
+variable {n k t h v u : ℕ} {p : ℝ}
+
+/-- The probability of a particular j-subset, and the probability of size j. -/
+def atom (p : ℝ) (M j : ℕ) := p ^ j * (1-p) ^ (M-j)
+def bin (p : ℝ) (M j : ℕ) := atom p M j * (M.choose j : ℝ)
+
+/-- Independent Bernoulli retention of each allowed block. -/
+def bernoulli (F : Family n k) (p : ℝ) (event : Family n k → Prop) : ℝ :=
+  ∑ D ∈ (allowed F).powerset, if event D then atom p (allowed F).card D.card else 0
+
+/-- Probability of fewer than v successes. -/
+def lowerTail (M v : ℕ) (p : ℝ) := ∑ j ∈ range v, bin p M j
+
+def psi (t v : ℕ) (F : Family n k) (p : ℝ) :=
+  ∑ e : Face n t, lowerTail (B n k t - degree F e.val) v p
+
+/-- Equation (2.3), with the factorial correction. -/
+def AtWindow (n k t v : ℕ) (p x : ℝ) : Prop :=
+  p * B n k t = Real.log (N n t) + ((v-1 : ℕ) : ℝ) * Real.log (Real.log (N n t)) -
+    Real.log ((v-1).factorial : ℝ) + x
+
+def Approximation (k t h : ℕ) (η : ℝ) (event : {n : ℕ} → ℕ → Family n k → Prop) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ F : Family n k,
+    (delta t F : ℝ) ≤ η * B n k t → ∀ v, 1 ≤ v → v ≤ h → Admissible n k t v →
+    ∀ p : ℝ, 0 ≤ p → p ≤ 1 →
+    |bernoulli F p (event v) - Real.exp (-psi t v F p)| < ε
+
+def CompleteLimit (k t h : ℕ) : Prop :=
+  ∀ x ε : ℝ, 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ v, 1 ≤ v → v ≤ h →
+    Admissible n k t v → ∀ p : ℝ, 0 ≤ p → p ≤ 1 → AtWindow n k t v p x →
+    |bernoulli (∅ : Family n k) p (HasDesign t v) - Real.exp (-Real.exp (-x))| < ε
+
+/-- Paper I, Corollary 3. The error is uniform in the allowed host and p. -/
+def Window : Prop :=
+  ∀ k t h : ℕ, k > t → t ≥ 1 → h ≥ 1 →
+  ∃ η : ℝ, 0 < η ∧ η ≤ 1/4 ∧
+    Approximation k t h η (fun v => HasDesign t v) ∧ CompleteLimit k t h
+
+end
+
+/-- Theorem 1 conditional on Lemma 2. -/
 theorem theoremOne : Prescribing → Ordinary := by
+  sorry
+
+/-- Corollary 3 conditional on Theorem 1. -/
+theorem corollaryThree : Ordinary → Window := by
   sorry
 
 end Designs

@@ -1,6 +1,6 @@
 # Hitting times for designs of fixed index in Lean
 
-This repository develops Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, using Lean 4 and Mathlib. The formal target shared with Paper II is [`Designs.Prescribing`](OrdinaryDesigns/Shared.lean). **The proof of Lemma 2 is open.** The checked endpoint [`Designs.theoremOne`](Solution.lean) proves Theorem 1 conditional on Lemma 2.
+This repository develops Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, using Lean 4 and Mathlib. The formal target shared with Paper II is [`Designs.Prescribing`](OrdinaryDesigns/Shared.lean). **The proof of Lemma 2 is open.** The [two checked endpoints](Solution.lean) prove Theorem 1 from Lemma 2 and Corollary 3 from Theorem 1.
 
 ## The mathematical statement
 
@@ -31,7 +31,7 @@ In (2.2), `Tau` means equality with a finite first rank. If the minimum is empty
 
 ## Proof entry point
 
-[TheoremOne.lean](OrdinaryDesigns/TheoremOne.lean) uses $K=1$ and the single empty packing. A union bound over the finite type of schedules gives one simultaneous event. At a single admissible index, a design forces the minimum degree, proving the reverse hitting-time inequality. The [comparison statement](Challenge.lean) has one deliberate proof hole in a separate module. [Solution.lean](Solution.lean) imports only the proof modules.
+[TheoremOne.lean](OrdinaryDesigns/TheoremOne.lean) uses $K=1$ and the single empty packing. A union bound over the finite type of schedules gives one simultaneous event. At a single admissible index, a design forces the minimum degree, proving the reverse hitting-time inequality. The [comparison statement](Challenge.lean) has two deliberate proof holes in a separate module. It makes the natural-number lattice instance in `delta` explicit to match the term elaborated in the shared module. [Solution.lean](Solution.lean) imports only the proof modules.
 
 ```sh
 lake exe cache get
@@ -41,15 +41,20 @@ python3 scripts/check_challenge.py
 lake comparator
 ```
 
-The local comparison covers only the displayed implication. This development is incomplete and has not been submitted to Palomar.
+The local comparison covers the two implications below. This development is incomplete and has not been submitted to Palomar.
 
 ## Proof dependencies and current scope
+
+```lean
+theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing
+theorem corollaryThree : Ordinary → Window := window_of_ordinary
+```
 
 | Result | Checked Lean declaration | Remaining input |
 |---|---|---|
 | Lemma 2 | [`prescribing_of_lists_and_draws`](OrdinaryDesigns/Reduction.lean) | [`IndependentLists`](OrdinaryDesigns/Lists.lean) and [`MarkedDraws`](OrdinaryDesigns/Reduction.lean) |
 | Theorem 1 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
-| Corollary 3 | [`window_of_no_deficiency`](OrdinaryDesigns/Critical.lean) | Theorem 1 and the uniform no-deficiency estimate |
+| Corollary 3 | [`window_of_ordinary`](OrdinaryDesigns/CorollaryThree.lean) | Theorem 1 alone |
 
 ### Lemma 2
 
@@ -58,10 +63,12 @@ The local comparison covers only the displayed implication. This development is 
 3. [Counting](OrdinaryDesigns/Counting.lean) and [Reduction](OrdinaryDesigns/Reduction.lean) prove the conditional error bounds, the union bound and the choice of one fixed tape. [Refill](OrdinaryDesigns/Refill.lean) proves the joint array count and containment by a coordinatewise involution on a restricted batch paired with a fresh batch.
 4. [Incidence](OrdinaryDesigns/Incidence.lean), [Prohibitions](OrdinaryDesigns/Prohibitions.lean) and [Demands](OrdinaryDesigns/Demands.lean) prove the flag count, admissibility, the point-degree test with $J\ge4$ for $t\ge2$, divisibility after subtracting the actual loads, and reconstruction from fresh blocks.
 
+[Split](OrdinaryDesigns/Split.lean) and [Completion](OrdinaryDesigns/Completion.lean) further reduce Lemma 4 to `SamplePacking` and `SolveResidual`. They split each list into two independent parts, use the first to choose the packing and the second for the actual residual demands, and account for both errors. Neither input is proved yet.
+
 The marked process still needs the high-probability checks in §§3–4, the conditional input law for the reserved coordinates, and the online coupling with the ordering. The independent-list estimate still needs the probabilistic sampling and residual-demand construction of §§5–13 and the appendices. In particular the deterministic incidence bounds alone do not give a random decomposition.
 
 ### Corollary 3
 
-[PrefixCount](OrdinaryDesigns/PrefixCount.lean) and [Binomial](OrdinaryDesigns/Binomial.lean) derive the exact independent-retention law and the uniform replacement error for every $0\le p\le1$. [Window](OrdinaryDesigns/Window.lean) gives the asymptotic statements. [Scales](OrdinaryDesigns/Scales.lean) and [Critical](OrdinaryDesigns/Critical.lean) prove the complete-host mean limit including the factorial correction. The no-deficiency probability for the allowed host remains to be proved.
+[PrefixCount](OrdinaryDesigns/PrefixCount.lean) and [Binomial](OrdinaryDesigns/Binomial.lean) derive the exact independent-retention law and the uniform replacement error for every $0\le p\le1$. [Window](OrdinaryDesigns/Window.lean) gives the asymptotic statements. [Scales](OrdinaryDesigns/Scales.lean) and [Critical](OrdinaryDesigns/Critical.lean) prove the complete-host mean limit including the factorial correction. [CorollaryThree](OrdinaryDesigns/CorollaryThree.lean) proves the no-deficiency estimate uniformly over all permitted hosts, even without admissibility. Its proof differs from the manuscript's factorial-moment argument. [ProductLaw](OrdinaryDesigns/ProductLaw.lean) proves Harris's inequality for the finite product law, giving the lower bound on the probability of no deficient rows. [PrivateRows](OrdinaryDesigns/PrivateRows.lean) estimates the effect of deleting the shared candidates when a row is added. [Avoidance](OrdinaryDesigns/Avoidance.lean) iterates the estimate up to a fixed cutoff on the expected number of deficient rows. [RowEstimates](OrdinaryDesigns/RowEstimates.lean) controls the overlap and tails uniformly.
 
-The comparison can be built separately with `lake build Solution`. The default build also checks the supporting development. The local comparison of the Theorem 1 implication passed in Lean and NanoDa with the comparator sandbox disabled. A local check does not measure the hosted verification time.
+The comparison can be built separately with `lake build Solution`. The default build also checks the supporting development. The joint local comparison of both implications passed in Lean and NanoDa with the comparator sandbox disabled. A local check does not measure the hosted verification time.

@@ -18,3 +18,12 @@ import OrdinaryDesigns
 #print axioms Designs.replenish_usable
 #print axioms Designs.critical_mean
 #print axioms Designs.window_of_no_deficiency
+#print axioms Designs.pr_harris
+#print axioms Designs.risk_loss
+#print axioms Designs.lower_avoidance
+#print axioms Designs.upper_avoidance
+#print axioms Designs.no_deficiency
+#print axioms Designs.window_of_ordinary
+#print axioms Designs.corollaryThree
+#print axioms Designs.independent_of_sampling_and_residual
+#print axioms Designs.prescribing_of_sampling_residual_draws
