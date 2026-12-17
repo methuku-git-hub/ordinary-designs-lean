@@ -3,6 +3,8 @@ module
 import Solution
 import OrdinaryDesigns
 
+#check Designs.lemmaTwoReduction
+#print axioms Designs.lemmaTwoReduction
 #check Designs.theoremOne
 #print axioms Designs.theoremOne
 #print axioms Designs.schedule_of_increments
@@ -57,3 +59,12 @@ import OrdinaryDesigns
 #print axioms Designs.sparse_requests
 #check Designs.prescribing_of_unit_near_checks
 #print axioms Designs.prescribing_of_unit_near_checks
+#print axioms Designs.Pad.nearby
+#print axioms Designs.Pad.pair_twice
+#print axioms Designs.Pad.transfer
+#print axioms Designs.Pad.restrict_fill
+#print axioms Designs.near_of_unit
+#check Designs.residual_of_unit
+#print axioms Designs.residual_of_unit
+#check Designs.prescribing_of_unit_and_checks
+#print axioms Designs.prescribing_of_unit_and_checks

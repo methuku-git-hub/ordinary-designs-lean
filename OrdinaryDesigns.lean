@@ -14,3 +14,4 @@ public import OrdinaryDesigns.Sampling
 public import OrdinaryDesigns.Checks
 public import OrdinaryDesigns.Induction
 public import OrdinaryDesigns.Requests
+public import OrdinaryDesigns.Near

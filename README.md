@@ -1,6 +1,25 @@
 # Hitting times for designs of fixed index in Lean
 
-This repository develops Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, using Lean 4 and Mathlib. The formal target shared with Paper II is [`Designs.Prescribing`](OrdinaryDesigns/Shared.lean). **The proof of Lemma 2 is open.** The [two checked endpoints](Solution.lean) prove Theorem 1 from Lemma 2 and Corollary 3 from Theorem 1.
+This repository develops Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, using Lean 4 and Mathlib. The formal target shared with Paper II is [`Designs.Prescribing`](OrdinaryDesigns/Shared.lean). **The proof of Lemma 2 is open.** The [Lean proofs](Solution.lean) reduce Lemma 2 to two explicit intermediate results, prove Theorem 1 assuming only Lemma 2, and prove Corollary 3 assuming only Theorem 1.
+
+## Proof dependencies
+
+The goal is an unconditional proof of Lemma 2. Theorem 1 and Corollary 3 are stated as implications so that the two dependencies can be checked separately.
+
+| Paper I | Checked result | Hypotheses still used |
+|---|---|---|
+| Lemma 2, p. 5 | [`prescribing_of_unit_and_checks`](OrdinaryDesigns/Near.lean) | [`Residual.UnitRows`](OrdinaryDesigns/Resources.lean) and [`SparseChecks`](OrdinaryDesigns/Checks.lean), both open |
+| Theorem 1, p. 4 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
+| Corollary 3, p. 6 | [`window_of_ordinary`](OrdinaryDesigns/CorollaryThree.lean) | Theorem 1 alone |
+
+```lean
+theorem lemmaTwoReduction : Residual.UnitRows → SparseChecks → Prescribing :=
+  prescribing_of_unit_and_checks
+theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing
+theorem corollaryThree : Ordinary → Window := window_of_ordinary
+```
+
+The [Paper II repository](https://github.com/methuku-git-hub/resolvable-designs-lean) imports `OrdinaryDesigns.Shared` from a pinned commit. Lemma 2 is the only mathematical result intended for export. Its statement does not mention either of the two open inputs.
 
 ## The mathematical statement
 
@@ -31,30 +50,20 @@ In (2.2), `Tau` means equality with a finite first rank. If the minimum is empty
 
 ## Proof entry point
 
-[TheoremOne.lean](OrdinaryDesigns/TheoremOne.lean) uses $K=1$ and the single empty packing. A union bound over the finite type of schedules gives one simultaneous event. Minimizing the number of failures fixes one system of rules for each order and host before the error tolerance is specified. At a single admissible index, a design forces the minimum degree, proving the reverse hitting-time inequality. The [comparison statement](Challenge.lean) has two deliberate proof holes in a separate module. It makes the natural-number lattice instance in `delta` explicit to match the term elaborated in the shared module. [Solution.lean](Solution.lean) imports only the proof modules.
+[TheoremOne.lean](OrdinaryDesigns/TheoremOne.lean) uses $K=1$ and the single empty packing. A union bound over the finite type of schedules gives one simultaneous event. Minimizing the number of failures fixes one system of rules for each order and host before the error tolerance is specified. At a single admissible index, a design forces the minimum degree, proving the reverse hitting-time inequality. The [comparison statement](Challenge.lean) has three deliberate proof holes in a separate module. It makes the natural-number lattice instance in `delta` explicit to match the term elaborated in the shared module. [Solution.lean](Solution.lean) imports only the proof modules.
 
 ```sh
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env leanchecker -v OrdinaryDesigns Solution
 python3 scripts/check_challenge.py
 lake comparator
 ```
 
-The local comparison covers the two implications below. This development is incomplete and has not been submitted to Palomar.
+The comparison covers all three implications listed above. The third-party dependencies and toolchain are pinned. This is an incomplete formalization. No submission has been made to Palomar.
 
-## Proof dependencies and current scope
-
-```lean
-theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing
-theorem corollaryThree : Ordinary → Window := window_of_ordinary
-```
-
-| Result | Checked Lean declaration | Remaining input |
-|---|---|---|
-| Lemma 2 | [`prescribing_of_residual_and_checks`](OrdinaryDesigns/Checks.lean) | [`SolveResidual`](OrdinaryDesigns/Completion.lean) and [`SparseChecks`](OrdinaryDesigns/Checks.lean) |
-| Theorem 1 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
-| Corollary 3 | [`window_of_ordinary`](OrdinaryDesigns/CorollaryThree.lean) | Theorem 1 alone |
+## Guide to the proof
 
 ### Lemma 2
 
@@ -63,7 +72,7 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 3. [Counting](OrdinaryDesigns/Counting.lean) and [Reduction](OrdinaryDesigns/Reduction.lean) prove the conditional error bounds, the union bound and the choice of one fixed tape. [Refill](OrdinaryDesigns/Refill.lean) proves the joint array count and containment by a coordinatewise involution on a restricted batch paired with a fresh batch.
 4. [Incidence](OrdinaryDesigns/Incidence.lean), [Prohibitions](OrdinaryDesigns/Prohibitions.lean) and [Demands](OrdinaryDesigns/Demands.lean) prove the flag count, admissibility, the point-degree test with $J\ge4$ for $t\ge2$, divisibility after subtracting the actual loads, and reconstruction from fresh blocks.
 
-[Split](OrdinaryDesigns/Split.lean) and [Completion](OrdinaryDesigns/Completion.lean) further reduce Lemma 4 to `SamplePacking` and `SolveResidual`. They split each list into two independent parts, use the first to choose the packing and the second for the actual residual demands, and account for both errors. The sampling input now has an unconditional proof. The residual-demand input is open.
+[Split](OrdinaryDesigns/Split.lean) and [Completion](OrdinaryDesigns/Completion.lean) further reduce Lemma 4 to `SamplePacking` and `SolveResidual`. They split each list into two independent parts, use the first to choose the packing and the second for the actual residual demands, and account for both errors. The sampling input now has an unconditional proof. The residual-demand input has been reduced to its one-copy case.
 
 [Sampling](OrdinaryDesigns/Sampling.lean) proves `sample_packing` directly for sampling with replacement. It gives the consequence of Lemma 11 needed for the first part of Lemma 4. The other variants of Lemma 11, including its output-law bound, are separate statements.
 
@@ -75,7 +84,7 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 
 [Shuffle](OrdinaryDesigns/Shuffle.lean), [DrawPrefix](OrdinaryDesigns/DrawPrefix.lean) and [Tape](OrdinaryDesigns/Tape.lean) prove the online coupling by a bijection on a uniform word and a uniform allowed ordering. A new allowed block uses the next entry of the ordering. Old and forbidden draws leave the ordering untouched. The proof includes replay up to each draw position, conversion to distinct-block rank and the exact count for every event. [Replacement](OrdinaryDesigns/Replacement.lean) derives the reserved law from the ability to overwrite the selected coordinates and restore them while preserving the observed data.
 
-[Checks](OrdinaryDesigns/Checks.lean) joins these arguments. What remains for the marked process is to construct the observable checks and seeds, prove that the reserved slots permit the replacements, and bound the probability of failure under independent draws as in §§3–4.1. The independent-list estimate still needs the residual-demand construction of §§5–13 and the appendices. In particular the deterministic incidence bounds alone do not give a random decomposition.
+[Checks](OrdinaryDesigns/Checks.lean) joins these arguments. What remains for the marked process is to construct the observable checks and seeds, prove that the reserved slots permit the replacements, and bound the probability of failure under independent draws as in §§3–4.1. These requirements form `SparseChecks`. In particular the passing observations have to allow replacements even when the high-probability event used for the estimates is not observable.
 
 ### Bounded demands
 
@@ -83,8 +92,12 @@ theorem corollaryThree : Ordinary → Window := window_of_ordinary
 
 [Requests](OrdinaryDesigns/Requests.lean) proves the sparse-request estimate unconditionally. [Capacity](OrdinaryDesigns/Capacity.lean) charges outstanding requests to their roots in advance. [Choices](OrdinaryDesigns/Choices.lean) counts the candidates that would exceed a capacity. [Greedy](OrdinaryDesigns/Greedy.lean) verifies the extension step and [RowDraw](OrdinaryDesigns/RowDraw.lean) bounds the first failure by swapping the current list with an independent copy.
 
+[Near](OrdinaryDesigns/Near.lean) derives the near-packing estimate from `UnitRows`. [Padding](OrdinaryDesigns/Padding.lean) finds a nearby order $z\ge n$ admissible at index one. The sparse-request theorem supplies an auxiliary packing covering all prescribed missing rows. On the enlarged point set, solve for the rows outside that packing. [PadLists](OrdinaryDesigns/PadLists.lean) couples the two list distributions by an involution. [Restrict](OrdinaryDesigns/Restrict.lean) shows that discarding blocks meeting added points costs at most $(z-n)(k-t+1)$ covered rows at any old $(t-1)$-set.
+
+Thus the one remaining list result is [`UnitRows`](OrdinaryDesigns/Resources.lean). It asks for a simple decomposition of a divisible zero-one demand vector close to the complete set of rows. With $n\le 2^{\kappa m}$ it must use only the independent lists, respect the forbidden blocks and have failure probability at most $n^{-M}$ for each fixed positive exponent $M$. This includes a substantial part of the decomposition problem in §§5–13 and the appendices. The full output-law assertions of those sections are not claimed here.
+
 ### Corollary 3
 
 [PrefixCount](OrdinaryDesigns/PrefixCount.lean) and [Binomial](OrdinaryDesigns/Binomial.lean) derive the exact independent-retention law and the uniform replacement error for every $0\le p\le1$. [Window](OrdinaryDesigns/Window.lean) gives the asymptotic statements. [Scales](OrdinaryDesigns/Scales.lean) and [Critical](OrdinaryDesigns/Critical.lean) prove the complete-host mean limit including the factorial correction. [CorollaryThree](OrdinaryDesigns/CorollaryThree.lean) proves the no-deficiency estimate uniformly over all permitted hosts, even without admissibility. Its proof differs from the manuscript's factorial-moment argument. [ProductLaw](OrdinaryDesigns/ProductLaw.lean) proves Harris's inequality for the finite product law, giving the lower bound on the probability of no deficient rows. [PrivateRows](OrdinaryDesigns/PrivateRows.lean) estimates the effect of deleting the shared candidates when a row is added. [Avoidance](OrdinaryDesigns/Avoidance.lean) iterates the estimate up to a fixed cutoff on the expected number of deficient rows. [RowEstimates](OrdinaryDesigns/RowEstimates.lean) controls the overlap and tails uniformly.
 
-The comparison can be built separately with `lake build Solution`. The default build also checks the supporting development. The joint local comparison of both implications passed in Lean and NanoDa with the comparator sandbox disabled. A local check does not measure the hosted verification time.
+The default build checks the proof modules and `Solution`. The challenge is built separately by the comparator. The local comparison uses the Lean kernel and NanoDa. On the development machine the comparator sandbox was disabled. This does not establish a hosted verification time.

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.Finset.Prod
 
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Fintype.Powerset
@@ -212,6 +213,137 @@ def Window : Prop :=
     Approximation k t h η (fun v => HasDesign t v) ∧ CompleteLimit k t h
 
 end
+end Designs
+
+namespace Designs
+open Finset
+open scoped Classical
+noncomputable section
+
+variable {n k t h m : ℕ} {a : Schedule h}
+
+/-- One entry is an incident block. The type allows forbidden blocks. -/
+abbrev Candidate (k : ℕ) (e : Face n t) := {T : Face n k // e.val ⊆ T.val}
+
+/-- Uniform counting on this finite type is the product law with replacement. -/
+abbrev Lists (n k t m : ℕ) := (e : Face n t) → Fin m → Candidate k e
+
+def seen (x : Lists n k t m) : Family n k :=
+  univ.biUnion fun e => univ.image fun r => (x e r).val
+
+abbrev Batch (n k t m : ℕ) (a : Schedule h) := Stage a → Lists n k t m
+
+def eligible (E : Family n t) (e : Face n t) (T : Candidate k e) : Prop :=
+  e ∈ E ∨ ∀ f ∈ E, ¬ f.val ⊆ T.val.val
+
+def reserved (E : Family n t) (y : Batch n k t m a) : Prop :=
+  ∀ i e r, eligible E e (y i e r)
+
+def Divisible (k : ℕ) (g : Face n t → ℕ) : Prop :=
+  ∀ j < t, ∀ U : Face n j, L k t j ∣ ∑ e : Face n t with U.val ⊆ e.val, g e
+
+abbrev Sample (q n k : ℕ) := Fin q × History n k
+
+namespace Residual
+/-- A supply of independent lists. The error parameter is an exponent. -/
+def Reliable (t κ M : ℕ) (p : Family n k → Prop) : Prop :=
+  ∀ m, n ≤ 2^(κ*m) →
+    n^M * (univ.filter fun x : Lists n k t m => ¬ p (seen x)).card ≤
+      Fintype.card (Lists n k t m)
+
+/-- Realize the specified loads using distinct available blocks. -/
+def Fill (g : Face n t → ℕ) (F X : Family n k) : Prop :=
+  ∃ P : Family n k, Disjoint P F ∧ P ⊆ X ∧ ∀ e, degree P e.val = g e
+
+/-- Uniform estimate at one fixed maximum demand. -/
+def SolvesAt (n k t v κ M C : ℕ) : Prop :=
+  ∀ U : Family n t, C * delta (t-1) U ≤ n →
+  ∀ g : Face n t → ℕ, (∀ e, g e ≤ v) → (∀ e, e ∉ U → g e = v) → Divisible k g →
+  ∀ F : Family n k, C * delta t F ≤ B n k t → Reliable t κ M (Fill g F)
+
+def Solves (k t v κ M : ℕ) : Prop :=
+  ∃ C : ℕ, 1 ≤ C ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, SolvesAt n k t v κ M C
+
+/-- The one-copy decomposition estimate needed here. It only concerns
+zero-one loads on a row family with few missing rows at each lower face. -/
+def UnitRows : Prop :=
+  ∀ k t κ M : ℕ, k > t → 1 ≤ t → 1 ≤ κ → 1 ≤ M → Solves k t 1 κ M
+
+end Residual
+
+namespace Draw
+
+def through (F : Family n k) (x : History n k) (j : ℕ) := H x j \ F
+
+def words (n k : ℕ) : ℕ → Finset (History n k)
+  | 0 => {[]}
+  | d+1 => ((univ : Family n k) ×ˢ words n k d).image fun z => z.1 :: z.2
+
+def tapes (b n k m : ℕ) := (univ : Finset (Fin b)) ×ˢ words n k m
+
+section
+variable {α γ : Type} {n k t m h : ℕ} {a : Schedule h}
+
+abbrev Pair (n k t m : ℕ) (a : Schedule h) := Batch n k t m a × Batch n k t m a
+
+/-- A finite check on the choice of coordinates. The record may be held
+fixed while the unused entries are overwritten, and writing the old entries
+back restores the original tape. No probability law is assumed here. -/
+def Replaceable (A : Finset α) (D : α → γ) (E : α → Family n t) (Y : α → Pair n k t m a) :
+    Prop :=
+  ∃ write : α → Pair n k t m a → α, ∀ z ∈ A, reserved (E z) (Y z).2 ∧
+    ∀ y, reserved (E z) y.2 → write z y ∈ A ∧ D (write z y) = D z ∧
+      Y (write z y) = y ∧ write (write z y) (Y z) = z
+
+end
+
+/-- Checks on an independent word alone. The cuts c are draw positions and
+the seed and availability tests use only the allowed blocks seen so far. -/
+structure Passed (t J K : ℕ) (a : Schedule h) (F : Family n k)
+    (S : Stage a → Family n k) (E : Family n t) (Y : Pair n k t m a)
+    (x : History n k) (c : Stage a → ℕ) : Prop where
+  disj : Pairwise fun i j => Disjoint (S i) (S j)
+  clean : ∀ i, Disjoint (S i) F
+  load : ∀ i, delta t (S i) ≤ step a i
+  sparse : ∀ i, J * K * delta (t-1) (covered t (S i)) ≤ n
+  full : ∀ i, ∀ e ∈ E, degree (S i) e.val = step a i
+  rooted : ∀ i, ∀ T ∈ S i, ∃ e ∈ E, e.val ⊆ T.val
+  available : ∀ i, S i ⊆ through F x (c i)
+  increasing : Monotone c
+  early : ∀ i, ∀ j < c i, ¬ MinDegree t (level a i) (through F x j)
+  positions : ∀ i j e l, e ∉ E → (Y.2 j e l).val ∉ F → (Y.2 j e l).val ∈ through F x (c i)
+
+/-- The remaining estimate concerns independent draws, before coupling to
+an ordering. The good checks must leave the selected entries replaceable. -/
+def IndependentChecks (t J K κ u : ℕ) (a : Schedule h) (F : Family n k) : Prop :=
+  ∃ m : ℕ, n ≤ 2 ^ (κ*m) ∧ ∃ d b : ℕ, 0 < (tapes b n k d).card ∧
+  ∃ S : Sample b n k → Stage a → Family n k,
+  ∃ E : Sample b n k → Family n t,
+  ∃ Y : Sample b n k → Pair n k t m a,
+  ∃ A ⊆ tapes b n k d, 2*u * (tapes b n k d \ A).card ≤ (tapes b n k d).card ∧
+    (∃ γ : Type, ∃ D : Sample b n k → γ,
+      (∀ z w, D z = D w → S z = S w ∧ E z = E w) ∧ Replaceable A D E Y) ∧
+    (∀ z ∈ A, ∃ c, Passed t J K a F (S z) (E z) (Y z) z.2 c ∧
+      ∀ i, ∀ y : History n k, y.take (c i) = z.2.take (c i) →
+        let w := (z.1,y)
+        E w = E z ∧ Y w = Y z ∧ ∀ j ≤ i, S w j = S z j)
+
+end Draw
+
+/-- Existence of observable checks with a small failure set under independent
+uniform sampling with replacement, as required in Sections 3 and 4.1. -/
+def SparseChecks : Prop :=
+  ∀ k t h : ℕ, k > t → t ≥ 1 → h ≥ 1 →
+    ∃ κ : ℕ, 1 ≤ κ ∧ ∃ J₀ : ℕ, ∀ J ≥ J₀,
+      ∀ K u : ℕ, 1 ≤ K → 1 ≤ u → ∃ n₀ : ℕ, ∀ n ≥ n₀,
+        ∀ a : Schedule h, Valid n k t a →
+        ∀ F : Family n k, J * K * delta t F ≤ B n k t → Draw.IndependentChecks t J K κ u a F
+
+end
+
+/-- Reduction of Lemma 2. Both missing inputs remain explicit. -/
+theorem lemmaTwoReduction : Residual.UnitRows → SparseChecks → Prescribing := by
+  sorry
 
 /-- Theorem 1 conditional on Lemma 2. -/
 theorem theoremOne : Prescribing → Ordinary := by
