@@ -42,3 +42,26 @@ lake comparator
 ```
 
 The local comparison covers only the displayed implication. This development is incomplete and has not been submitted to Palomar.
+
+## Proof dependencies and current scope
+
+| Result | Checked Lean declaration | Remaining input |
+|---|---|---|
+| Lemma 2 | [`prescribing_of_lists_and_draws`](OrdinaryDesigns/Reduction.lean) | [`IndependentLists`](OrdinaryDesigns/Lists.lean) and [`MarkedDraws`](OrdinaryDesigns/Reduction.lean) |
+| Theorem 1 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
+| Corollary 3 | [`window_of_no_deficiency`](OrdinaryDesigns/Critical.lean) | Theorem 1 and the uniform no-deficiency estimate |
+
+### Lemma 2
+
+1. [Lists](OrdinaryDesigns/Lists.lean) states Lemma 4 with replacement, forbidden entries and the bound on the distinct covered rows. It proves the saturation argument and checks the forbidden-family bound at a later stage.
+2. [Stages](OrdinaryDesigns/Stages.lean) recursively selects completions. It proves the accumulated index, equality of the proposed ranks with the true hitting times, disjointness and replay on the available prefixes.
+3. [Counting](OrdinaryDesigns/Counting.lean) and [Reduction](OrdinaryDesigns/Reduction.lean) prove the conditional error bounds, the union bound and the choice of one fixed tape. [Refill](OrdinaryDesigns/Refill.lean) proves the joint array count and containment by a coordinatewise involution on a restricted batch paired with a fresh batch.
+4. [Incidence](OrdinaryDesigns/Incidence.lean), [Prohibitions](OrdinaryDesigns/Prohibitions.lean) and [Demands](OrdinaryDesigns/Demands.lean) prove the flag count, admissibility, the point-degree test with $J\ge4$ for $t\ge2$, divisibility after subtracting the actual loads, and reconstruction from fresh blocks.
+
+The marked process still needs the high-probability checks in §§3–4, the conditional input law for the reserved coordinates, and the online coupling with the ordering. The independent-list estimate still needs the probabilistic sampling and residual-demand construction of §§5–13 and the appendices. In particular the deterministic incidence bounds alone do not give a random decomposition.
+
+### Corollary 3
+
+[PrefixCount](OrdinaryDesigns/PrefixCount.lean) and [Binomial](OrdinaryDesigns/Binomial.lean) derive the exact independent-retention law and the uniform replacement error for every $0\le p\le1$. [Window](OrdinaryDesigns/Window.lean) gives the asymptotic statements. [Scales](OrdinaryDesigns/Scales.lean) and [Critical](OrdinaryDesigns/Critical.lean) prove the complete-host mean limit including the factorial correction. The no-deficiency probability for the allowed host remains to be proved.
+
+The comparison can be built separately with `lake build Solution`. The default build also checks the supporting development. The local comparison of the Theorem 1 implication passed in Lean and NanoDa with the comparator sandbox disabled. A local check does not measure the hosted verification time.

@@ -93,4 +93,12 @@ theorem except_all {ι : Type} [Fintype ι] {u : ℕ} {F : Family n k}
         exact Nat.mul_le_mul_right _ (Nat.le_succ _)
   · exact fun w hw hz i => good i w hw (fun hwi => hz (mem_biUnion.mpr ⟨i, mem_univ _, hwi⟩))
 
+theorem choose_grows (c l : ℕ) (hl : 0 < l) : c ≤ (c+l).choose l := by
+  induction c with
+  | zero => exact Nat.zero_le _
+  | succ c ih =>
+    rw [Nat.succ_add, Nat.choose_succ_left _ _ hl]
+    have pos := Nat.choose_pos (show l - 1 ≤ c + l by omega)
+    omega
+
 end Designs

@@ -1,3 +1,9 @@
 module
 
 public import OrdinaryDesigns.TheoremOne
+public import OrdinaryDesigns.Reduction
+public import OrdinaryDesigns.Demands
+public import OrdinaryDesigns.Binomial
+public import OrdinaryDesigns.Prohibitions
+public import OrdinaryDesigns.Refill
+public import OrdinaryDesigns.Critical

@@ -1,6 +1,6 @@
 name = "OrdinaryDesigns"
 version = "0.1.0"
-defaultTargets = ["Solution"]
+defaultTargets = ["Solution", "OrdinaryDesigns"]
 
 [[require]]
 name = "mathlib"
