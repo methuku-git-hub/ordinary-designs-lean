@@ -259,6 +259,14 @@ The construction permits up to $\binom{k}{t}$ reserved rows per tile. This is a 
 
 [MarkTrials](OrdinaryDesigns/MarkTrials.lean) proves the product law for subsequent marking. [Subsample](OrdinaryDesigns/Subsample.lean) compares a Bernoulli family of ordered injections to a list drawn with replacement, including draws which repeat points. [TapeTransfer](OrdinaryDesigns/TapeTransfer.lean) assigns distinct actual positions to the chosen injections. [BernoulliTrials](OrdinaryDesigns/BernoulliTrials.lean) shows that a success probability of at least three quarters in this reference experiment suffices for the required half of the list outcomes, for every fixed trial budget and sufficiently small density.
 
+### Rooted pattern estimates in Appendices E and F
+
+[AllPatterns](OrdinaryDesigns/AllPatterns.lean) and [SampleCounts](OrdinaryDesigns/SampleCounts.lean) prove the simultaneous labelled pattern estimate with arbitrary roots. A pattern on $v$ vertices with $r$ roots and $j$ required rows not entirely among the roots has $(1\pm\delta)\alpha^j n^{v-r}$ placements. [PatternSteps](OrdinaryDesigns/PatternSteps.lean) gives the exact recurrence for exposing one more vertex. [CliqueLabels](OrdinaryDesigns/CliqueLabels.lean) counts the $(v-r)!$ labellings of each unordered completion when all non-root rows are required.
+
+[DenseCliques](OrdinaryDesigns/DenseCliques.lean) bounds the star sizes and block degrees from above on every subfamily. [RootSupply](OrdinaryDesigns/RootSupply.lean) uses a lower estimate at a single row to get the required block degree or, for a row outside the family, many extensions. [TilePartition](OrdinaryDesigns/TilePartition.lean) bounds the initial damage by the number of omitted placements times $\binom{h}{t}$.
+
+[PatternPruning](OrdinaryDesigns/PatternPruning.lean) proves the pruning input assuming two further results. Both are open. The deletion argument must preserve the lower pattern estimates at clean rows and provide star closure. The projection argument must establish the three incidence estimates for a family with those lower counts inside the reference sample.
+
 ### Joining the two inputs
 
 [MissingFaces](OrdinaryDesigns/MissingFaces.lean) and [ConflictCount](OrdinaryDesigns/ConflictCount.lean) bound the number of placements lost to missing rows and forbidden blocks. [IsolatedTrials](OrdinaryDesigns/IsolatedTrials.lean) and [ManyOffers](OrdinaryDesigns/ManyOffers.lean) show that removing placements that share a row still leaves the required number with high probability.

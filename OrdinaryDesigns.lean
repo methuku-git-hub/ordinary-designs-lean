@@ -2,7 +2,7 @@ module
 
 public import OrdinaryDesigns.PointResults
 public import OrdinaryDesigns.ReserveInputs
-public import OrdinaryDesigns.ProbeTiles
+public import OrdinaryDesigns.PatternPruning
 
 public section
 namespace Designs
