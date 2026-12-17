@@ -3,8 +3,8 @@ module
 import Solution
 import OrdinaryDesigns
 
-#check Designs.lemmaTwoReduction
-#print axioms Designs.lemmaTwoReduction
+#check Designs.lemmaTwo
+#print axioms Designs.lemmaTwo
 #check Designs.theoremOne
 #print axioms Designs.theoremOne
 #print axioms Designs.schedule_of_increments
@@ -640,3 +640,14 @@ import OrdinaryDesigns
 #print axioms Designs.Masks.rich_sample
 #print axioms Designs.Masks.colouring
 #print axioms Designs.Masks.prescribing
+#print axioms Designs.Masks.Templates.shift_sum
+#print axioms Designs.Masks.Templates.bound
+#print axioms Designs.Masks.Templates.weights
+#print axioms Designs.Masks.reference_count
+#print axioms Designs.Masks.allowed_estimates
+#print axioms Designs.Masks.make_templates
+#print axioms Designs.Masks.weighted_hosts
+#print axioms Designs.Masks.colouring_law
+#print axioms Designs.Masks.reserves
+#print axioms Designs.ordinary
+#print axioms Designs.window_and_threshold

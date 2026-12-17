@@ -212,117 +212,33 @@ def Window : Prop :=
   ∃ η : ℝ, 0 < η ∧ η ≤ 1/4 ∧
     Approximation k t h η (fun v => HasDesign t v) ∧ CompleteLimit k t h
 
-end
-end Designs
+open Filter Topology Real
 
-namespace Designs
-open Finset
-open scoped Classical
-noncomputable section
+def logRows (t n : ℕ) := log (N n t)
 
-variable {n k t h m : ℕ} {a : Schedule h}
+def scale (k t n : ℕ) : ℝ := logRows t n / (B n k t : ℝ)
+def elementaryScale (k t n : ℕ) : ℝ :=
+  (t : ℝ) * ((d k t).factorial : ℝ) * log n / (n : ℝ)^(d k t)
 
-/-- One entry is an incident block. The type allows forbidden blocks. -/
-abbrev Candidate (k : ℕ) (e : Face n t) := {T : Face n k // e.val ⊆ T.val}
+/-- On the complete host the probabilities are uniformly close to zero below
+the lower multiple of the scale, and to one above the upper multiple. -/
+def Crossing (k t h : ℕ) (ok : ℕ → ℕ → Prop)
+    (E : {n : ℕ} → ℕ → Family n k → Prop) : Prop :=
+  ∀ δ ε : ℝ, 0 < δ → 0 < ε → ∃ n₀ : ℕ, ∀ n ≥ n₀,
+    ∀ v, 1 ≤ v → v ≤ h → ok n v → ∀ p : ℝ, 0 ≤ p → p ≤ 1 →
+      (p ≤ (1-δ) * scale k t n → bernoulli (∅ : Family n k) p (E v) < ε) ∧
+      ((1+δ) * scale k t n ≤ p → 1-ε < bernoulli (∅ : Family n k) p (E v))
 
-/-- Uniform counting on this finite type is the product law with replacement. -/
-abbrev Lists (n k t m : ℕ) := (e : Face n t) → Fin m → Candidate k e
-
-def seen (x : Lists n k t m) : Family n k :=
-  univ.biUnion fun e => univ.image fun r => (x e r).val
-
-def Divisible (k : ℕ) (g : Face n t → ℕ) : Prop :=
-  ∀ j < t, ∀ U : Face n j, L k t j ∣ ∑ e : Face n t with U.val ⊆ e.val, g e
-
-namespace Residual
-/-- A supply of independent lists. The error parameter is an exponent. -/
-def Reliable (t κ M : ℕ) (p : Family n k → Prop) : Prop :=
-  ∀ m, n ≤ 2^(κ*m) →
-    n^M * (univ.filter fun x : Lists n k t m => ¬ p (seen x)).card ≤
-      Fintype.card (Lists n k t m)
-
-/-- Realize the specified loads using distinct available blocks. -/
-def Fill (g : Face n t → ℕ) (F X : Family n k) : Prop :=
-  ∃ P : Family n k, Disjoint P F ∧ P ⊆ X ∧ ∀ e, degree P e.val = g e
-
-/-- Zero-one demand on the specified row set. -/
-def loadOf (W : Family n t) (e : Face n t) := if e ∈ W then 1 else 0
-
-/-- Part (b) of the reserve proposition. X already contains the reserve blocks. -/
-structure Absorbs (R P : Family n t) (F X : Family n k) : Prop where
-  sub : P ⊆ R
-  fill : ∀ U ⊆ P, Divisible k (loadOf (R \ U)) → Fill (loadOf (R \ U)) F X
-
-/-- A complex with at most n/D missing one-point extensions at each present
-face. Points of the face itself count among the unavailable extensions. -/
-def Dense (D : ℕ) (G : Family n t) : Prop :=
-  ∃ X : Finset (Finset (Fin n)), ∅ ∈ X ∧
-    (∀ U ∈ X, U.card ≤ t ∧ ∀ V ⊆ U, V ∈ X) ∧
-    (∀ e : Face n t, e ∈ G ↔ e.val ∈ X) ∧
-    ∀ U ∈ X, U.card < t →
-      D * (univ.filter fun x : Fin n => x ∈ U ∨ insert x U ∉ X).card ≤ n
-
-end Residual
-
-namespace Extension
-/-- Except for the requested row, all rows of this block may be taken
-from the reserve. -/
-def Through (P : Family n t) (e : Face n t) (B : Face n k) :=
-  e.val ⊆ B.val ∧ ∀ f : Face n t, f.val ⊆ B.val → f = e ∨ f ∈ P
-
-def options (P : Family n t) (F : Family n k) (e : Face n t) :=
-  univ.filter fun B : Candidate k e => B.val ∉ F ∧ Through P e B.val
-
-def Many (C : ℕ) (P : Family n t) (F : Family n k) (e : Face n t) :=
-  n^d k t ≤ C * (options P F e).card
-
-end Extension
-
-namespace Link
-/-- H contains the faces already processed. -/
-def Live (H : Finset (Finset (Fin n))) (U : Finset (Fin n)) :=
-  ∀ S ∈ H, ¬ S ⊆ U
-
-end Link
-
-namespace Reserve
-open Link Extension Residual
-def layer (s : ℕ) (M : Finset (Finset (Fin n))) : Family n s :=
-  univ.filter fun e => e.val ∈ M
-
-def SmallFaces (D t : ℕ) (M : Finset (Finset (Fin n))) : Prop :=
-  (∀ S ∈ M, S.Nonempty ∧ S.card < t) ∧
-    ∀ s, 1 ≤ s → s < t → D * delta (s-1) (layer s M) ≤ n
-
-/-- The portion of the reserve proposition used in the proof. The families
-inside Absorbs are chosen once for all divisible deletions. -/
-def Data (D C : ℕ) (G : Family n t) (F X : Family n k) :=
-  ∃ R P Z : Family n t, ∃ M : Finset (Finset (Fin n)),
-    R ⊆ G ∧ Divisible k (loadOf R) ∧ D * delta (t-1) R ≤ n ∧
-    Absorbs R P F X ∧ SmallFaces D t M ∧ D * delta (t-1) Z ≤ n ∧
-    ∀ e ∈ G \ R, Live M e.val → e ∉ Z → Many C P F e
-
-/-- Reserve construction on a dense complex for an arbitrary prescribed
-positive coefficient in the list length. No divisibility assumption on G. -/
-def Construction (k t κ p : ℕ) : Prop :=
-  ∀ D : ℕ, 1 ≤ D → ∃ E C : ℕ, 1 ≤ E ∧ 1 ≤ C ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀,
-    ∀ G : Family n t, Dense E G → ∀ F : Family n k, E * delta t F ≤ B n k t →
-      Reliable t κ p (Data D C G F)
-
-end Reserve
-
-namespace Link
-open Reserve
-/-- Exactly the reserve input used for higher strengths. -/
-def Reserves : Prop :=
-  ∀ k t κ p, t < k → 2 ≤ t → 1 ≤ κ → 1 ≤ p → Construction k t κ p
-
-end Link
+/-- Sharp threshold on the complete host, along all admissible orders. -/
+def SharpThreshold : Prop :=
+  ∀ k t h : ℕ, k > t → t ≥ 1 → h ≥ 1 →
+    Tendsto (fun n => scale k t n / elementaryScale k t n) atTop (𝓝 1) ∧
+    Crossing k t h (fun n v => Admissible n k t v) (fun v => HasDesign t v)
 
 end
 
-/-- Paper I, Lemma 2 reduced to the higher-strength reserve construction. -/
-theorem lemmaTwoReduction : Link.Reserves → Prescribing := by
+/-- Paper I, Lemma 2, prescribing a packing at the hitting times. -/
+theorem lemmaTwo : Prescribing := by
   sorry
 
 /-- Theorem 1 conditional on Lemma 2. -/
@@ -330,7 +246,7 @@ theorem theoremOne : Prescribing → Ordinary := by
   sorry
 
 /-- Corollary 3 conditional on Theorem 1. -/
-theorem corollaryThree : Ordinary → Window := by
+theorem corollaryThree : Ordinary → Window ∧ SharpThreshold := by
   sorry
 
 end Designs

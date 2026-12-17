@@ -1,7 +1,7 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["Designs.lemmaTwoReduction", "Designs.theoremOne", "Designs.corollaryThree"],
+  "theorem_names": ["Designs.lemmaTwo", "Designs.theoremOne", "Designs.corollaryThree"],
   "definition_names": [],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
   "enable_nanoda": true

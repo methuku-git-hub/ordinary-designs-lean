@@ -1,7 +1,7 @@
 module
 
 public import OrdinaryDesigns.PointResults
-public import OrdinaryDesigns.MaskReduction
+public import OrdinaryDesigns.LemmaTwo
 
 public section
 namespace Designs

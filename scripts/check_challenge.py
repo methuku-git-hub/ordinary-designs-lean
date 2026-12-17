@@ -14,47 +14,21 @@ binomial = (root / 'OrdinaryDesigns/Binomial.lean').read_text()
 window = (root / 'OrdinaryDesigns/Window.lean').read_text()
 expected += "\n" + binomial[binomial.index("namespace Designs"):binomial.index("def byRank")]
 expected += window[window.index("/-- Probability of fewer"):window.index("/-- The no-deficient-row")]
-# Compare the full reduction to the reserve construction in section 9.2.
 # The independent challenge imports no project theorems.
 def part(name, start, stop):
     src = (root / "OrdinaryDesigns" / (name + ".lean")).read_text()
     i = src.index(start)
     return src[i:src.index(stop, i)]
 
-expected += """end
-end Designs
-
-namespace Designs
-open Finset
-open scoped Classical
-noncomputable section
-
-variable {n k t h m : ℕ} {a : Schedule h}
-
-"""
-expected += part("Lists", "/-- One entry", "/-- (3.2)")
-expected += part("Demands", "def Divisible", "theorem remaining_divisible")
-expected += "namespace Residual\n"
-expected += part("Resources", "/-- A supply", "theorem Reliable.mono")
-expected += part("Resources", "/-- Realize", "theorem fill_mono")
-expected += part("Absorb", "/-- Zero-one demand", "/-- A packing already")
-expected += part("Absorb", "/-- Part (b)", "theorem debit_extension")
-expected += part("ReserveStep", "/-- A complex", "/-- After the reserve")
-expected += "end Residual\n\nnamespace Extension\n"
-expected += part("Options", "/-- Except for the requested", "def fanout")
-expected += "end Extension\n\nnamespace Link\n"
-expected += part("FaceBudget", "/-- H contains", "theorem live_down")
-expected += "end Link\n\nnamespace Reserve\nopen Link Extension Residual\n"
-expected += part("ReserveData", "def layer", "theorem small_few")
-expected += part("ReserveData", "/-- The portion", "theorem data_mono")
-expected += part("ReserveData", "/-- Reserve construction", "def Supplies")
-expected += "end Reserve\n\nnamespace Link\nopen Reserve\n"
-expected += part("ComplexInduction", "/-- Exactly the reserve", "/-- Induction on")
-expected += "end Link\n\n"
+expected += "open Filter Topology Real\n\n"
+expected += part("Scales", "def logRows", "theorem rows_grow")
+expected += part("ThresholdScale", "def scale", "theorem log_count_ratio")
+expected += part("Threshold", "/-- On the complete host", "theorem pr_increasing")
+expected += part("Sharp", "/-- Sharp threshold", "def SharpThresholdAt")
 expected += """end
 
-/-- Paper I, Lemma 2 reduced to the higher-strength reserve construction. -/
-theorem lemmaTwoReduction : Link.Reserves → Prescribing := by
+/-- Paper I, Lemma 2, prescribing a packing at the hitting times. -/
+theorem lemmaTwo : Prescribing := by
   sorry
 
 /-- Theorem 1 conditional on Lemma 2. -/
@@ -62,7 +36,7 @@ theorem theoremOne : Prescribing → Ordinary := by
   sorry
 
 /-- Corollary 3 conditional on Theorem 1. -/
-theorem corollaryThree : Ordinary → Window := by
+theorem corollaryThree : Ordinary → Window ∧ SharpThreshold := by
   sorry
 
 end Designs

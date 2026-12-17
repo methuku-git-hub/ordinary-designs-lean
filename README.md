@@ -1,42 +1,37 @@
 # Hitting times for designs of fixed index in Lean
 
-This repository develops Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, using Lean 4 and Mathlib. The formal target shared with Paper II is [`Designs.Prescribing`](OrdinaryDesigns/Shared.lean). **The proof of Lemma 2 is open.** The [Lean proofs](Solution.lean) reduce Lemma 2 to the higher-strength reserve construction, prove Theorem 1 assuming only Lemma 2, and prove Corollary 3 assuming only Theorem 1.
+This repository formalizes Lemma 2, Theorem 1 and Corollary 3 of Paper I, *Hitting times for designs of fixed index in random uniform hypergraphs*, in Lean 4 with Mathlib.
 
 ## Proof dependencies
 
-The goal is an unconditional proof of Lemma 2. Theorem 1 and Corollary 3 are stated as implications so that the two dependencies can be checked separately.
+**Lemma 2 is proved unconditionally.** We state the two applications as implications to make their precise dependencies visible. [Solution.lean](Solution.lean) also composes the proofs to give unconditional results.
 
-| Paper I | Checked result | Hypotheses still used |
+| Paper I | Lean declaration in `Designs` | Mathematical input |
 |---|---|---|
-| Lemma 2, p. 5 | [`prescribing_of_construction`](OrdinaryDesigns/ComplexInduction.lean) | [`Link.Reserves`](OrdinaryDesigns/ComplexInduction.lean) (open) |
-| Theorem 1, p. 4 | [`ordinary_of_prescribing`](OrdinaryDesigns/TheoremOne.lean) | Lemma 2 alone |
-| Corollary 3, p. 6 | [`window_of_ordinary`](OrdinaryDesigns/CorollaryThree.lean) | Theorem 1 alone |
+| Lemma 2, p. 5 | [`lemmaTwo`](OrdinaryDesigns/LemmaTwo.lean) | None |
+| Theorem 1, p. 4 | [`theoremOne`](Solution.lean) | Lemma 2 alone |
+| Corollary 3, p. 6 | [`corollaryThree`](Solution.lean) | Theorem 1 alone |
 
 ```lean
-theorem lemmaTwoReduction : Link.Reserves → Prescribing :=
-  prescribing_of_construction
+theorem lemmaTwo : Prescribing := prescribing_of_construction Masks.reserves
 theorem theoremOne : Prescribing → Ordinary := ordinary_of_prescribing
-theorem corollaryThree : Ordinary → Window := window_of_ordinary
+theorem corollaryThree : Ordinary → Window ∧ SharpThreshold :=
+  fun main => ⟨window_of_ordinary main, sharp_of_ordinary main⟩
 ```
 
-The one remaining hypothesis is [`Reserve.Construction`](OrdinaryDesigns/ReserveData.lean) for each $k>t\ge2$ and each pair of positive integer parameters controlling list length and failure probability. This is the part of the reserve proposition in §9.2 needed by the proof. The input is a dense complex with an arbitrary sparse forbidden family. The construction must find a sparse divisible reserve and a set of its rows with the simultaneous absorption property, with many extensions available outside the stated exceptions. It has no divisibility hypothesis on the input complex.
+The unconditional conclusions are `Designs.ordinary : Ordinary` and `Designs.window_and_threshold : Window ∧ SharpThreshold`. [Audit.lean](Audit.lean) prints the axioms of the three comparison targets, the unconditional conclusions and intermediate lemmas.
 
-[ProjectionLaw](OrdinaryDesigns/ProjectionLaw.lean) proves `Testing.prescribing`. This reduces Lemma 2 to one dense colouring result. Both the deletion argument and the three incidence bounds of Appendix G are proved unconditionally.
+### Using Lemma 2 in Paper II
 
-[`Trials.Colouring`](OrdinaryDesigns/TileInputs.lean) concerns the dense host before drawing any block lists. It must give a spread distribution of block families, each supporting enough simultaneous prescriptions. The maximum allowed degree of the mask rows is fixed before the lower bound on their number. [MaskReduction](OrdinaryDesigns/MaskReduction.lean) proves `Masks.prescribing` assuming only `Masks.WeightedHosts` at higher strengths. This is the outstanding fractional packing estimate.
-
-**All three results are unconditional at strength one.** [PointResults](OrdinaryDesigns/PointResults.lean) proves the following statements, including the explicit sharp threshold.
+The [Paper II repository](https://github.com/methuku-git-hub/resolvable-designs-lean) uses [`OrdinaryDesigns.Shared`](OrdinaryDesigns/Shared.lean) for the common definitions and the exact proposition `Designs.Prescribing`. The module below exports its proof. The only mathematical result Paper II needs from this repository is `Designs.lemmaTwo`.
 
 ```lean
-Designs.Points.lemmaTwo       (k : ℕ) : PrescribingAt k 1
-Designs.Points.theoremOne     (k : ℕ) : OrdinaryAt k 1
-Designs.Points.corollaryThree (k : ℕ) : WindowAt k 1
-Designs.Points.sharp          (k : ℕ) : SharpThresholdAt k 1
+import OrdinaryDesigns.LemmaTwo
+
+example : Designs.Prescribing := Designs.lemmaTwo
 ```
 
-[ByStrength](OrdinaryDesigns/ByStrength.lean) checks by definitional equality that quantifying over both parameters gives the original Lemma 2 and Theorem 1. This preserves (2.1), (2.2), the order of all remaining quantifiers and the prefix requirement. The same checks for the limit and threshold appear in [PointResults](OrdinaryDesigns/PointResults.lean).
-
-The [Paper II repository](https://github.com/methuku-git-hub/resolvable-designs-lean) imports `OrdinaryDesigns.Shared` from a pinned commit. Lemma 2 is the only mathematical result intended for export. Its statement does not mention the open input.
+For a separate comparison assuming Lemma I.2, importing only `OrdinaryDesigns.Shared` gives the identical statement without compiling the proof. The two entry points use the same definitions, including (2.1), (2.2) and the quantifiers in their manuscript order.
 
 ## The mathematical statement
 
@@ -78,7 +73,7 @@ python3 scripts/check_challenge.py
 lake comparator
 ```
 
-The comparison covers all three implications listed above. The third-party dependencies and toolchain are pinned. This is an incomplete formalization. No submission has been made to Palomar.
+The comparator checks the unconditional lemma and both implications. The third-party dependencies and toolchain are pinned. No submission has been made to Palomar.
 
 ## Guide to the proof
 
@@ -161,7 +156,7 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 
 ### The final extensions in §9
 
-[Higher](OrdinaryDesigns/Higher.lean) proves the one-copy decomposition estimate from two inputs for the higher-strength argument. `ReserveLinks` must build a reserve and handle exceptional faces and rows. `Nibble` must produce a distribution on partial packings with the required joint survival bound. [FiniteReduction](OrdinaryDesigns/FiniteReduction.lean) proves `prescribing_of_matching_and_reserve`. The matching input has been reduced to [`MatchLaw`](OrdinaryDesigns/Regular.lean), the conditional packing problem on a fixed near-regular labelled family in §8.3. [MatchingStep](OrdinaryDesigns/MatchingStep.lean) proves `MatchLaw` and hence `Nibble`. The induction below treats the exceptional sets and reduces the outstanding hypothesis to the reserve itself. The strength-one argument uses a different completion.
+[Higher](OrdinaryDesigns/Higher.lean) proves the one-copy decomposition estimate from two inputs for the higher-strength argument. `ReserveLinks` must build a reserve and handle exceptional faces and rows. `Nibble` must produce a distribution on partial packings with the required joint survival bound. [FiniteReduction](OrdinaryDesigns/FiniteReduction.lean) proves `prescribing_of_matching_and_reserve`. The matching input has been reduced to [`MatchLaw`](OrdinaryDesigns/Regular.lean), the conditional packing problem on a fixed near-regular labelled family in §8.3. [MatchingStep](OrdinaryDesigns/MatchingStep.lean) proves `MatchLaw` and hence `Nibble`. The induction below treats the exceptional sets. [MaskHosts](OrdinaryDesigns/MaskHosts.lean) supplies the reserve itself. The strength-one argument uses a different completion.
 
 [TileAssembly](OrdinaryDesigns/TileAssembly.lean) proves property (b) of §13 from universal support on the tiles and the subset-sum conclusion for the correcting packing. The choice of the packing used for correction may depend on the deleted port set, while both available families are fixed beforehand. [RemoveRows](OrdinaryDesigns/RemoveRows.lean) bounds the change of density when sparse top rows are removed. [RowExceptions](OrdinaryDesigns/RowExceptions.lean) proves the step from `ThroughFaces` to `ReserveLinks` by serving all live rows in $Z$ on a fresh part of the lists.
 
@@ -188,7 +183,7 @@ The proof controls incidental coverage deterministically. [FaceBudget](OrdinaryD
 
 [TrialTests](OrdinaryDesigns/TrialTests.lean) draws the points of each whole enlarged tile independently, including its private points. It bounds the probability of specified blocks appearing in distinct trials. [TrialPrice](OrdinaryDesigns/TrialPrice.lean) proves that the bound suffices for the second sample even after retaining any half of the trial outcomes. [TrialSupports](OrdinaryDesigns/TrialSupports.lean) connects this estimate to the simultaneous tile states. [TrialFinish](OrdinaryDesigns/TrialFinish.lean) combines them with a third sample giving a correcting packing and many extensions. It allows the third step to discard whole tiles.
 
-[OfferedTiles](OrdinaryDesigns/OfferedTiles.lean) proves a finite sufficient condition for the reserve in `Trials.construct`. This alternative draws the entire enlarged tile at once and may discard trials after inspecting the outcome. [ReserveExperiment](OrdinaryDesigns/ReserveExperiment.lean) proves `Trials.prescribing` from `Trials.Experiment` at every higher strength. This condition concerns the trials before any block lists are sampled. At least half of the trial outcomes must admit a sparse host with the required mask distribution and enough choices of marks that survive pruning. The estimates on the marked tiles follow from the pruning result below. The colouring distribution remains open.
+[OfferedTiles](OrdinaryDesigns/OfferedTiles.lean) proves a finite sufficient condition for the reserve in `Trials.construct`. This alternative draws the entire enlarged tile at once and may discard trials after inspecting the outcome. [ReserveExperiment](OrdinaryDesigns/ReserveExperiment.lean) proves `Trials.prescribing` from `Trials.Experiment` at every higher strength. This condition concerns the trials before any block lists are sampled. At least half of the trial outcomes must admit a sparse host with the required mask distribution and enough choices of marks that survive pruning. The estimates on the marked tiles follow from the pruning result below. The common sample argument below supplies the required colouring distribution.
 
 ### Local divisibility and the Fourier sum in Appendix H
 
@@ -263,7 +258,15 @@ The reserve uses only the first colour class of each realisation in §11. The fo
 
 [MaskLeaves](OrdinaryDesigns/MaskLeaves.lean) bounds the number of possible sets of uncovered rows. [MaskMajority](OrdinaryDesigns/MaskMajority.lean) proves by averaging that with probability at least $1/2$, at least half the words have a sufficiently large packing. [MaskBucket](OrdinaryDesigns/MaskBucket.lean) groups these words by their entire set of uncovered rows. Removing that common set leaves a single host in which all words of the group realise their prescribed omissions. [MaskCondition](OrdinaryDesigns/MaskCondition.lean) conditions the distribution once on the majority event and checks the spread constant.
 
-[MaskRich](OrdinaryDesigns/MaskRich.lean) proves the exponential lower bound on the number of words in the largest group, including the cost of freezing missing blocks. [MaskReduction](OrdinaryDesigns/MaskReduction.lean) reduces the remaining colouring input to a fractional packing in the host obtained by deleting the holes of each individual word.
+[MaskRich](OrdinaryDesigns/MaskRich.lean) proves the exponential lower bound on the number of words in the largest group, including the cost of freezing missing blocks. [MaskReduction](OrdinaryDesigns/MaskReduction.lean) reduces the colouring input to a fractional packing in the host obtained by deleting the holes of each individual word.
+
+### Correcting the weights after the prescribed deletions
+
+[MaskClique](OrdinaryDesigns/MaskClique.lean) and [MaskHostLoss](OrdinaryDesigns/MaskHostLoss.lean) count extensions in the intersection of the dense complex and the random host. They subtract the losses from forbidden blocks and deleted rows. [MaskHostData](OrdinaryDesigns/MaskHostData.lean) gives a common tolerance for every word, independent of the lower bound on the number of trials.
+
+[MaskTemplates](OrdinaryDesigns/MaskTemplates.lean) distributes each signed discrepancy over legal sets of $k+t$ points. The local correction from §7.3 changes the total at just the intended row. [MaskShift](OrdinaryDesigns/MaskShift.lean) bounds the absolute change at each block by one before normalization. [MaskFractional](OrdinaryDesigns/MaskFractional.lean) proves nonnegativity, the uniform weight bound and the exact row sums.
+
+[MaskHosts](OrdinaryDesigns/MaskHosts.lean) completes the dense colouring input and combines it with [ProjectionLaw](OrdinaryDesigns/ProjectionLaw.lean) via [ReserveInputs](OrdinaryDesigns/ReserveInputs.lean). This proves `Masks.reserves : Link.Reserves` at every higher strength. [ComplexInduction](OrdinaryDesigns/ComplexInduction.lean) then gives [Lemma 2](OrdinaryDesigns/LemmaTwo.lean) at all strengths.
 
 ### Incidence estimates in Appendix G
 
@@ -287,7 +290,7 @@ The reserve uses only the first colour class of each realisation in §11. The fo
 
 [DenseCliques](OrdinaryDesigns/DenseCliques.lean) bounds the star sizes and block degrees from above on every subfamily. [RootSupply](OrdinaryDesigns/RootSupply.lean) uses a lower estimate at a single row to get the required block degree or, for a row outside the family, many extensions. [TilePartition](OrdinaryDesigns/TilePartition.lean) bounds the initial damage by the number of omitted placements times $\binom{h}{t}$.
 
-[PatternPruning](OrdinaryDesigns/PatternPruning.lean) proves the pruning input from the deletion and projection results. The deletion result is proved below. The projection argument must still establish the three incidence estimates in Appendix G.
+[PatternPruning](OrdinaryDesigns/PatternPruning.lean) proves the pruning input from the deletion and projection results. The deletion result is proved below. The projection argument above establishes all three incidence estimates in Appendix G.
 
 [LowerPairs](OrdinaryDesigns/LowerPairs.lean) proves both estimates for pairs of lower faces in Appendix E. The bound holds simultaneously for all two families, even when they contain faces of different sizes. [CutTails](OrdinaryDesigns/CutTails.lean) bounds a weighted sum of independent indicators. [SimultaneousCuts](OrdinaryDesigns/SimultaneousCuts.lean) sums the tail bounds over both power sets using exponential weights. [MeanCharge](OrdinaryDesigns/MeanCharge.lean) and [PairScales](OrdinaryDesigns/PairScales.lean) give the expectations. Counting individual rows instead of whole trials gives leading constant four, independent of the tile size.
 
@@ -337,6 +340,6 @@ The default build checks the proof modules and `Solution`. The challenge is buil
 
 ## Review and registration
 
-The Lean development was written with OpenAI Codex from the supplied English manuscript. The sampling, bounded-demand and binomial arguments described above include alternative proofs. The independent statement comparison checks the Lean declarations. Mathematical review against the manuscript remains a separate task.
+The Lean development was written with OpenAI Codex from the supplied English manuscript. The sampling, bounded-demand, common sample and binomial arguments described above include alternative proofs. The independent statement comparison checks the Lean declarations. Mathematical review against the manuscript remains a separate task.
 
-For the intended [Palomar submission](https://palomar-registry.org/how-to-submit), the first comparison target should become a proof of `Prescribing` with no hypotheses. The two applications can retain their conditional statements. The current private repository has no release licence or final submission metadata.
+The private repository has no release licence or final submission metadata. Local checks are separate from [Palomar verification](https://palomar-registry.org/how-to-submit).
