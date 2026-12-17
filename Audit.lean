@@ -68,3 +68,11 @@ import OrdinaryDesigns
 #print axioms Designs.residual_of_unit
 #check Designs.prescribing_of_unit_and_checks
 #print axioms Designs.prescribing_of_unit_and_checks
+#print axioms Designs.Draw.build_seeds
+#print axioms Designs.Draw.room_of_marks
+#print axioms Designs.Draw.patch_twice
+#print axioms Designs.Draw.overwrite_law
+#print axioms Designs.Draw.prefix_law
+#print axioms Designs.Draw.checks_of_typical
+#print axioms Designs.sparseChecks_of_marked
+#print axioms Designs.prescribing_of_unit_and_marked
