@@ -53,16 +53,20 @@ required to contain a member of a prescribed family of packings under the
 hypotheses below. The same exceptional set covers all stages. This is the
 only result used by [Paper II](https://github.com/methuku-git-hub/resolvable-designs-lean).
 
-**Corollary 3.** Retain each allowed block independently with probability $p$.
-If $B_e$ is the number of allowed blocks through row $e$, the probability of
-containing a design of admissible index $v\le h$ is
+**Corollary 3.** For fixed $k,t,h$ there exists $0<\eta\le 1/4$ such that
+the following holds for every forbidden family $F$ with $\Delta_t(F)\le\eta B$.
+Retain each allowed block independently with probability $p$. Write $B_e$ for
+the number of allowed blocks through row $e$. For every admissible index
+$1\le v\le h$, the probability of containing a design of index $v$ is
 
 $$
 \exp\!\left(-\sum_e\Pr\!\left(\operatorname{Bin}(B_e,p)<v\right)\right)+o(1).
 $$
 
-The error is uniform in the host and $p\in[0,1]$. On the complete host the
-threshold is asymptotic to $\log\binom nt/B\sim t(k-t)!\log n/n^{k-t}$.
+The error is uniform over all hosts satisfying this bound, all admissible
+$1\le v\le h$ and all $p\in[0,1]$.
+
+On the complete host the threshold is asymptotic to $\log\binom nt/B\sim t(k-t)!\log n/n^{k-t}$.
 The limiting probability at a fixed point $x$ of the critical window is $\exp(-e^{-x})$.
 
 ### Exact Lean statement
