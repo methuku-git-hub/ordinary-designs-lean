@@ -60,7 +60,7 @@ the number of allowed blocks through row $e$. For every admissible index
 $1\le v\le h$, the probability of containing a design of index $v$ is
 
 $$
-\exp\!\left(-\sum_e\Pr\!\left(\operatorname{Bin}(B_e,p)<v\right)\right)+o(1).
+\exp\left(-\sum_e\Pr\left(\operatorname{Bin}(B_e,p)<v\right)\right)+o(1).
 $$
 
 The error is uniform over all hosts satisfying this bound, all admissible
