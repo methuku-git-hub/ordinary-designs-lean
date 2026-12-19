@@ -207,7 +207,15 @@ lake env python3 scripts/check_challenge.py
 
 ## Verification
 
-The [comparison configuration](comparator.json) names the three statements above.
+Palomar registered the three statements in [comparator.json](comparator.json) as
+[PALOMAR-2026-12-19-000196, version 1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000196&version=1)
+at [commit `5cfa8c3`](https://github.com/methuku-git-hub/ordinary-designs-lean/tree/5cfa8c31c6c37b527ba1541de214ee1827c43cb7).
+The [mechanical report](https://data.palomar-registry.org/evidence/PALOMAR-2026-12-19-000196-v1/2f936490a107d00e88f6b74a2b8f6dcec544298b711ae8541bb70dd326572deb/mechanical-report.json)
+records a pass for all three.
+
+The [abstract](#abstract) and four-author byline above were updated after the
+registered commit. The Lean sources and dependencies are unchanged.
+
 Run `lake comparator` on a system with the required sandbox. The only permitted
 axioms are `propext`, `Classical.choice` and `Quot.sound`. The [axiom audit](Audit.lean)
 also covers intermediate results. To replay the compiled proof modules, run
