@@ -13,10 +13,10 @@ result are [`Designs.ordinary` and `Designs.window_and_threshold`](Solution.lean
 
 Fix integers $k>t\ge 1$ and $\lambda\ge 1$. Let $n$ tend to infinity through values satisfying the necessary divisibility conditions for a $t\text{-}(n,k,\lambda)$ design. Expose the $k$-subsets of an $n$-element set one at a time in a uniformly random order. We prove that, with high probability, a simple $t\text{-}(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. For $\lambda=1$, this determines the hitting time for Steiner systems.
 
-We also determine the sharp threshold for the existence of such a design in the binomial random $k$-uniform hypergraph $H^k(n,p)$. Write $N=\binom{n}{t}$ and $B=\binom{n-t}{k-t}$. For each fixed $x\in\mathbb R$, if
+We also determine the sharp threshold for the existence of such a design in the binomial random $k$-uniform hypergraph $H^k(n,p)$. For each fixed $x\in\mathbb R$, if
 
 $$
-pB=\log N+(\lambda-1)\log\log N-\log((\lambda-1)!)+x,
+p=\frac{\log\binom{n}{t}+(\lambda-1)\log\log\binom{n}{t}-\log((\lambda-1)!)+x}{\binom{n-t}{k-t}},
 $$
 
 then the probability that $H^k(n,p)$ contains a simple $t\text{-}(n,k,\lambda)$ design tends to $\exp(-e^{-x})$.
