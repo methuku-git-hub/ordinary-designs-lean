@@ -2,7 +2,7 @@
 
 This repository contains a Lean 4 and Mathlib formalization of Lemma 2, Theorem 1 and
 Corollary 3 of *Hitting times for designs in random hypergraphs*,
-by Dong Yeap Kang, Hyunwoo Lee, Yongjin Lee and Abhishek Methuku.
+by Dong Yeap Kang, Jaehoon Kim, Hyunwoo Lee and Abhishek Methuku.
 The prescribed-packing lemma is proved as
 [`Designs.lemmaTwo`](OrdinaryDesigns/LemmaTwo.lean). The main theorem and the binomial
 result are [`Designs.ordinary` and `Designs.window_and_threshold`](Solution.lean).
@@ -13,15 +13,13 @@ result are [`Designs.ordinary` and `Designs.window_and_threshold`](Solution.lean
 
 Fix integers $k>t\ge 1$ and $\lambda\ge 1$. Let $n$ tend to infinity through values satisfying the necessary divisibility conditions for a $t\text{-}(n,k,\lambda)$ design. Expose the $k$-subsets of an $n$-element set one at a time in a uniformly random order. We prove that, with high probability, a simple $t\text{-}(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. For $\lambda=1$, this determines the hitting time for Steiner systems.
 
-We also determine the sharp threshold for the existence of such a design in the binomial random $k$-uniform hypergraph $H^k(n,p)$. For each fixed $x\in\mathbb R$, if
+In particular, we show that, for each fixed $x\in\mathbb R$, if
 
 $$
 p=\frac{\log\binom{n}{t}+(\lambda-1)\log\log\binom{n}{t}-\log((\lambda-1)!)+x}{\binom{n-t}{k-t}},
 $$
 
 then the probability that $H^k(n,p)$ contains a simple $t\text{-}(n,k,\lambda)$ design tends to $\exp(-e^{-x})$.
-
-For $t\ge 2$, we can further require the design at the hitting time to contain a member of a prescribed family $\mathcal P$ of partial Steiner systems. In each member, every $t$-set must lie in at most one block and every $(t-1)$-set in at most $\varepsilon n$ blocks, for a sufficiently small constant $\varepsilon>0$. We also impose a spread condition that must hold even after forbidding up to a $\delta$-fraction of the $k$-sets through each point, for some fixed $\delta>0$. For every such choice of forbidden blocks, it must be possible to sample $P\in\mathcal P$ avoiding all forbidden blocks such that the probability that $P$ contains any given set of $s$ distinct blocks is at most $(\varepsilon n^{t-k})^s$. This prescribed-packing result is a key ingredient in our companion paper on hitting times for resolvable designs.
 
 ## The mathematical statement
 
@@ -231,7 +229,7 @@ with the manuscript is a separate mathematical question.
 ## Sources and attribution
 
 The mathematical source is *Hitting times for designs in random hypergraphs*,
-by Dong Yeap Kang, Hyunwoo Lee, Yongjin Lee and Abhishek Methuku.
+by Dong Yeap Kang, Jaehoon Kim, Hyunwoo Lee and Abhishek Methuku.
 The [metadata](formalization.yaml) identifies the manuscript by its source hash and
 maps the results to their Lean declarations.
 
