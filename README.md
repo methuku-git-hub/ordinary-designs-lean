@@ -28,7 +28,7 @@ is a $t$-subset. A simple design of index $v$ is a set of distinct blocks coveri
 each row exactly $v$ times. An index $v$ is admissible at order $n$ if
 
 $$
-\binom{k-j}{t-j}\mid v\binom{n-j}{t-j}\qquad(0\le j<t).
+\binom{k-j}{t-j}\mid v\binom{n-j}{t-j}\qquad(0\le j < t).
 $$
 
 Write $B=\binom{n-t}{k-t}$ and let $\Delta_j(F)$ be the maximum number of blocks of
@@ -58,7 +58,7 @@ the number of allowed blocks through row $e$. For every admissible index
 $1\le v\le h$, the probability of containing a design of index $v$ is
 
 $$
-\exp\left(-\sum_e\Pr\left(\operatorname{Bin}(B_e,p)<v\right)\right)+o(1).
+\exp\left(-\sum_e\Pr\left(\mathrm{Bin}(B_e,p) < v\right)\right)+o(1).
 $$
 
 The error is uniform over all hosts satisfying this bound, all admissible
