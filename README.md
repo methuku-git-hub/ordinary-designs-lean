@@ -7,6 +7,8 @@ The prescribed-packing lemma is proved as
 [`Designs.lemmaTwo`](OrdinaryDesigns/LemmaTwo.lean). The main theorem and the binomial
 result are [`Designs.ordinary` and `Designs.window_and_threshold`](Solution.lean).
 
+[Paper page and abstract](https://methuku-git-hub.github.io/papers/hitting-times-designs/) · [PALOMAR-2026-12-19-000196 v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000196&version=1)
+
 [Exact Lean statement](#exact-lean-statement) · [Proof dependencies](#proof-dependencies) · [Proof guide](ProofGuide.md) · [Building](#building)
 
 ## Abstract
